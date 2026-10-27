@@ -23,6 +23,7 @@ export function getR2Client() {
       accessKeyId: config.r2.accessKeyId,
       secretAccessKey: config.r2.secretAccessKey,
     },
+    maxAttempts: 2,
   });
 }
 

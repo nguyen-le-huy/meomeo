@@ -5,7 +5,7 @@ import {
   BookOpen,
   Captions,
   Clock,
-  Eye,
+  Headphones,
   RefreshCw,
   Sparkles,
   Tv,
@@ -70,10 +70,16 @@ export default function VideoReadingPage() {
   const generateVietsubMutation = useGenerateVietsub(id);
 
   const video = data?.video;
+  const isAudio =
+    video?.mediaType === "audio" ||
+    video?.fileMimeType?.startsWith("audio/") ||
+    /\.(mp3|wav|m4a|aac|ogg|flac)(\?|$)/i.test(video?.originalFileName || "") ||
+    /\.(mp3|wav|m4a|aac|ogg|flac)(\?|$)/i.test(video?.videoUrl || "");
   const segments = useMemo(() => data?.segments || [], [data?.segments]);
 
   const playerRef = useRef(null);
   const [currentTime, setCurrentTime] = useState(0);
+  const [loadedDuration, setLoadedDuration] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [playbackRate, setPlaybackRate] = useState(1);
   const [fontSize, setFontSize] = useState("md");
@@ -84,7 +90,8 @@ export default function VideoReadingPage() {
   const userScrollingTimeoutRef = useRef(null);
   const isUserScrollingRef = useRef(false);
 
-  const duration = video?.duration || (segments.length ? segments[segments.length - 1].endTime : 0);
+  const duration =
+    video?.duration || loadedDuration || (segments.length ? segments[segments.length - 1].endTime : 0);
 
   const activeIndex = useMemo(() => {
     return segments.findIndex(
@@ -161,6 +168,7 @@ export default function VideoReadingPage() {
 
   const handleChangePlaybackRate = useCallback((rate) => {
     setPlaybackRate(rate);
+    playerRef.current?.setPlaybackRate?.(rate);
     const iframe = document.querySelector("#reading-yt-player iframe");
     if (iframe?.contentWindow) {
       iframe.contentWindow.postMessage(
@@ -237,6 +245,7 @@ export default function VideoReadingPage() {
         autoScroll={autoScroll}
         displayMode={displayMode}
         fontSize={fontSize}
+        isAudio={isAudio}
         onCopyAll={handleCopyAll}
         onPrint={handlePrint}
         onToggleAutoScroll={() => setAutoScroll((prev) => !prev)}
@@ -252,11 +261,11 @@ export default function VideoReadingPage() {
         <header className="mb-8 border-b border-[#e6dfd8] pb-6 sm:mb-10 sm:pb-8 dark:border-[#2e2b27]">
           <div className="mb-3 flex flex-wrap items-center gap-2">
             <span className="rounded-full bg-cream px-3 py-1 text-xs font-semibold text-coral dark:bg-coral/15 dark:text-coral">
-              {video.channelTitle || "YouTube Transcript"}
+              {video.channelTitle || (isAudio ? "Audio Lesson" : "YouTube Transcript")}
             </span>
             <span className="flex items-center gap-1 text-xs font-medium text-ink-muted">
               <Clock className="h-3.5 w-3.5" />
-              {formatDuration(video.duration || 0)}
+              {formatDuration(duration || 0)}
             </span>
             <span className="flex items-center gap-1 text-xs font-medium text-ink-muted">
               <Captions className="h-3.5 w-3.5" />
@@ -275,7 +284,15 @@ export default function VideoReadingPage() {
             <div className="flex items-center gap-2">
               <Button asChild className="h-7 text-xs font-medium" size="sm" variant="ghost">
                 <Link to={`/videos/${video._id}/bilingual`}>
-                  <Tv className="mr-1.5 h-3.5 w-3.5 text-coral" /> Xem có video
+                  {isAudio ? (
+                    <>
+                      <Headphones className="mr-1.5 h-3.5 w-3.5 text-coral" /> Giao diện phát
+                    </>
+                  ) : (
+                    <>
+                      <Tv className="mr-1.5 h-3.5 w-3.5 text-coral" /> Xem có video
+                    </>
+                  )}
                 </Link>
               </Button>
             </div>
@@ -339,7 +356,7 @@ export default function VideoReadingPage() {
         </article>
       </main>
 
-      {/* Floating Picture-in-Picture Mini Video Player */}
+      {/* Floating Picture-in-Picture Mini Player (Video or Audio Visualizer) */}
       <div
         className={cn(
           "fixed bottom-24 right-4 z-40 w-72 overflow-hidden rounded-xl border border-[#e6dfd8] bg-black shadow-2xl transition-all duration-300 sm:w-80",
@@ -347,9 +364,9 @@ export default function VideoReadingPage() {
         )}
       >
         <div className="flex items-center justify-between bg-[#1f1e1b] px-3 py-1.5 text-xs text-white/80">
-          <span className="truncate font-semibold">Video đồng bộ</span>
+          <span className="truncate font-semibold">{isAudio ? "Audio đồng bộ" : "Video đồng bộ"}</span>
           <button
-            aria-label="Đóng video thu nhỏ"
+            aria-label={isAudio ? "Đóng audio thu nhỏ" : "Đóng video thu nhỏ"}
             className="rounded p-1 hover:bg-white/10 hover:text-white"
             onClick={() => setShowMiniPlayer(false)}
             type="button"
@@ -362,31 +379,26 @@ export default function VideoReadingPage() {
             continuous
             disableInteraction={false}
             immersive
+            mediaType={isAudio ? "audio" : video.mediaType}
+            onDurationChange={setLoadedDuration}
             onPlayingChange={setIsPlaying}
             onTimeChange={setCurrentTime}
             ref={playerRef}
+            thumbnailUrl={video.thumbnailUrl}
             title={video.title}
+            videoUrl={video.videoUrl}
             youtubeVideoId={video.youtubeVideoId}
           />
         </div>
       </div>
 
-      {/* When mini video is closed, player still exists in dom with 0 opacity so audio keeps playing */}
-      {!showMiniPlayer ? (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed -bottom-96 left-0 h-1 w-1 opacity-0"
-        >
-          {/* Handled by retaining SegmentYoutubePlayer above */}
-        </div>
-      ) : null}
-
-      {/* Sticky Bottom Audio Player Bar */}
+      {/* Sticky Bottom Player Bar (both audio & video) */}
       <VideoReadingAudioBar
         activeSegment={activeSegment}
         autoScroll={autoScroll}
         currentTime={currentTime}
         duration={duration}
+        isAudio={isAudio}
         isPlaying={isPlaying}
         onChangePlaybackRate={handleChangePlaybackRate}
         onReplaySegment={handleReplaySegment}
@@ -408,3 +420,4 @@ export default function VideoReadingPage() {
     </div>
   );
 }
+

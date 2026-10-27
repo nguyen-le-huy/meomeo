@@ -5,6 +5,7 @@ import {
   Check,
   ChevronDown,
   Copy,
+  Headphones,
   Languages,
   Mic,
   PenTool,
@@ -20,6 +21,7 @@ export default function VideoReadingToolbar({
   autoScroll,
   displayMode,
   fontSize,
+  isAudio = false,
   onCopyAll,
   onPrint,
   onToggleAutoScroll,
@@ -208,8 +210,12 @@ export default function VideoReadingToolbar({
                   onClick={() => setModeSwitchOpen(false)}
                   to={`/videos/${videoId}/bilingual`}
                 >
-                  <Tv className="h-3.5 w-3.5 text-coral" />
-                  <span>Xem video song ngữ</span>
+                  {isAudio ? (
+                    <Headphones className="h-3.5 w-3.5 text-coral" />
+                  ) : (
+                    <Tv className="h-3.5 w-3.5 text-coral" />
+                  )}
+                  <span>{isAudio ? "Nghe podcast song ngữ" : "Xem video song ngữ"}</span>
                 </Link>
                 <Link
                   className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-medium text-coal hover:bg-cream-soft dark:hover:bg-[#252320]"

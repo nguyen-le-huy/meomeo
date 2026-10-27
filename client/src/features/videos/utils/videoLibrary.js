@@ -32,10 +32,10 @@ export function buildTopicSections({ isAdmin, topics, videos }) {
   const uncategorizedVideos = sortVideosForTopic(videos.filter((video) => !knownTopicIds.has(getTopicId(video))));
 
   if (uncategorizedVideos.length || isAdmin) {
-    sections.push({
+    sections.unshift({
       key: "uncategorized",
-      title: isAdmin ? "Chưa phân loại" : "Video mới",
-      description: isAdmin ? "Video đang nằm ngoài các topic công khai." : "Các video mới nhất trong thư viện.",
+      title: isAdmin ? "Chưa phân loại" : "Bài học mới",
+      description: isAdmin ? "Video/Audio đang nằm ngoài các topic công khai." : "Các bài học mới nhất trong thư viện.",
       topic: null,
       videos: uncategorizedVideos,
     });

@@ -89,6 +89,16 @@ export default function VideoLibraryContent({
     () => buildTopicSections({ isAdmin, topics: visibleTopics, videos }),
     [isAdmin, visibleTopics, videos],
   );
+  const audioVideos = useMemo(
+    () =>
+      videos.filter(
+        (v) =>
+          v.mediaType === "audio" ||
+          v.fileMimeType?.startsWith("audio/") ||
+          /\.(mp3|wav|m4a|aac|ogg|flac)(\?|$)/i.test(v.originalFileName || ""),
+      ),
+    [videos],
+  );
   const categoryTopics = useMemo(() => {
     const videoCountByTopicId = new Map(
       topicSections
@@ -100,15 +110,36 @@ export default function VideoLibraryContent({
       videoCount: videoCountByTopicId.get(topic._id) || 0,
     }));
 
-    if (isAdmin) return topicsWithCounts;
-    return topicsWithCounts.filter((topic) => topic.videoCount > 0);
-  }, [isAdmin, topicSections, visibleTopics]);
+    const result = isAdmin ? topicsWithCounts : topicsWithCounts.filter((topic) => topic.videoCount > 0);
+
+    if (audioVideos.length > 0) {
+      result.unshift({
+        _id: "__audio__",
+        name: "Audio",
+        videoCount: audioVideos.length,
+        isAudioChip: true,
+      });
+    }
+
+    return result;
+  }, [audioVideos.length, isAdmin, topicSections, visibleTopics]);
   const filteredTopicSections = useMemo(() => {
     if (!showCategoryList || selectedTopicId === allTopicsValue) {
       return interleaveTopicSections(topicSections, videosPerCategoryTurn);
     }
-    return topicSections.filter((section) => section.topic?._id === selectedTopicId);
-  }, [selectedTopicId, showCategoryList, topicSections]);
+    if (selectedTopicId === "__audio__") {
+      return [
+        {
+          key: "audio-lessons",
+          title: "Audio bài học",
+          description: "Các bài học âm thanh và podcast trong thư viện.",
+          topic: null,
+          videos: audioVideos,
+        },
+      ];
+    }
+    return topicSections.filter((section) => section.topic?._id === selectedTopicId || section.key === selectedTopicId);
+  }, [audioVideos, selectedTopicId, showCategoryList, topicSections]);
   const isShowingAllTopics = !showCategoryList || selectedTopicId === allTopicsValue;
   const baseInitialVideoLimit = isDesktopViewport
     ? homeInitialDesktopVideoLimit

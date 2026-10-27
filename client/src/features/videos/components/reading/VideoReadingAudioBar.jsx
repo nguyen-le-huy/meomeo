@@ -3,6 +3,7 @@ import {
   ChevronDown,
   ChevronUp,
   Gauge,
+  Headphones,
   Maximize2,
   Minimize2,
   Pause,
@@ -25,6 +26,7 @@ export default function VideoReadingAudioBar({
   autoScroll,
   currentTime,
   duration,
+  isAudio = false,
   isPlaying,
   onReplaySegment,
   onSeek,
@@ -62,13 +64,13 @@ export default function VideoReadingAudioBar({
       {/* Collapse toggle tab */}
       <div className="mx-auto flex max-w-5xl justify-end px-4 sm:px-6">
         <button
-          aria-label={isCollapsed ? "Mở thanh audio" : "Thu gọn thanh audio"}
+          aria-label={isCollapsed ? "Mở thanh player" : "Thu gọn thanh player"}
           className="flex items-center gap-1 rounded-t-lg border border-b-0 border-[#e6dfd8] bg-white px-3 py-1 text-[11px] font-semibold text-coal shadow-xs hover:bg-cream dark:border-[#2e2b27] dark:bg-[#1f1e1b] dark:text-[#faf9f5] dark:hover:bg-[#252320]"
           onClick={() => setIsCollapsed((prev) => !prev)}
           type="button"
         >
-          <Volume2 className="h-3 w-3 text-coral" />
-          <span>{isCollapsed ? "Hiện audio player" : "Thu gọn"}</span>
+          {isAudio ? <Headphones className="h-3 w-3 text-coral" /> : <Volume2 className="h-3 w-3 text-coral" />}
+          <span>{isCollapsed ? (isAudio ? "Hiện audio player" : "Hiện video player") : "Thu gọn"}</span>
           {isCollapsed ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
         </button>
       </div>
@@ -84,7 +86,7 @@ export default function VideoReadingAudioBar({
 
               <div className="flex-1 flex items-center">
                 <input
-                  aria-label="Tua thời gian video"
+                  aria-label="Tua thời gian phát"
                   className="h-1.5 w-full cursor-pointer appearance-none rounded-lg bg-[#e6dfd8] accent-coral outline-none dark:bg-[#2e2b27]"
                   max={Math.max(1, duration || 100)}
                   min={0}
@@ -211,15 +213,17 @@ export default function VideoReadingAudioBar({
                   )}
                   onClick={onToggleMiniPlayer}
                   size="sm"
-                  title="Hiện video thu nhỏ"
+                  title={isAudio ? (showMiniPlayer ? "Ẩn audio thu nhỏ" : "Hiện audio thu nhỏ") : (showMiniPlayer ? "Ẩn video thu nhỏ" : "Hiện video thu nhỏ")}
                   variant="ghost"
                 >
                   {showMiniPlayer ? (
                     <Minimize2 className="h-3.5 w-3.5" />
+                  ) : isAudio ? (
+                    <Headphones className="h-3.5 w-3.5" />
                   ) : (
                     <Maximize2 className="h-3.5 w-3.5" />
                   )}
-                  <span className="hidden sm:inline">Video</span>
+                  <span className="hidden sm:inline">{isAudio ? "Audio" : "Video"}</span>
                 </Button>
               </div>
             </div>

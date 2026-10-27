@@ -16,6 +16,19 @@ export function createVideo(data) {
   return apiClient.post("/videos", data);
 }
 
+export function uploadVideo(formData, onUploadProgress) {
+  return apiClient.post("/videos/upload", formData, {
+    headers: { "Content-Type": "multipart/form-data" },
+    timeout: 600000,
+    onUploadProgress: (progressEvent) => {
+      if (progressEvent.total) {
+        const percentCompleted = Math.round((progressEvent.loaded * 100) / progressEvent.total);
+        onUploadProgress?.(percentCompleted);
+      }
+    },
+  });
+}
+
 export function updateVideo(id, data) {
   return apiClient.patch(`/videos/${id}`, data);
 }

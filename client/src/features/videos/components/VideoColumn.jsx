@@ -33,11 +33,14 @@ export default function VideoColumn({
           className="xl:h-[min(34vh,300px)]"
           disableInteraction
           fitDesktop
+          mediaType={video.mediaType}
           onPlayingChange={onPlayingChange}
           onReadyChange={onReadyChange}
           ref={playerRef}
           segment={segment}
+          thumbnailUrl={video.thumbnailUrl}
           title={video.title}
+          videoUrl={video.videoUrl}
           youtubeVideoId={video.youtubeVideoId}
         />
         <div className="hidden xl:block xl:shrink-0">

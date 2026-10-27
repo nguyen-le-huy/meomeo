@@ -1,4 +1,4 @@
-import { CheckCircle2, Clock3, MoreVertical, Trash2 } from "lucide-react";
+import { CheckCircle2, Clock3, Headphones, MoreVertical, Trash2 } from "lucide-react";
 import { Badge } from "../../../components/ui/badge.jsx";
 import { Button } from "../../../components/ui/button.jsx";
 import {
@@ -14,7 +14,11 @@ import { formatDuration, getTopicId } from "../utils/videoLibrary.js";
 function getChannelName(video, topics, rawTopicId) {
   if (video.channelTitle) return video.channelTitle;
   const topic = topics.find((item) => item._id === rawTopicId);
-  return topic?.name || "YouTube";
+  if (topic?.name) return topic.name;
+  if (video.source === "upload") {
+    return video.mediaType === "audio" ? "Audio bài học" : "Video bài học";
+  }
+  return "YouTube";
 }
 
 function getRelativeTime(dateValue) {
@@ -51,7 +55,12 @@ export default function LessonCard({
   const channelName = getChannelName(video, topics, rawTopicId);
   const viewCount = Number(video.viewCount || video.studyCount || 0);
   const metaText = `${viewCount.toLocaleString("vi-VN")} lượt xem • ${getRelativeTime(video.createdAt)}`;
+  const isAudio =
+    video.mediaType === "audio" ||
+    video.fileMimeType?.startsWith("audio/") ||
+    /\.(mp3|wav|m4a|aac|ogg|flac)(\?|$)/i.test(video.originalFileName || "");
 
+  /* ── UNIFIED CARD LAYOUT: synced aspect-video layout for both audio and video ── */
   return (
     <article
       className={cn(
@@ -69,13 +78,32 @@ export default function LessonCard({
       role="button"
       tabIndex={0}
     >
-      <div className="relative aspect-video overflow-hidden rounded-lg bg-cream-strong">
-        <img
-          alt={video.title}
-          className="h-full w-full object-cover transition duration-200 group-hover:brightness-[0.92]"
-          loading="lazy"
-          src={video.thumbnailUrl}
-        />
+      <div className="relative aspect-video overflow-hidden rounded-lg bg-cream-strong dark:bg-[#252320]">
+        {video.thumbnailUrl ? (
+          <img
+            alt={video.title}
+            className="h-full w-full object-cover transition duration-200 group-hover:brightness-[0.92]"
+            loading="lazy"
+            src={video.thumbnailUrl}
+          />
+        ) : isAudio ? (
+          <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#1e1c18] via-[#2a2620] to-[#181715] text-coral transition duration-200 group-hover:brightness-110">
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-coral/20 text-coral shadow-inner">
+              <Headphones size={28} />
+            </div>
+          </div>
+        ) : (
+          <div className="flex h-full w-full items-center justify-center bg-black/10 text-ink-muted">
+            <span className="text-xs">Không có ảnh bìa</span>
+          </div>
+        )}
+
+        {isAudio && (
+          <Badge className="absolute left-1.5 top-1.5 gap-1 rounded bg-coral px-1.5 py-0.5 text-[10px] font-bold leading-none text-white shadow-sm">
+            <Headphones size={11} strokeWidth={2.4} /> AUDIO
+          </Badge>
+        )}
+
         <Badge className="absolute bottom-1.5 right-1.5 gap-1 rounded bg-black/90 px-1.5 py-0.5 text-[11px] font-bold leading-none text-white">
           <Clock3 size={11} strokeWidth={2.4} /> {formatDuration(video.duration || 0)}
         </Badge>
@@ -168,7 +196,9 @@ export default function LessonCard({
             <Button
               onClick={(event) => {
                 event.stopPropagation();
-                if (window.confirm("Xóa video này?")) deleteVideoMutation.mutate(video._id);
+                if (window.confirm(`Xóa ${isAudio ? "audio" : "video"} này?`)) {
+                  deleteVideoMutation.mutate(video._id);
+                }
               }}
               size="sm"
               type="button"
@@ -182,3 +212,4 @@ export default function LessonCard({
     </article>
   );
 }
+

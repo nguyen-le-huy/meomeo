@@ -6,7 +6,11 @@ export function notFoundHandler(req, res) {
 }
 
 export function errorHandler(err, req, res, next) {
-  const statusCode = err.name === "MulterError" ? 400 : err.statusCode || 500;
+  console.error("[ServerError]", err);
+  const statusCode =
+    err.name === "MulterError" || err.name === "ValidationError" || err.name === "CastError"
+      ? 400
+      : err.statusCode || 500;
   const message = err.message || "Internal server error";
   const errors = config.nodeEnv === "production" ? [] : err.errors || [];
 

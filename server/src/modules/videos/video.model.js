@@ -43,7 +43,7 @@ const videoLessonSchema = new mongoose.Schema(
       default: "external",
     },
     encodeProgress: { type: Number, default: 0, min: 0, max: 100 },
-    title: { type: String, required: true, trim: true, maxlength: 180 },
+    title: { type: String, required: true, trim: true, maxlength: 300 },
     description: { type: String, default: "" },
     thumbnailUrl: { type: String, default: "" },
     posterUrl: { type: String, default: "" },
@@ -59,7 +59,13 @@ const videoLessonSchema = new mongoose.Schema(
     isHomeFeatured: { type: Boolean, default: false },
     level: { type: String, enum: ["A1", "A2", "B1", "B2", "C1"], default: "A2" },
     language: { type: String, default: "en-US", trim: true },
-    source: { type: String, enum: ["youtube", "bunny"], default: "youtube" },
+    source: { type: String, enum: ["youtube", "bunny", "upload"], default: "youtube" },
+    videoUrl: { type: String, default: "", trim: true },
+    fileStorageKey: { type: String, default: "", trim: true },
+    storageProvider: { type: String, enum: ["r2", "local", "cloudinary", ""], default: "" },
+    fileMimeType: { type: String, default: "", trim: true },
+    mediaType: { type: String, enum: ["video", "audio"], default: "video" },
+    originalFileName: { type: String, default: "", trim: true },
     transcriptStatus: {
       type: String,
       enum: ["pending", "processing", "completed", "failed"],
@@ -68,7 +74,7 @@ const videoLessonSchema = new mongoose.Schema(
     transcriptLanguage: { type: String, default: "en" },
     transcriptSource: {
       type: String,
-      enum: ["", "manual", "youtube_manual", "youtube_auto", "azure_speech", "openai_whisper"],
+      enum: ["", "manual", "file", "youtube_manual", "youtube_auto", "azure_speech", "openai_whisper"],
       default: "",
     },
     transcriptStage: {

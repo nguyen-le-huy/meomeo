@@ -573,11 +573,14 @@ export default function ShadowingPractice({
             className="xl:mx-auto xl:h-[min(36vh,320px)] xl:w-full xl:max-w-[820px] xl:shrink-0"
             disableInteraction
             fitDesktop
+            mediaType={video.mediaType}
             onPlayingChange={onPlayingChange}
             onReadyChange={onReadyChange}
             ref={playerRef}
             segment={segment}
+            thumbnailUrl={video.thumbnailUrl}
             title={video.title}
+            videoUrl={video.videoUrl}
             youtubeVideoId={video.youtubeVideoId}
           />
 

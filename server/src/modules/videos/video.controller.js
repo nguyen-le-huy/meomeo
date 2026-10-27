@@ -1,8 +1,10 @@
 import {
   analyzeVideoTranscript,
+  createUploadedVideo,
   createVideo,
   deleteVideo,
   getVideoById,
+  getVideoStream,
   getVideoTranscripts,
   getVideos,
   publishVideo,
@@ -56,4 +58,27 @@ export const publishVideoController = asyncHandler(async (req, res) => {
 export const analyzeVideoTranscriptController = asyncHandler(async (req, res) => {
   const data = await analyzeVideoTranscript(req.validated.params.id);
   return successResponse(res, "Video transcript analyzed successfully", data);
+});
+
+export const createUploadedVideoController = asyncHandler(async (req, res) => {
+  const videoFile = req.files?.video?.[0];
+  const subtitleFile = req.files?.subtitle?.[0];
+  const thumbnailFile = req.files?.thumbnail?.[0];
+  const data = await createUploadedVideo(videoFile, subtitleFile, thumbnailFile, req.body, req.user);
+  return successResponse(res, "Video/Audio uploaded successfully", data, 201);
+});
+
+export const getVideoStreamController = asyncHandler(async (req, res) => {
+  const range = req.headers.range;
+  const { stream, isPartial, headers } = await getVideoStream(req.params.id, range);
+
+  const cleanHeaders = {};
+  for (const [key, value] of Object.entries(headers || {})) {
+    if (value !== undefined && value !== null) {
+      cleanHeaders[key] = value;
+    }
+  }
+
+  res.writeHead(isPartial ? 206 : 200, cleanHeaders);
+  stream.pipe(res);
 });

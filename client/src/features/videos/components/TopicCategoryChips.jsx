@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Headphones } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
 
 export const allTopicsValue = "__all__";
@@ -102,6 +102,9 @@ export default function TopicCategoryChips({ selectedTopicId, topics, onSelectTo
                 onClick={() => onSelectTopic(topic._id)}
                 type="button"
               >
+                {topic.isAudioChip ? (
+                  <Headphones className="mr-1.5 -mt-0.5 inline-block h-3.5 w-3.5 text-coral" />
+                ) : null}
                 {topic.name}
                 <span
                   className={cn(

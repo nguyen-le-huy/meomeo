@@ -15,6 +15,7 @@ import {
   publishVideo,
   updateTranscriptSegment,
   updateVideo,
+  uploadVideo,
   saveShadowingSessionProgress,
   submitShadowingSession,
   getMyShadowingSession,
@@ -107,6 +108,14 @@ export function useCreateVideo() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: createVideo,
+    onSuccess: () => invalidateLibrary(queryClient),
+  });
+}
+
+export function useUploadVideo() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ formData, onProgress }) => uploadVideo(formData, onProgress),
     onSuccess: () => invalidateLibrary(queryClient),
   });
 }
