@@ -9,6 +9,9 @@ import VideoLibraryPage from "../features/videos/pages/VideoLibraryPage.jsx";
 import TopicVideosPage from "../features/videos/pages/TopicVideosPage.jsx";
 import BilingualWatchPage from "../features/bilingual/pages/BilingualWatchPage.jsx";
 import VideoReadingPage from "../features/videos/pages/VideoReadingPage.jsx";
+import AdminReadingsPage from "../features/reading/pages/AdminReadingsPage.jsx";
+import ReadingLibraryPage from "../features/reading/pages/ReadingLibraryPage.jsx";
+import ReadingPracticePage from "../features/reading/pages/ReadingPracticePage.jsx";
 import EbookLibraryPage from "../features/ebooks/pages/EbookLibraryPage.jsx";
 import EbookReaderPage from "../features/ebooks/pages/EbookReaderPage.jsx";
 import AdminEbooksPage from "../features/ebooks/pages/AdminEbooksPage.jsx";
@@ -18,8 +21,6 @@ import VocabularyDailyPage from "../features/vocabulary/pages/VocabularyDailyPag
 import VocabularyDayPathPage from "../features/vocabulary/pages/VocabularyDayPathPage.jsx";
 import VocabularyLessonPage from "../features/vocabulary/pages/VocabularyLessonPage.jsx";
 import AdminVocabularyPage from "../features/vocabulary/pages/AdminVocabularyPage.jsx";
-import NetflixChillPage from "../features/movies/pages/NetflixChillPage.jsx";
-import MoviePlayerPage from "../features/movies/pages/MoviePlayerPage.jsx";
 
 function RouteShell() {
   return (
@@ -41,10 +42,14 @@ export const router = createBrowserRouter([
         children: [
           { index: true, element: <HomePage /> },
           { path: "youtube", element: <VideoLibraryPage /> },
-          { path: "netflix", element: <NetflixChillPage /> },
-          { path: "netflix/:movieId", element: <MoviePlayerPage /> },
-          { path: "movies", element: <NetflixChillPage /> },
-          { path: "movies/:movieId", element: <MoviePlayerPage /> },
+          { path: "reading", element: <ReadingLibraryPage /> },
+          { path: "readings", element: <Navigate to="/reading" replace /> },
+          { path: "blog", element: <Navigate to="/reading" replace /> },
+          { path: "reading/:slug", element: <ReadingPracticePage /> },
+          { path: "netflix", element: <Navigate to="/" replace /> },
+          { path: "netflix/*", element: <Navigate to="/" replace /> },
+          { path: "movies", element: <Navigate to="/" replace /> },
+          { path: "movies/*", element: <Navigate to="/" replace /> },
           { path: "vocabulary", element: <VocabularyDailyPage /> },
           { path: "vocabulary/:dayId", element: <VocabularyDayPathPage /> },
           { path: "vocabulary/:dayId/:lessonId", element: <VocabularyLessonPage /> },
@@ -60,6 +65,7 @@ export const router = createBrowserRouter([
           {
             element: <ProtectedRoute allowedRoles={["admin"]} />,
             children: [
+              { path: "admin/readings", element: <AdminReadingsPage /> },
               { path: "admin/ebooks", element: <AdminEbooksPage /> },
               { path: "admin/vocabulary", element: <AdminVocabularyPage /> },
             ],

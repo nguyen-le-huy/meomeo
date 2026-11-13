@@ -6,6 +6,7 @@ import VideoLibraryContent from "../../videos/components/VideoLibraryContent.jsx
 import {
   heroCatUrl,
   practiceCatUrl,
+  readingStickerUrl,
 } from "../../videos/constants/videoLibrary.constants.js";
 
 const lessonCategories = [
@@ -19,13 +20,13 @@ const lessonCategories = [
     layerClassName: "bg-[#f2a17d] dark:bg-[#964728]",
   },
   {
-    title: "Netflix Chill",
-    description: "Luyện nghe qua phim ảnh",
-    to: "/netflix",
-    gifUrl: "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExMTVpMG5zbnpyaWYzeDd1dTFuZWVmMDJzYzR3aWtjM2t5YXhoMXBmOSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/YqhFT4yCuUO51FazQz/giphy.gif",
-    className: "border-[#d7c2c2] bg-[#fff1f1] text-[#341717] dark:border-[#521c1c] dark:bg-[#281313] dark:text-[#fcd4d4]",
-    badgeClassName: "bg-[#ffdada] text-[#a51f1f] dark:bg-[#451414] dark:text-[#ff8f8f]",
-    layerClassName: "bg-[#e50914] dark:bg-[#b81d24]",
+    title: "Blog",
+    description: "Đọc bài viết và luyện đọc hiểu",
+    to: "/reading",
+    gifUrl: readingStickerUrl,
+    className: "border-[#bdd5f4] bg-[#eef5ff] text-[#172b47] dark:border-[#1f3b61] dark:bg-[#131f33] dark:text-[#cfe2ff]",
+    badgeClassName: "bg-[#d9e8ff] text-[#1d549e] dark:bg-[#1b3152] dark:text-[#86b6ff]",
+    layerClassName: "bg-[#5c94e1] dark:bg-[#3563a8]",
   },
   {
     title: "Từ vựng mỗi ngày",
