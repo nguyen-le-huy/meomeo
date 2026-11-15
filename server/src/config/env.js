@@ -82,10 +82,12 @@ export const config = {
     translationTargetLanguage: process.env.OPENAI_TRANSLATION_TARGET_LANGUAGE || "vi",
     dictionaryModel: process.env.OPENAI_DICTIONARY_MODEL || "gpt-5.4-mini-2026-03-17",
     vocabularyModel: process.env.OPENAI_VOCABULARY_MODEL || process.env.OPENAI_DICTIONARY_MODEL || "gpt-4o-mini",
+    readingAiModel: process.env.OPENAI_READING_AI_MODEL || "gpt-5.4-mini-2026-03-17",
   },
   deepSeek: {
     apiKey: process.env.DEEPSEEK_API_KEY || "",
     baseUrl: process.env.DEEPSEEK_BASE_URL || "https://api.deepseek.com",
+    readingAiModel: process.env.DEEPSEEK_READING_AI_MODEL || "deepseek-flash",
   },
   elevenLabs: {
     apiKey: process.env.ELEVENLABS_API_KEY || "",

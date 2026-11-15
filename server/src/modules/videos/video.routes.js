@@ -12,6 +12,7 @@ import {
   getVideosController,
   publishVideoController,
   updateVideoController,
+  updateVideoThumbnailController,
 } from "./video.controller.js";
 import {
   createVideoSchema,
@@ -70,6 +71,14 @@ router.post(
   createUploadedVideoController,
 );
 router.patch("/:id", requireAuth, requireRole("admin"), validate(updateVideoSchema), updateVideoController);
+router.patch(
+  "/:id/thumbnail",
+  requireAuth,
+  requireRole("admin"),
+  validate(videoIdParamSchema),
+  videoUpload.single("thumbnail"),
+  updateVideoThumbnailController,
+);
 router.delete("/:id", requireAuth, requireRole("admin"), validate(videoIdParamSchema), deleteVideoController);
 router.post(
   "/:id/analyze-transcript",

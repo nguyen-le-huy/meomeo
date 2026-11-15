@@ -8,6 +8,8 @@ import {
   getReadingsController,
   publishReadingController,
   updateReadingController,
+  cleanFormatAiController,
+  generateQuestionsAiController,
 } from "./reading.controller.js";
 import {
   createReadingSchema,
@@ -16,6 +18,8 @@ import {
   readingQuerySchema,
   readingSlugParamSchema,
   updateReadingSchema,
+  cleanFormatSchema,
+  generateQuestionsSchema,
 } from "./reading.validation.js";
 import {
   submitAttemptController,
@@ -33,6 +37,10 @@ import { requireRole } from "../../middlewares/role.middleware.js";
 import { validate } from "../../middlewares/validate.middleware.js";
 
 const router = Router();
+
+// AI endpoints — admin only
+router.post("/ai/clean-format", requireAuth, requireRole("admin"), validate(cleanFormatSchema), cleanFormatAiController);
+router.post("/ai/generate-questions", requireAuth, requireRole("admin"), validate(generateQuestionsSchema), generateQuestionsAiController);
 
 router.get("/", optionalAuth, validate(readingQuerySchema), getReadingsController);
 router.get("/latest", optionalAuth, getLatestReadingController);

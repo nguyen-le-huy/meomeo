@@ -44,3 +44,11 @@ export function deleteAttempt(readingId, attemptId) {
   return apiClient.delete(`/readings/${readingId}/attempts/${attemptId}`);
 }
 
+export function cleanFormatWithAi(rawContent, provider = "openai") {
+  return apiClient.post("/readings/ai/clean-format", { rawContent, provider });
+}
+
+export function generateQuestionsWithAi(content, count, level, provider = "openai") {
+  return apiClient.post("/readings/ai/generate-questions", { content, count, level, provider });
+}
+

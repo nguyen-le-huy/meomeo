@@ -85,22 +85,15 @@ function DeleteBlogDialog({ deleteMutation, onOpenChange, reading }) {
   );
 }
 
-function BlogActions({ createMutation, navigate, onDelete, publishMutation, reading, updateMutation }) {
+function BlogActions({ navigate, onDelete, onEdit, publishMutation, reading }) {
   return (
     <div className="flex items-center justify-end gap-1">
       <Button aria-label={`Xem ${reading.title}`} onClick={() => navigate(`/reading/${reading.slug}`)} size="icon" title="Xem bài viết" type="button" variant="ghost">
         <Eye size={16} />
       </Button>
-      <ReadingEditorDialog
-        createReadingMutation={createMutation}
-        reading={reading}
-        trigger={
-          <Button aria-label={`Sửa ${reading.title}`} size="icon" title="Chỉnh sửa" type="button" variant="ghost">
-            <Edit3 size={16} />
-          </Button>
-        }
-        updateReadingMutation={updateMutation}
-      />
+      <Button aria-label={`Sửa ${reading.title}`} onClick={() => onEdit(reading)} size="icon" title="Chỉnh sửa" type="button" variant="ghost">
+        <Edit3 size={16} />
+      </Button>
       <Button
         aria-label={reading.isPublished ? `Ẩn ${reading.title}` : `Xuất bản ${reading.title}`}
         disabled={publishMutation.isPending}
@@ -125,6 +118,8 @@ export default function AdminReadingsPage() {
   const [status, setStatus] = useState("all");
   const [currentPage, setCurrentPage] = useState(1);
   const [deletingReading, setDeletingReading] = useState(null);
+  const [editingReading, setEditingReading] = useState(null);
+  const [isCreating, setIsCreating] = useState(false);
   const listTopRef = useRef(null);
   const { data: readings = [], isLoading, isError, error } = useReadings({ includeUnpublished: true });
   const createReadingMutation = useCreateReading();
@@ -183,15 +178,9 @@ export default function AdminReadingsPage() {
             <h1 className="mt-2 font-display text-4xl font-normal tracking-tight sm:text-5xl">Quản lý blog</h1>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-ink-muted">Biên tập bài viết, quản lý lịch xuất bản và xây dựng bộ câu hỏi đọc hiểu đi kèm.</p>
           </div>
-          <ReadingEditorDialog
-            createReadingMutation={createReadingMutation}
-            trigger={
-              <Button className="w-full sm:w-auto" size="lg" type="button">
-                <Plus size={18} /> Viết bài mới
-              </Button>
-            }
-            updateReadingMutation={updateReadingMutation}
-          />
+          <Button className="w-full sm:w-auto" onClick={() => setIsCreating(true)} size="lg" type="button">
+            <Plus size={18} /> Viết bài mới
+          </Button>
         </header>
 
         <div className="grid border-b border-[#e6dfd8] sm:grid-cols-2 lg:grid-cols-4">
@@ -282,12 +271,11 @@ export default function AdminReadingsPage() {
                       <span className="text-xs font-semibold text-ink-muted">{formatReadingDate(reading.publishedAt)}</span>
                     </div>
                     <BlogActions
-                      createMutation={createReadingMutation}
                       navigate={navigate}
                       onDelete={setDeletingReading}
+                      onEdit={setEditingReading}
                       publishMutation={publishReadingMutation}
                       reading={reading}
-                      updateMutation={updateReadingMutation}
                     />
                   </div>
                 </article>
@@ -307,6 +295,22 @@ export default function AdminReadingsPage() {
         ) : null}
 
         <DeleteBlogDialog deleteMutation={deleteReadingMutation} onOpenChange={(open) => !open && setDeletingReading(null)} reading={deletingReading} />
+
+        <ReadingEditorDialog
+          createReadingMutation={createReadingMutation}
+          onClose={() => {
+            setEditingReading(null);
+            setIsCreating(false);
+          }}
+          onSaved={(updated) => {
+            if (editingReading) {
+              setEditingReading(updated);
+            }
+          }}
+          open={Boolean(editingReading || isCreating)}
+          reading={editingReading}
+          updateReadingMutation={updateReadingMutation}
+        />
       </div>
     </section>
   );

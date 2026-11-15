@@ -23,6 +23,7 @@ const videoBodySchema = z
     youtubeUrl: z.string().trim().min(1),
     title: z.string().trim().optional(),
     description: z.string().optional(),
+    thumbnailUrl: z.string().trim().optional(),
     level: z.enum(["A1", "A2", "B1", "B2", "C1"]).optional(),
     language: z.string().trim().optional(),
     isPublished: z.preprocess(optionalBoolean, z.boolean().optional()),

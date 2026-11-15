@@ -87,3 +87,24 @@ export const publishReadingSchema = z.object({
   }),
 });
 
+export const cleanFormatSchema = z.object({
+  body: z.object({
+    rawContent: z
+      .string()
+      .min(30, "Nội dung cần tối thiểu 30 ký tự để xử lý")
+      .max(100000, "Nội dung tối đa 100,000 ký tự"),
+    provider: z.enum(["openai", "deepseek"]).default("openai"),
+  }),
+});
+
+export const generateQuestionsSchema = z.object({
+  body: z.object({
+    content: z.string().min(50, "Nội dung bài viết cần tối thiểu 50 ký tự để tạo câu hỏi"),
+    count: z.number().int().min(1).max(10).default(3),
+    level: z
+      .enum(["TOEIC A2", "TOEIC B1", "TOEIC B2", "TOEIC C1", "IELTS 5.0-6.0", "IELTS 6.5+"])
+      .default("TOEIC B1"),
+    provider: z.enum(["openai", "deepseek"]).default("openai"),
+  }),
+});
+

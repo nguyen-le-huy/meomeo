@@ -1,4 +1,5 @@
-import { CheckCircle2, Clock3, Headphones, MoreVertical, Trash2 } from "lucide-react";
+import { CheckCircle2, Clock3, Headphones, MoreVertical, Pencil, Trash2 } from "lucide-react";
+import { useState } from "react";
 import { Badge } from "../../../components/ui/badge.jsx";
 import { Button } from "../../../components/ui/button.jsx";
 import {
@@ -10,6 +11,7 @@ import {
 } from "../../../components/ui/select.jsx";
 import { cn } from "../../../utils/cn.js";
 import { formatDuration, getTopicId } from "../utils/videoLibrary.js";
+import EditLessonMediaDialog from "./EditLessonMediaDialog.jsx";
 
 function getChannelName(video, topics, rawTopicId) {
   if (video.channelTitle) return video.channelTitle;
@@ -48,6 +50,7 @@ export default function LessonCard({
   updateVideoMutation,
   video,
 }) {
+  const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const isFeatured = isNew;
   const rawTopicId = getTopicId(video);
   const currentTopicValue = topics.some((topic) => topic._id === rawTopicId) ? rawTopicId : "__none__";
@@ -113,6 +116,21 @@ export default function LessonCard({
             <CheckCircle2 size={14} /> Done · {shadowingSession.averageScore || 0}đ
           </Badge>
         ) : null}
+
+        {isAdmin && (
+          <button
+            aria-label="Đổi tiêu đề hoặc ảnh bìa"
+            className="absolute right-1.5 top-1.5 z-10 flex h-7 w-7 items-center justify-center rounded-full bg-black/75 text-white opacity-0 shadow transition duration-150 hover:scale-105 hover:bg-coral group-hover:opacity-100"
+            onClick={(event) => {
+              event.stopPropagation();
+              setIsEditDialogOpen(true);
+            }}
+            title="Sửa tiêu đề & ảnh bìa"
+            type="button"
+          >
+            <Pencil size={13} />
+          </button>
+        )}
       </div>
 
       <div className="grid grid-cols-[1fr_32px] gap-3 pt-3">
@@ -128,12 +146,16 @@ export default function LessonCard({
         </div>
 
         <button
-          aria-label="Tùy chọn video"
+          aria-label={isAdmin ? "Chỉnh sửa bài học" : "Tùy chọn video"}
           className="flex h-8 w-8 items-center justify-center rounded-full text-ink-muted opacity-80 transition hover:bg-cream-soft hover:text-coal group-hover:opacity-100"
-          onClick={(event) => event.stopPropagation()}
+          onClick={(event) => {
+            event.stopPropagation();
+            if (isAdmin) setIsEditDialogOpen(true);
+          }}
+          title={isAdmin ? "Sửa tiêu đề & ảnh bìa" : "Tùy chọn"}
           type="button"
         >
-          <MoreVertical size={19} strokeWidth={2.3} />
+          {isAdmin ? <Pencil size={15} /> : <MoreVertical size={19} strokeWidth={2.3} />}
         </button>
       </div>
 
@@ -183,6 +205,19 @@ export default function LessonCard({
           </div>
           <div className="flex gap-2">
             <Button
+              className="gap-1.5 font-semibold text-coal dark:text-white"
+              onClick={(event) => {
+                event.stopPropagation();
+                setIsEditDialogOpen(true);
+              }}
+              size="sm"
+              title="Sửa tiêu đề & ảnh bìa"
+              type="button"
+              variant="outline"
+            >
+              <Pencil size={13} /> Sửa
+            </Button>
+            <Button
               onClick={(event) => {
                 event.stopPropagation();
                 publishVideoMutation.mutate({ id: video._id, isPublished: !video.isPublished });
@@ -207,6 +242,16 @@ export default function LessonCard({
               <Trash2 size={14} />
             </Button>
           </div>
+        </div>
+      ) : null}
+
+      {isAdmin ? (
+        <div onClick={(event) => event.stopPropagation()}>
+          <EditLessonMediaDialog
+            isOpen={isEditDialogOpen}
+            onClose={() => setIsEditDialogOpen(false)}
+            video={video}
+          />
         </div>
       ) : null}
     </article>

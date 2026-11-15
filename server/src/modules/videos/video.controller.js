@@ -9,6 +9,7 @@ import {
   getVideos,
   publishVideo,
   updateVideo,
+  updateVideoThumbnail,
 } from "./video.service.js";
 import { successResponse } from "../../utils/apiResponse.js";
 import { asyncHandler } from "../../utils/asyncHandler.js";
@@ -43,6 +44,14 @@ export const createVideoController = asyncHandler(async (req, res) => {
 export const updateVideoController = asyncHandler(async (req, res) => {
   const video = await updateVideo(req.validated.params.id, req.validated.body);
   return successResponse(res, "Video updated successfully", { video });
+});
+
+export const updateVideoThumbnailController = asyncHandler(async (req, res) => {
+  if (!req.file) {
+    throw createHttpError(400, "Vui lòng chọn file ảnh làm thumbnail");
+  }
+  const video = await updateVideoThumbnail(req.validated.params.id, req.file);
+  return successResponse(res, "Thumbnail updated successfully", { video });
 });
 
 export const deleteVideoController = asyncHandler(async (req, res) => {

@@ -229,6 +229,7 @@ export async function updateVideo(id, data) {
     if (metadata.video.viewCount !== undefined) video.viewCount = metadata.video.viewCount;
   }
   if (data.title !== undefined) video.title = data.title;
+  if (data.thumbnailUrl !== undefined) video.thumbnailUrl = data.thumbnailUrl;
   if (data.description !== undefined) video.description = data.description;
   if (data.level !== undefined) video.level = data.level;
   if (data.language !== undefined) video.language = data.language;
@@ -331,6 +332,16 @@ async function uploadThumbnailBuffer(buffer) {
     );
     Readable.from(buffer).pipe(stream);
   });
+}
+
+export async function updateVideoThumbnail(id, file) {
+  const video = await getVideoById(id, { admin: true });
+  const buffer = await fs.readFile(file.path);
+  const result = await uploadThumbnailBuffer(buffer);
+  await fs.unlink(file.path).catch(() => undefined);
+  video.thumbnailUrl = result.secure_url || result.url;
+  await video.save();
+  return video;
 }
 
 export async function createUploadedVideo(file, subtitleFile, thumbnailFile, data, adminUser) {

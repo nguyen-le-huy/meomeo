@@ -33,6 +33,14 @@ export function updateVideo(id, data) {
   return apiClient.patch(`/videos/${id}`, data);
 }
 
+export function uploadVideoThumbnail(id, file) {
+  const formData = new FormData();
+  formData.append("thumbnail", file);
+  return apiClient.patch(`/videos/${id}/thumbnail`, formData, {
+    headers: { "Content-Type": "multipart/form-data" },
+  });
+}
+
 export function deleteVideo(id) {
   return apiClient.delete(`/videos/${id}`);
 }

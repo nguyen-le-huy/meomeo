@@ -16,6 +16,7 @@ import {
   updateTranscriptSegment,
   updateVideo,
   uploadVideo,
+  uploadVideoThumbnail,
   saveShadowingSessionProgress,
   submitShadowingSession,
   getMyShadowingSession,
@@ -124,6 +125,17 @@ export function useUpdateVideo() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: ({ id, data }) => updateVideo(id, data),
+    onSuccess: (_, variables) => {
+      invalidateLibrary(queryClient);
+      queryClient.invalidateQueries({ queryKey: ["video", variables.id] });
+    },
+  });
+}
+
+export function useUpdateVideoThumbnail() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, file }) => uploadVideoThumbnail(id, file),
     onSuccess: (_, variables) => {
       invalidateLibrary(queryClient);
       queryClient.invalidateQueries({ queryKey: ["video", variables.id] });

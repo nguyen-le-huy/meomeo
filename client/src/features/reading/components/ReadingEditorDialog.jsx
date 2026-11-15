@@ -1,8 +1,9 @@
-import { Edit3, FilePlus2, Heading2, ImagePlus, ListPlus, Plus, Quote, RemoveFormatting, Trash2 } from "lucide-react";
+import { Edit3, FilePlus2, Heading2, ImagePlus, ListPlus, Plus, Quote, RemoveFormatting, Sparkles, Trash2 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Alert } from "../../../components/ui/alert.jsx";
 import { Button } from "../../../components/ui/button.jsx";
 import { Spinner } from "../../../components/ui/spinner.jsx";
+import { Toast } from "../../../components/ui/toast.jsx";
 import {
   Dialog,
   DialogContent,
@@ -13,6 +14,9 @@ import {
 } from "../../../components/ui/dialog.jsx";
 import { Input } from "../../../components/ui/input.jsx";
 import { Textarea } from "../../../components/ui/textarea.jsx";
+import { useCleanFormatMutation } from "../hooks/useReadings.js";
+import ReadingPreviewDiffModal from "./ReadingPreviewDiffModal.jsx";
+import ReadingQuizGeneratorDialog from "./ReadingQuizGeneratorDialog.jsx";
 
 const emptyQuestion = {
   prompt: "",
@@ -105,10 +109,21 @@ function toQuestionForm(question) {
   };
 }
 
+function deriveParagraphsFromHtml(html) {
+  const text = String(html || "")
+    .replace(/<\/(p|div|h[1-6]|li|blockquote|pre)>\s*/gi, "\n\n")
+    .replace(/<br\s*\/?>\s*/gi, "\n")
+    .replace(/<[^>]*>/g, "");
+  return text
+    .split(/\n{2,}|\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+}
+
 function buildPayload(form, questions, editorHtml) {
-  const paragraphsText = editorHtml
-    ? editorHtml.replace(/<[^>]*>/g, "")
-    : form.paragraphsText;
+  const paragraphs = editorHtml
+    ? deriveParagraphsFromHtml(editorHtml)
+    : parseParagraphs(form.paragraphsText);
 
   return {
     title: form.title,
@@ -124,7 +139,7 @@ function buildPayload(form, questions, editorHtml) {
     secondaryImageUrl: form.secondaryImageUrl,
     secondaryImageCredit: form.secondaryImageCredit,
     secondaryImageCaption: form.secondaryImageCaption,
-    paragraphs: parseParagraphs(paragraphsText),
+    paragraphs: paragraphs.length ? paragraphs : ["Nội dung bài viết"],
     bodyHtml: editorHtml || form.bodyHtml || undefined,
     questions: questions
       .map((question) => {
@@ -164,31 +179,49 @@ function extractValidationMessages(error) {
   return [...new Set(messages)];
 }
 
-export default function ReadingEditorDialog({ createReadingMutation, reading, trigger, updateReadingMutation }) {
-  const [isOpen, setIsOpen] = useState(false);
+export default function ReadingEditorDialog({
+  createReadingMutation,
+  onClose,
+  onSaved,
+  open = false,
+  reading = null,
+  updateReadingMutation,
+}) {
   const [form, setForm] = useState(emptyForm);
   const [questions, setQuestions] = useState([]);
-  const [draftReading, setDraftReading] = useState(null);
+  const [diffModalOpen, setDiffModalOpen] = useState(false);
+  const [aiCleanResult, setAiCleanResult] = useState(null);
+  const [toast, setToast] = useState(null);
   const getEditorBodyFromReading = (r) => r?.bodyHtml || (r?.paragraphs || []).map((p) => `<p>${p}</p>`).join("") || "";
-  const [editorBody, setEditorBody] = useState(() => getEditorBodyFromReading(reading));
+  const [editorBody, setEditorBody] = useState("");
   const isEditing = Boolean(reading?._id);
   const readingStats = useMemo(() => getReadingStats(form), [form]);
   const bodyEditorRef = useRef(null);
   const hydrationDoneRef = useRef(false);
   const savedEditorRangeRef = useRef(null);
-  const activeReading = draftReading || reading;
-  const editorHydrationKey = `${activeReading?._id || "new"}-${isOpen ? "open" : "closed"}`;
+  const cleanFormatMutation = useCleanFormatMutation();
+  const [aiProvider, setAiProvider] = useState("openai");
 
   useEffect(() => {
-    if (!isOpen) return;
-    setForm(toForm(activeReading));
-    setQuestions(activeReading?.questions?.length ? activeReading.questions.map(toQuestionForm) : []);
-    setEditorBody(getEditorBodyFromReading(activeReading));
+    if (!open) {
+      hydrationDoneRef.current = false;
+      return;
+    }
+
+    setForm(toForm(reading));
+    setQuestions(reading?.questions?.length ? reading.questions.map(toQuestionForm) : []);
+    const nextHtml = getEditorBodyFromReading(reading);
+    setEditorBody(nextHtml);
     hydrationDoneRef.current = false;
-  }, [activeReading, isOpen, reading]);
+
+    if (bodyEditorRef.current) {
+      bodyEditorRef.current.innerHTML = nextHtml;
+      hydrationDoneRef.current = true;
+    }
+  }, [open, reading?._id]);
 
   useEffect(() => {
-    if (!isOpen) return undefined;
+    if (!open) return undefined;
 
     const saveSelection = () => {
       const editor = bodyEditorRef.current;
@@ -201,7 +234,7 @@ export default function ReadingEditorDialog({ createReadingMutation, reading, tr
 
     document.addEventListener("selectionchange", saveSelection);
     return () => document.removeEventListener("selectionchange", saveSelection);
-  }, [isOpen]);
+  }, [open]);
 
   const setupBodyEditorRef = (node) => {
     bodyEditorRef.current = node;
@@ -287,39 +320,144 @@ export default function ReadingEditorDialog({ createReadingMutation, reading, tr
     setQuestions((current) => current.map((question, questionIndex) => (questionIndex === index ? { ...question, [field]: value } : question)));
   }
 
+  async function handleAiCleanFormat() {
+    const rawContent = bodyEditorRef.current?.innerHTML || editorBody || "";
+    if (!rawContent.trim()) return;
+    const result = await cleanFormatMutation.mutateAsync({ rawContent, provider: aiProvider });
+    setAiCleanResult(result);
+    setDiffModalOpen(true);
+  }
+
+  function handleDiffApply(result, applyMeta) {
+    if (!result?.cleanedHtml) return;
+    const nextHtml = result.cleanedHtml;
+    setEditorBody(nextHtml);
+
+    if (bodyEditorRef.current) {
+      bodyEditorRef.current.innerHTML = nextHtml;
+    }
+    requestAnimationFrame(() => {
+      if (bodyEditorRef.current) {
+        bodyEditorRef.current.innerHTML = nextHtml;
+      }
+    });
+
+    const plainText =
+      deriveParagraphsFromHtml(nextHtml).join("\n\n") ||
+      nextHtml.replace(/<[^>]*>/g, "").trim();
+
+    setForm((current) => ({
+      ...current,
+      bodyHtml: nextHtml,
+      paragraphsText: plainText,
+      ...(applyMeta
+        ? {
+            title: result.metadata?.suggestedTitle || current.title,
+            summary: result.metadata?.suggestedSummary || current.summary,
+            level: result.metadata?.suggestedLevel || current.level,
+          }
+        : {}),
+    }));
+
+    setDiffModalOpen(false);
+    cleanFormatMutation.reset();
+
+    const metaNote = applyMeta ? " Tiêu đề, tóm tắt và cấp độ đã được cập nhật." : "";
+    showToast(`Nội dung đã được chuẩn hóa thành công.${metaNote}`, "success");
+  }
+
+  function showToast(message, variant = "success") {
+    setToast({ message, variant });
+    setTimeout(() => setToast(null), 4000);
+  }
+
+  function handleQuizGenerated(aiQuestions, mode) {
+    // Convert API shape { prompt, choices, answer, explanation } → internal form shape
+    const toQuestionFormFromAi = (q) => {
+      const choiceIndex = q.choices.indexOf(q.answer);
+      return {
+        prompt: q.prompt,
+        choicesText: q.choices.join("\n"),
+        answerIndex: choiceIndex >= 0 ? choiceIndex : 0,
+        explanation: q.explanation,
+      };
+    };
+    const incoming = aiQuestions.map(toQuestionFormFromAi);
+    if (mode === "append") {
+      setQuestions((current) => [...current, ...incoming]);
+    } else {
+      setQuestions(incoming);
+    }
+    showToast(`✅ Đã tạo ${incoming.length} câu hỏi thành công.`, "success");
+  }
+
   async function submitReading(event) {
     event.preventDefault();
-    const editorHtml = bodyEditorRef.current?.innerHTML || form.bodyHtml || "";
+    const editorHtml = bodyEditorRef.current?.innerHTML || editorBody || form.bodyHtml || "";
     const payload = buildPayload(form, questions, editorHtml);
 
-    if (isEditing) {
-      const response = await updateReadingMutation.mutateAsync({ id: reading._id, data: payload });
-      setDraftReading(response?.data?.data?.reading || null);
-    } else {
-      const response = await createReadingMutation.mutateAsync(payload);
-      setDraftReading(response?.data?.data?.reading || null);
+    try {
+      if (isEditing) {
+        const response = await updateReadingMutation.mutateAsync({ id: reading._id, data: payload });
+        const updated = response?.data?.data?.reading || null;
+        if (updated) {
+          setForm(toForm(updated));
+          setQuestions(updated.questions?.length ? updated.questions.map(toQuestionForm) : questions);
+          const nextHtml = getEditorBodyFromReading(updated);
+          setEditorBody(nextHtml);
+          if (bodyEditorRef.current) {
+            bodyEditorRef.current.innerHTML = nextHtml;
+          }
+          onSaved?.(updated);
+        }
+        showToast("Lưu bài viết thành công.", "success");
+      } else {
+        const response = await createReadingMutation.mutateAsync(payload);
+        const created = response?.data?.data?.reading || null;
+        onSaved?.(created);
+        showToast("Tạo bài viết mới thành công.", "success");
+        onClose?.();
+      }
+    } catch (err) {
+      const msg = err?.response?.data?.message || "Không lưu được bài viết. Vui lòng kiểm tra lại.";
+      showToast(msg, "error");
     }
-
-    setIsOpen(false);
   }
 
   const activeError =
-    createReadingMutation.error?.response?.data?.message ||
-    updateReadingMutation.error?.response?.data?.message ||
+    createReadingMutation?.error?.response?.data?.message ||
+    updateReadingMutation?.error?.response?.data?.message ||
+    cleanFormatMutation?.error?.response?.data?.message ||
     "";
-  const validationMessages = extractValidationMessages(createReadingMutation.error).concat(extractValidationMessages(updateReadingMutation.error));
-  const isPending = createReadingMutation.isPending || updateReadingMutation.isPending;
+  const validationMessages = extractValidationMessages(createReadingMutation?.error).concat(
+    extractValidationMessages(updateReadingMutation?.error)
+  );
+  const isPending = Boolean(createReadingMutation?.isPending || updateReadingMutation?.isPending);
 
   return (
-    <Dialog onOpenChange={setIsOpen} open={isOpen}>
-      <DialogTrigger asChild>
-        {trigger || (
-          <Button type="button">
-            <FilePlus2 size={16} /> Viết bài mới
-          </Button>
-        )}
-      </DialogTrigger>
-      <DialogContent className="bottom-2 left-2 right-2 top-2 max-h-none w-auto max-w-none translate-x-0 translate-y-0 gap-0 overflow-y-auto overflow-x-hidden rounded-xl p-0 sm:bottom-4 sm:left-4 sm:right-4 sm:top-4">
+    <>
+      {toast && <Toast message={toast.message} onClose={() => setToast(null)} variant={toast.variant} />}
+      <Dialog
+        onOpenChange={(nextOpen) => {
+          if (!nextOpen) {
+            if (diffModalOpen) return;
+            onClose?.();
+          }
+        }}
+        open={open}
+      >
+        <DialogContent
+          className="bottom-2 left-2 right-2 top-2 max-h-none w-auto max-w-none translate-x-0 translate-y-0 gap-0 overflow-y-auto overflow-x-hidden rounded-xl p-0 sm:bottom-4 sm:left-4 sm:right-4 sm:top-4"
+          onEscapeKeyDown={(event) => {
+            if (diffModalOpen) event.preventDefault();
+          }}
+          onInteractOutside={(event) => {
+            event.preventDefault();
+          }}
+          onPointerDownOutside={(event) => {
+            event.preventDefault();
+          }}
+        >
         <DialogHeader className="sticky top-0 z-20 border-b border-[#e6dfd8] bg-canvas px-5 py-4 pr-12">
           <DialogTitle>{isEditing ? "Chỉnh sửa bài viết" : "Viết bài mới"}</DialogTitle>
           <DialogDescription>Soạn nội dung blog, thiết lập thông tin xuất bản và tạo câu hỏi đọc hiểu trong cùng một nơi.</DialogDescription>
@@ -412,6 +550,27 @@ export default function ReadingEditorDialog({ createReadingMutation, reading, tr
                         <RemoveFormatting size={15} /> Normal
                       </Button>
                       <select
+                        aria-label="AI Provider"
+                        className="h-8 rounded-md border border-[#d8d0c6] bg-canvas px-2 text-xs font-bold text-coal outline-none transition hover:bg-cream-soft focus:border-coral dark:border-[#2e2b27] dark:bg-[#1a1917] dark:text-[#faf9f5]"
+                        onChange={(e) => setAiProvider(e.target.value)}
+                        value={aiProvider}
+                      >
+                        <option value="openai">GPT</option>
+                        <option value="deepseek">DeepSeek</option>
+                      </select>
+                      <Button
+                        disabled={cleanFormatMutation.isPending || !(editorBody || "").trim()}
+                        isLoading={cleanFormatMutation.isPending}
+                        onClick={handleAiCleanFormat}
+                        size="sm"
+                        title="Làm sạch HTML rác và chuẩn hóa format bằng AI"
+                        type="button"
+                        variant="outline"
+                      >
+                        {!cleanFormatMutation.isPending && <Sparkles size={15} />}
+                        AI Format
+                      </Button>
+                      <select
                         aria-label="Cỡ chữ"
                         className="h-9 rounded-lg border border-transparent bg-transparent px-2 text-sm font-bold text-coal outline-none transition hover:bg-cream-soft focus:border-[#d8d0c6] focus:bg-white dark:focus:bg-[#252320]"
                         defaultValue=""
@@ -459,7 +618,6 @@ export default function ReadingEditorDialog({ createReadingMutation, reading, tr
                         className="medium-editor-body min-h-[420px] whitespace-pre-wrap pb-24 font-serif text-[21px] leading-[1.72] text-[#242424] outline-none empty:before:pointer-events-none empty:before:text-[#a8a29a] empty:before:content-[attr(data-placeholder)] dark:text-[#faf9f5] dark:empty:before:text-[#6c6a64]"
                         contentEditable
                         data-placeholder="Bắt đầu viết nội dung..."
-                        key={editorHydrationKey}
                         onInput={(event) => {
                           const nextHtml = event.currentTarget.innerHTML || "";
                           setEditorBody(nextHtml);
@@ -533,9 +691,17 @@ export default function ReadingEditorDialog({ createReadingMutation, reading, tr
                 <h3 className="text-sm font-black uppercase tracking-[0.12em] text-ink-muted">Câu hỏi đọc hiểu</h3>
                 <p className="mt-1 text-sm font-medium text-ink-muted">Tạo câu hỏi đọc hiểu riêng, mỗi đáp án một dòng và chọn đáp án đúng bằng số thứ tự.</p>
               </div>
-              <Button onClick={() => setQuestions((current) => [...current, emptyQuestion])} size="sm" type="button" variant="outline">
-                <Plus size={15} /> Thêm câu hỏi
-              </Button>
+              <div className="flex flex-wrap gap-2">
+                <ReadingQuizGeneratorDialog
+                  contentText={form.paragraphsText || (bodyEditorRef.current?.textContent ?? "")}
+                  defaultLevel={form.level}
+                  defaultProvider={aiProvider}
+                  onGenerated={handleQuizGenerated}
+                />
+                <Button onClick={() => setQuestions((current) => [...current, emptyQuestion])} size="sm" type="button" variant="outline">
+                  <Plus size={15} /> Thêm câu hỏi
+                </Button>
+              </div>
             </div>
 
             <div className="mt-5 grid gap-4">
@@ -589,7 +755,7 @@ export default function ReadingEditorDialog({ createReadingMutation, reading, tr
           </section>
 
           <div className="flex justify-end gap-2">
-            <Button onClick={() => setIsOpen(false)} type="button" variant="outline">
+            <Button onClick={onClose} type="button" variant="outline">
               Huỷ
             </Button>
             <Button disabled={isPending} type="submit">
@@ -598,8 +764,21 @@ export default function ReadingEditorDialog({ createReadingMutation, reading, tr
             </Button>
           </div>
         </form>
+
+        {/* AI Clean Format — Preview Diff Modal (rendered inside DialogContent to stay within Radix portal & focus trap) */}
+        <ReadingPreviewDiffModal
+          isOpen={diffModalOpen}
+          onApply={handleDiffApply}
+          onClose={() => {
+            setDiffModalOpen(false);
+            cleanFormatMutation.reset();
+          }}
+          originalHtml={bodyEditorRef.current?.innerHTML || editorBody}
+          result={aiCleanResult}
+        />
       </DialogContent>
     </Dialog>
+    </>
   );
 }
 

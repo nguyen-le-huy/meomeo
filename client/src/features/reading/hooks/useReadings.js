@@ -7,6 +7,8 @@ import {
   getReadings,
   publishReading,
   updateReading,
+  cleanFormatWithAi,
+  generateQuestionsWithAi,
 } from "../services/readingApi.js";
 
 function invalidateReadings(queryClient) {
@@ -57,7 +59,19 @@ export function useUpdateReading() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: ({ id, data }) => updateReading(id, data),
-    onSuccess: (_, variables) => {
+    onSuccess: (response, variables) => {
+      const updated = response?.data?.data?.reading;
+      if (updated) {
+        // Cập nhật ngay lập tức vào tất cả cache readings đang có (optimistic/direct sync)
+        queryClient.setQueriesData({ queryKey: ["readings"] }, (old) => {
+          if (!Array.isArray(old)) return old;
+          return old.map((item) => (item._id === updated._id ? { ...item, ...updated } : item));
+        });
+
+        // Cập nhật trực tiếp cache chi tiết bài viết
+        queryClient.setQueryData(["reading", updated.slug], updated);
+      }
+
       invalidateReadings(queryClient);
       queryClient.invalidateQueries({ queryKey: ["reading"] });
       if (variables?.data?.slug) queryClient.invalidateQueries({ queryKey: ["reading", variables.data.slug] });
@@ -78,6 +92,20 @@ export function usePublishReading() {
   return useMutation({
     mutationFn: ({ id, isPublished }) => publishReading(id, isPublished),
     onSuccess: () => invalidateReadings(queryClient),
+  });
+}
+
+export function useCleanFormatMutation() {
+  return useMutation({
+    mutationFn: ({ rawContent, provider }) =>
+      cleanFormatWithAi(rawContent, provider).then((r) => r.data.data),
+  });
+}
+
+export function useGenerateQuestionsMutation() {
+  return useMutation({
+    mutationFn: ({ content, count, level, provider }) =>
+      generateQuestionsWithAi(content, count, level, provider).then((r) => r.data.data),
   });
 }
 

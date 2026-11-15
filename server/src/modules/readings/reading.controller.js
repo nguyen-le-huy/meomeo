@@ -8,6 +8,7 @@ import {
   publishReading,
   updateReading,
 } from "./reading.service.js";
+import { cleanFormatWithAi, generateQuestionsWithAi } from "./readingAi.service.js";
 import { successResponse } from "../../utils/apiResponse.js";
 import { asyncHandler } from "../../utils/asyncHandler.js";
 
@@ -53,5 +54,17 @@ export const deleteReadingController = asyncHandler(async (req, res) => {
 export const publishReadingController = asyncHandler(async (req, res) => {
   const reading = await publishReading(req.validated.params.id, req.validated.body.isPublished);
   return successResponse(res, "Reading publish status updated successfully", { reading });
+});
+
+export const cleanFormatAiController = asyncHandler(async (req, res) => {
+  const { rawContent, provider } = req.validated.body;
+  const result = await cleanFormatWithAi(rawContent, provider);
+  return successResponse(res, "Content cleaned and formatted successfully", result);
+});
+
+export const generateQuestionsAiController = asyncHandler(async (req, res) => {
+  const { content, count, level, provider } = req.validated.body;
+  const result = await generateQuestionsWithAi(content, count, level, provider);
+  return successResponse(res, "Questions generated successfully", result);
 });
 
