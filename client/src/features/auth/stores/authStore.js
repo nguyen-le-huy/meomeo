@@ -25,17 +25,26 @@ export const useAuthStore = create((set) => ({
   user: storedAuth?.user || null,
   token: storedAuth?.token || null,
   isAuthenticated: Boolean(storedAuth?.token),
+  isVerified: false,
   setAuth: ({ user, token }) => {
     saveStoredAuth({ user, token });
-    set({ user, token, isAuthenticated: true });
+    set({ user, token, isAuthenticated: true, isVerified: true });
+  },
+  setVerifiedUser: (user) => {
+    set((state) => {
+      if (state.token) {
+        saveStoredAuth({ user, token: state.token });
+      }
+      return { user, isAuthenticated: Boolean(state.token), isVerified: true };
+    });
   },
   logout: () => {
     removeStoredAuth();
-    set({ user: null, token: null, isAuthenticated: false });
+    set({ user: null, token: null, isAuthenticated: false, isVerified: false });
   },
   clearAuth: () => {
     removeStoredAuth();
-    set({ user: null, token: null, isAuthenticated: false });
+    set({ user: null, token: null, isAuthenticated: false, isVerified: false });
   },
 }));
 

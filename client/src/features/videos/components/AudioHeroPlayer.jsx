@@ -1,5 +1,5 @@
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from "react";
-import { Headphones, Pause, Play, RefreshCw, SkipBack, SkipForward } from "lucide-react";
+import { Headphones, Music, Pause, Play, RefreshCw, SkipBack, SkipForward } from "lucide-react";
 import { resolveMediaUrl } from "../../../utils/resolveMediaUrl.js";
 
 /** Waveform bar heights — visual only */
@@ -19,8 +19,8 @@ function formatTime(sec) {
  *
  * Props:
  *  thumbnailUrl, title, videoUrl (the audio src), mediaType,
- *  segment, continuous,
- *  onPlayingChange, onTimeChange, onEndedChange, onReadyChange
+ *  segment, activeSegment, continuous,
+ *  onPlayingChange, onTimeChange, onEndedChange, onReadyChange, onSeekSegment
  */
 const AudioHeroPlayer = forwardRef(function AudioHeroPlayer(
   {
@@ -28,11 +28,13 @@ const AudioHeroPlayer = forwardRef(function AudioHeroPlayer(
     title,
     videoUrl: rawVideoUrl,
     segment,
+    activeSegment,
     continuous = false,
     onPlayingChange,
     onTimeChange,
     onEndedChange,
     onReadyChange,
+    onSeekSegment,
   },
   ref,
 ) {
@@ -172,7 +174,7 @@ const AudioHeroPlayer = forwardRef(function AudioHeroPlayer(
       />
 
       {/* Ambient background */}
-      <div className="relative w-full flex-1 flex flex-col items-center justify-center gap-6 p-6 sm:p-8 overflow-hidden bg-gradient-to-b from-[#13120f] via-[#1c1a15] to-[#0f0e0c]">
+      <div className="relative w-full flex-1 flex flex-col items-center justify-center gap-4 sm:gap-5 p-4 sm:p-6 overflow-hidden bg-gradient-to-b from-[#13120f] via-[#1c1a15] to-[#0f0e0c]">
         {/* Background glow from thumbnail */}
         {thumbnailUrl && (
           <img
@@ -187,7 +189,7 @@ const AudioHeroPlayer = forwardRef(function AudioHeroPlayer(
         <div
           className={[
             "relative z-10 shrink-0 rounded-2xl shadow-2xl transition-transform duration-500 overflow-hidden",
-            "w-32 h-32 sm:w-44 sm:h-44 lg:w-52 lg:h-52",
+            "w-28 h-28 sm:w-36 sm:h-36 lg:w-44 lg:h-44",
             isPlaying ? "scale-105 shadow-[0_0_60px_rgba(220,80,60,0.35)]" : "scale-100",
           ].join(" ")}
         >
@@ -223,13 +225,13 @@ const AudioHeroPlayer = forwardRef(function AudioHeroPlayer(
         </div>
 
         {/* Waveform visualizer */}
-        <div className="relative z-10 flex items-end justify-center gap-[3px] h-10">
+        <div className="relative z-10 flex items-end justify-center gap-[3px] h-7">
           {BARS.map((h, i) => (
             <span
               key={i}
               className="w-[3px] rounded-full transition-all duration-150"
               style={{
-                height: isPlaying ? `${Math.max(4, h * 0.4)}px` : "4px",
+                height: isPlaying ? `${Math.max(4, h * 0.3)}px` : "4px",
                 background: isPlaying
                   ? `hsl(${10 + i * 4}, 80%, ${55 + (h / 100) * 20}%)`
                   : "rgba(255,255,255,0.18)",
@@ -238,6 +240,32 @@ const AudioHeroPlayer = forwardRef(function AudioHeroPlayer(
               }}
             />
           ))}
+        </div>
+
+        {/* Live Lyrics right above timer (modern music player style) */}
+        <div className="relative z-10 w-full max-w-lg px-3 text-center min-h-[58px] flex flex-col items-center justify-center">
+          {activeSegment ? (
+            <div
+              key={activeSegment._id || activeSegment.startTime}
+              onClick={() => onSeekSegment?.(activeSegment.startTime)}
+              className="group cursor-pointer select-none transition-all duration-200 active:scale-[0.98]"
+              title="Nhấp để nghe lại câu này"
+            >
+              <p className="text-sm sm:text-base md:text-lg font-bold text-white drop-shadow-sm leading-snug line-clamp-2 transition-colors group-hover:text-coral">
+                {activeSegment.text}
+              </p>
+              {activeSegment.translationText ? (
+                <p className="mt-1 text-xs sm:text-sm font-medium text-[#ffd86b]/95 drop-shadow line-clamp-2 leading-relaxed">
+                  {activeSegment.translationText}
+                </p>
+              ) : null}
+            </div>
+          ) : (
+            <div className="flex items-center gap-2 text-white/35 text-xs sm:text-sm font-medium">
+              <Music size={14} className={isPlaying ? "animate-pulse text-coral" : ""} />
+              <span>{isPlaying ? "Đang phát audio..." : "Nhấn Play để bắt đầu nghe kèm lời"}</span>
+            </div>
+          )}
         </div>
 
         {/* Progress bar */}

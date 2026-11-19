@@ -1,4 +1,6 @@
 import { Router } from "express";
+import { requireAuth } from "../middlewares/auth.middleware.js";
+import { requireRole } from "../middlewares/role.middleware.js";
 import authRoutes from "../modules/auth/auth.routes.js";
 import userRoutes from "../modules/users/user.routes.js";
 import courseRoutes from "../modules/courses/course.routes.js";
@@ -23,7 +25,13 @@ import bunnyRoutes from "../modules/bunny/bunny.routes.js";
 
 const router = Router();
 
+// Public auth & external webhook routes
 router.use("/auth", authRoutes);
+router.use("/webhooks/bunny", bunnyRoutes);
+
+// All other API endpoints require an authenticated admin account
+router.use(requireAuth, requireRole("admin"));
+
 router.use("/users", userRoutes);
 router.use("/courses", courseRoutes);
 router.use("/vocabulary", vocabularyRoutes);
@@ -43,6 +51,5 @@ router.use("/readings", readingRoutes);
 router.use("/dictionary", dictionaryRoutes);
 router.use("/ebooks", ebookRoutes);
 router.use("/movies", movieRoutes);
-router.use("/webhooks/bunny", bunnyRoutes);
 
 export default router;

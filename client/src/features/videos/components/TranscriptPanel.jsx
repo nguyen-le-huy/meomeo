@@ -1,4 +1,4 @@
-import { NotebookPen, Plus, Save, Trash2 } from "lucide-react";
+import { Eye, EyeOff, NotebookPen, Plus, Save, Trash2 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Button } from "../../../components/ui/button.jsx";
 import { Spinner } from "../../../components/ui/spinner.jsx";
@@ -8,6 +8,7 @@ export default function TranscriptPanel({
   currentIndex,
   difficulty,
   editingSegmentId,
+  hideTranscript = false,
   isAdmin,
   isCreating,
   isDeleting = false,
@@ -15,6 +16,7 @@ export default function TranscriptPanel({
   onDelete,
   onEdit,
   onSelect,
+  onToggleHideTranscript,
   onUpdate,
   progressPercent,
   segments,
@@ -66,6 +68,22 @@ export default function TranscriptPanel({
       <div className="mb-3 flex items-center justify-between gap-3">
         <h2 className="eyebrow">Bản chép</h2>
         <div className="flex items-center gap-2">
+          {/* Hide/show transcript toggle */}
+          <button
+            aria-label={hideTranscript ? "Hiện transcript" : "Ẩn transcript"}
+            className={[
+              "inline-flex h-8 items-center gap-1.5 rounded-xl border px-2.5 text-xs font-black shadow-sm transition",
+              hideTranscript
+                ? "border-coral/40 bg-coral/10 text-coral hover:bg-coral/20"
+                : "border-[#e6dfd8] bg-white text-coal hover:bg-cream-soft dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5] dark:hover:bg-[#2c2925]",
+            ].join(" ")}
+            onClick={onToggleHideTranscript}
+            title={hideTranscript ? "Hiện transcript" : "Ẩn transcript"}
+            type="button"
+          >
+            {hideTranscript ? <Eye size={13} /> : <EyeOff size={13} />}
+            {hideTranscript ? "Hiện" : "Ẩn"}
+          </button>
           {isAdmin ? (
             <button
               className="inline-flex h-8 items-center gap-1 rounded-xl border border-[#e6dfd8] bg-white px-3 text-xs font-black text-coal shadow-sm transition hover:bg-cream-soft dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5] dark:hover:bg-[#2c2925]"
@@ -169,6 +187,10 @@ export default function TranscriptPanel({
                   onCancel={() => setEditingSegmentId("")}
                   onSave={(data) => onUpdate(item, data)}
                 />
+              ) : hideTranscript ? (
+                <p className="rounded-xl border border-dashed border-[#e6dfd8] bg-cream-soft/70 px-3 py-2.5 text-center text-xs font-bold text-ink-muted dark:border-[#2e2b27] dark:bg-[#1f1e1b] dark:text-[#a09d96]">
+                  Transcript đang ẩn
+                </p>
               ) : (
                 <MaskedTranscriptText difficulty={difficulty} text={item.text} />
               )}

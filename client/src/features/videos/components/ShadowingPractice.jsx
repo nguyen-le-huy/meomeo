@@ -3,6 +3,7 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  Eye,
   EyeOff,
   FilePenLine,
   GraduationCap,
@@ -177,7 +178,17 @@ export default function ShadowingPractice({
   }
 
   const [isRecording, setIsRecording] = useState(false);
-  const [isTranscriptVisible, setIsTranscriptVisible] = useState(true);
+  const [isTranscriptVisible, setIsTranscriptVisible] = useState(() => {
+    try { return localStorage.getItem("shadowing-hide-transcript") !== "1"; } catch { return true; }
+  });
+
+  function toggleTranscriptVisibility() {
+    setIsTranscriptVisible((current) => {
+      const next = !current;
+      try { localStorage.setItem("shadowing-hide-transcript", next ? "0" : "1"); } catch {}
+      return next;
+    });
+  }
   const [assessmentResult, setAssessmentResult] = useState(null);
   const [recordingError, setRecordingError] = useState("");
   const [segmentScores, setSegmentScores] = useState(() => loadSavedScores());
@@ -629,78 +640,66 @@ export default function ShadowingPractice({
 
                 <Button
                   className={cn(
-                    "gap-1 text-xs font-bold xl:hidden",
-                    isTranscriptVisible ? "text-coal" : "text-ink-muted",
+                    "gap-1.5 rounded-xl border text-xs font-bold",
+                    isTranscriptVisible
+                      ? "border-[#e6dfd8] bg-white text-coal hover:bg-cream-soft dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5] dark:hover:bg-[#2c2925]"
+                      : "border-coral/40 bg-coral/10 text-coral hover:bg-coral/20",
                   )}
-                  onClick={() => setIsTranscriptVisible((current) => !current)}
+                  onClick={toggleTranscriptVisibility}
                   size="sm"
                   type="button"
-                  variant="ghost"
+                  variant="outline"
                 >
-                  <EyeOff size={14} /> {isTranscriptVisible ? "Ẩn text" : "Hiện text"}
+                  {isTranscriptVisible ? <EyeOff size={14} /> : <Eye size={14} />}
+                  {isTranscriptVisible ? "Ẩn transcript" : "Hiện transcript"}
                 </Button>
               </div>
             </div>
 
-            <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
-              <div aria-hidden="true" />
-              <div className="flex items-center justify-center gap-2">
-                <Button
-                  className="h-11 w-11 rounded-full border-[#e6dfd8] bg-white shadow-sm transition hover:bg-cream-soft dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5] dark:hover:bg-[#2c2925]"
-                  disabled={currentIndex === 0 || !isYoutubeReady || locked}
-                  onClick={() => onMoveAndPlay(-1)}
-                  size="icon"
-                  type="button"
-                  variant="outline"
-                >
-                  <ChevronLeft size={18} />
-                </Button>
-                <Button
-                  className="h-11 w-11 rounded-full border-[#e6dfd8] bg-white shadow-sm transition hover:bg-cream-soft dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5] dark:hover:bg-[#2c2925]"
-                  disabled={!canUseSegment}
-                  onClick={onReplayCurrentSegment}
-                  size="icon"
-                  type="button"
-                  variant="outline"
-                >
-                  <RotateCcw size={18} />
-                </Button>
-                <Button
-                  className="h-11 w-11 rounded-full border-[#e6dfd8] bg-white shadow-sm transition hover:bg-cream-soft dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5] dark:hover:bg-[#2c2925]"
-                  disabled={!canUseSegment}
-                  onClick={onToggleCurrentSegmentPlayback}
-                  size="icon"
-                  type="button"
-                  variant="outline"
-                >
-                  {isPlayerPlaying ? <Pause size={18} /> : <Play size={18} />}
-                </Button>
-                <Button
-                  className="h-11 w-11 rounded-full border-[#e6dfd8] bg-white shadow-sm transition hover:bg-cream-soft dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5] dark:hover:bg-[#2c2925]"
-                  disabled={
-                    !isYoutubeReady ||
-                    locked ||
-                    (shadowingMode === "exam" ? !isCurrentSegmentPassed : currentIndex >= segments.length - 1)
-                  }
-                  onClick={onNext}
-                  size="icon"
-                  type="button"
-                  variant="outline"
-                >
-                  <ChevronRight size={18} />
-                </Button>
-              </div>
+            <div className="flex items-center justify-center gap-2">
               <Button
-                className={cn(
-                  "justify-self-end gap-2 text-sm font-bold xl:hidden",
-                  isTranscriptVisible ? "text-coal" : "text-ink-muted",
-                )}
-                onClick={() => setIsTranscriptVisible((current) => !current)}
-                size="sm"
+                className="h-11 w-11 rounded-full border-[#e6dfd8] bg-white shadow-sm transition hover:bg-cream-soft dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5] dark:hover:bg-[#2c2925]"
+                disabled={currentIndex === 0 || !isYoutubeReady || locked}
+                onClick={() => onMoveAndPlay(-1)}
+                size="icon"
                 type="button"
-                variant="ghost"
+                variant="outline"
               >
-                <EyeOff size={16} /> Trans
+                <ChevronLeft size={18} />
+              </Button>
+              <Button
+                className="h-11 w-11 rounded-full border-[#e6dfd8] bg-white shadow-sm transition hover:bg-cream-soft dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5] dark:hover:bg-[#2c2925]"
+                disabled={!canUseSegment}
+                onClick={onReplayCurrentSegment}
+                size="icon"
+                type="button"
+                variant="outline"
+              >
+                <RotateCcw size={18} />
+              </Button>
+              <Button
+                className="h-11 w-11 rounded-full border-[#e6dfd8] bg-white shadow-sm transition hover:bg-cream-soft dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5] dark:hover:bg-[#2c2925]"
+                disabled={!canUseSegment}
+                onClick={onToggleCurrentSegmentPlayback}
+                size="icon"
+                type="button"
+                variant="outline"
+              >
+                {isPlayerPlaying ? <Pause size={18} /> : <Play size={18} />}
+              </Button>
+              <Button
+                className="h-11 w-11 rounded-full border-[#e6dfd8] bg-white shadow-sm transition hover:bg-cream-soft dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5] dark:hover:bg-[#2c2925]"
+                disabled={
+                  !isYoutubeReady ||
+                  locked ||
+                  (shadowingMode === "exam" ? !isCurrentSegmentPassed : currentIndex >= segments.length - 1)
+                }
+                onClick={onNext}
+                size="icon"
+                type="button"
+                variant="outline"
+              >
+                <ChevronRight size={18} />
               </Button>
             </div>
 
@@ -876,6 +875,7 @@ export default function ShadowingPractice({
                     isActive={index === currentIndex}
                     isLocked={locked}
                     isSelectable={isSelectable}
+                    isTranscriptVisible={isTranscriptVisible}
                     item={item}
                     key={item._id}
                     onSelectSegment={handleSelectSegment}
@@ -1221,7 +1221,7 @@ function CurrentTurnCard({
   );
 }
 
-function TranscriptCard({ bestScore, index, isActive, isLocked, isSelectable, item, onSelectSegment, passed, shadowingMode }) {
+function TranscriptCard({ bestScore, index, isActive, isLocked, isSelectable, isTranscriptVisible = true, item, onSelectSegment, passed, shadowingMode }) {
   const scoreClass = bestScore !== undefined
     ? (passed ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300" : "bg-[#ffe2e2] text-[#e9414f] dark:bg-red-950/60 dark:text-red-300")
     : "bg-cream-soft text-ink-body dark:bg-[#252320] dark:text-[#faf9f5]";
@@ -1258,8 +1258,16 @@ function TranscriptCard({ bestScore, index, isActive, isLocked, isSelectable, it
                 <span className="text-xs font-black text-ink-muted">{formatDuration(Number(item.endTime || 0))}</span>
               </div>
             </div>
-            <p className="whitespace-normal text-sm font-black leading-6 text-coal dark:text-[#faf9f5]">{item.text}</p>
-            <TranslationLine text={item.translationText} />
+            {isTranscriptVisible ? (
+              <>
+                <p className="whitespace-normal text-sm font-black leading-6 text-coal dark:text-[#faf9f5]">{item.text}</p>
+                <TranslationLine text={item.translationText} />
+              </>
+            ) : (
+              <p className="rounded-xl border border-dashed border-[#e6dfd8] bg-cream-soft/70 px-3 py-2 text-center text-xs font-bold text-ink-muted dark:border-[#2e2b27] dark:bg-[#1f1e1b] dark:text-[#a09d96]">
+                Transcript đang ẩn
+              </p>
+            )}
           </div>
         </Button>
       </CardContent>

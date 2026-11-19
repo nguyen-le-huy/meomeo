@@ -1,8 +1,8 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowLeft, Eye, EyeOff, LockKeyhole } from "lucide-react";
+import { Eye, EyeOff, LockKeyhole } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { Link, useNavigate } from "react-router-dom";
+import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { z } from "zod";
 import { Button } from "../../../components/ui/button.jsx";
 import { ThemeToggle } from "../../../components/ui/ThemeToggle.jsx";
@@ -20,19 +20,28 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [loginError, setLoginError] = useState("");
   const navigate = useNavigate();
-  const setAuth = useAuthStore((state) => state.setAuth);
+  const location = useLocation();
+  const { isAuthenticated, isVerified, setAuth, user } = useAuthStore();
   const { formState: { errors, isSubmitting }, handleSubmit, register } = useForm({
     defaultValues: { username: "", password: "" },
     resolver: zodResolver(loginSchema),
   });
 
+  const redirectTarget = location.state?.from
+    ? `${location.state.from.pathname || "/"}${location.state.from.search || ""}`
+    : "/";
+
+  if (isAuthenticated && isVerified && user?.role === "admin") {
+    return <Navigate replace to={redirectTarget === "/login" ? "/" : redirectTarget} />;
+  }
+
   async function onSubmit(values) {
     setLoginError("");
     try {
       const response = await loginApi({ email: values.username, password: values.password });
-      const { user, token } = response.data.data;
-      setAuth({ user, token });
-      navigate("/", { replace: true });
+      const { user: loggedInUser, token } = response.data.data;
+      setAuth({ user: loggedInUser, token });
+      navigate(redirectTarget === "/login" ? "/" : redirectTarget, { replace: true });
     } catch (error) {
       setLoginError(error.response?.data?.message || "Đăng nhập thất bại");
     }
@@ -41,21 +50,18 @@ export default function LoginPage() {
   return (
     <main className="min-h-screen bg-canvas px-4 py-6 sm:px-6 lg:px-10 lg:py-10">
       <div className="mx-auto flex max-w-[1180px] items-center justify-between">
-        <Link aria-label="Meomeo home" className="inline-flex items-center" to="/">
+        <span aria-label="Meomeo" className="inline-flex items-center">
           <img alt="Meomeo" className="h-10 w-10 object-contain transition duration-200 dark:brightness-0 dark:invert" src="https://res.cloudinary.com/dknin0hhf/image/upload/v1781682627/Black_Cat_Sticker_psynzk.gif" />
-        </Link>
+        </span>
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <Button asChild variant="ghost">
-            <Link to="/"><ArrowLeft size={16} /> Về thư viện</Link>
-          </Button>
         </div>
       </div>
 
       <section className="mx-auto mt-10 grid max-w-[1180px] overflow-hidden rounded-2xl border border-[#e6dfd8] bg-cream lg:min-h-[650px] lg:grid-cols-[1.05fr_0.95fr]">
         <div className="relative hidden overflow-hidden bg-[#181715] p-12 text-canvas lg:flex lg:flex-col lg:justify-between">
           <div>
-            <p className="eyebrow !text-[#a09d96]">Admin workspace</p>
+            <p className="eyebrow !text-[#a09d96]">Private workspace</p>
             <h1 className="mt-8 max-w-lg font-display text-6xl leading-[1.05] tracking-tight">
               Nội dung tốt bắt đầu từ từng câu chữ.
             </h1>
@@ -63,7 +69,7 @@ export default function LoginPage() {
           <div className="relative">
             <div className="absolute -bottom-32 -right-28 h-80 w-80 rounded-full border-[55px] border-coral/90" />
             <p className="relative max-w-sm text-sm leading-6 text-[#a09d96]">
-              Thêm video, chỉnh transcript và xuất bản bài học ngay trong giao diện công khai.
+              Vui lòng đăng nhập tài khoản quản trị để sử dụng hệ thống.
             </p>
           </div>
         </div>
@@ -76,13 +82,13 @@ export default function LoginPage() {
                   <LockKeyhole size={20} />
                 </span>
                 <h2 className="font-display text-4xl font-normal tracking-tight">Đăng nhập admin</h2>
-                <p className="mt-3 text-sm leading-6 text-ink-muted">Khu vực này chỉ dành cho người quản trị nội dung.</p>
+                <p className="mt-3 text-sm leading-6 text-ink-muted">Đăng nhập tài khoản admin để truy cập và sử dụng web.</p>
               </div>
 
               <form className="space-y-5" onSubmit={handleSubmit(onSubmit)}>
                 <div>
                   <label className="mb-2 block text-sm font-semibold" htmlFor="login-username">Tài khoản</label>
-                  <Input autoComplete="username" className="h-12" id="login-username" placeholder="admin@example.com" {...register("username")} />
+                  <Input autoComplete="username" className="h-12" id="login-username" placeholder="Nhập tên đăng nhập" {...register("username")} />
                   {errors.username ? <p className="mt-2 text-sm text-red-600">{errors.username.message}</p> : null}
                 </div>
 

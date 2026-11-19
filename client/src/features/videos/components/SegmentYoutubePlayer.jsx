@@ -115,7 +115,9 @@ const SegmentYoutubePlayer = forwardRef(function SegmentYoutubePlayer(
       if (!targetSegment) return;
 
       const startTime = Number(options.startTime ?? targetSegment.startTime ?? 0);
-      const endTime = Number(targetSegment.endTime || startTime);
+      const rawEnd = Number(targetSegment.endTime ?? NaN);
+      // Only enforce a boundary if endTime is a valid number strictly greater than startTime
+      const endTime = !isNaN(rawEnd) && rawEnd > startTime ? rawEnd : null;
 
       stopBoundaryTimer();
       stopTimeTracker();
@@ -138,7 +140,7 @@ const SegmentYoutubePlayer = forwardRef(function SegmentYoutubePlayer(
 
       if (continuous) {
         startTimeTracker();
-      } else {
+      } else if (endTime !== null) {
         boundaryTimerRef.current = window.setInterval(() => {
           const currentTime = isHtml5
             ? Number(htmlMediaRef.current?.currentTime || 0)

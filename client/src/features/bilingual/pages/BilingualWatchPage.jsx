@@ -186,6 +186,8 @@ export default function BilingualWatchPage() {
                 title={video.title}
                 videoUrl={video.videoUrl}
                 mediaType={video.mediaType}
+                activeSegment={activeSegment}
+                onSeekSegment={handleSeek}
                 onEndedChange={setIsVideoEnded}
                 onReadyChange={setIsPlayerReady}
                 onPlayingChange={setIsPlaying}

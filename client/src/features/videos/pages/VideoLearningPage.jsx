@@ -42,7 +42,17 @@ export default function VideoLearningPage() {
   const [correctPraise, setCorrectPraise] = useState("");
   const [correctStickerUrl, setCorrectStickerUrl] = useState("");
   const [showAddTranscriptForm, setShowAddTranscriptForm] = useState(false);
+  const [hideTranscript, setHideTranscript] = useState(() => {
+    try { return localStorage.getItem("dictation-hide-transcript") === "1"; } catch { return false; }
+  });
 
+  function toggleHideTranscript() {
+    setHideTranscript((prev) => {
+      const next = !prev;
+      try { localStorage.setItem("dictation-hide-transcript", next ? "1" : "0"); } catch {}
+      return next;
+    });
+  }
   const { user } = useAuthStore();
   const isAdmin = user?.role === "admin";
   const { data: video, isLoading: isVideoLoading } = useVideo(id);
@@ -140,12 +150,8 @@ export default function VideoLearningPage() {
   function moveAndPlay(delta) {
     stopCorrectSound();
     const next = Math.min(Math.max(currentIndex + delta, 0), Math.max(segments.length - 1, 0));
-    const nextOptions =
-      delta > 0 && segment
-        ? { startTime: Math.min(Math.floor(Number(segment.endTime || 0)) + 1, Number(segments[next]?.endTime || 0)) }
-        : {};
-
-    playSegmentAt(next, nextOptions);
+    // Always use the target segment's own startTime — no need to guess from endTime
+    playSegmentAt(next);
   }
 
   function playNextOrContinueToEnd() {
@@ -347,6 +353,7 @@ export default function VideoLearningPage() {
           currentIndex={currentIndex}
           difficulty={difficulty}
           editingSegmentId={editingSegmentId}
+          hideTranscript={hideTranscript}
           isAdmin={isAdmin}
           isCreating={createSegmentMutation.isPending}
           isDeleting={deleteSegmentsMutation.isPending}
@@ -354,6 +361,7 @@ export default function VideoLearningPage() {
           onDelete={deleteSegments}
           onEdit={setEditingSegmentId}
           onSelect={playSegmentAt}
+          onToggleHideTranscript={toggleHideTranscript}
           onUpdate={updateSegment}
           progressPercent={progressPercent}
           segments={segments}

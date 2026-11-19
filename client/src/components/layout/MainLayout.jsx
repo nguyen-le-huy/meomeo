@@ -5,6 +5,7 @@ import { Button } from "../ui/button.jsx";
 import { ThemeToggle } from "../ui/ThemeToggle.jsx";
 import { useAuthStore } from "../../features/auth/stores/authStore.js";
 import { useTheme } from "../../hooks/useTheme.js";
+import { queryClient } from "../../services/queryClient.js";
 import DictionaryPopover from "../../features/dictionary/components/DictionaryPopover.jsx";
 
 const logoUrl = "https://res.cloudinary.com/dknin0hhf/image/upload/v1781682627/Black_Cat_Sticker_psynzk.gif";
@@ -97,9 +98,10 @@ export default function MainLayout() {
 
   function handleLogout() {
     logout();
+    queryClient.clear();
     setMobileOpen(false);
     setDictionaryOpen(false);
-    navigate("/", { replace: true });
+    navigate("/login", { replace: true });
   }
 
   function toggleDictionary(mode) {
@@ -110,81 +112,83 @@ export default function MainLayout() {
 
   return (
     <div className={`${isImmersivePage ? "h-[100dvh] overflow-hidden" : "min-h-screen"} flex flex-col bg-canvas text-coal`}>
-      <header className="sticky top-0 z-40 shrink-0 border-b bg-canvas/95 text-coal backdrop-blur-xl transition-colors duration-300">
-        <div className="relative mx-auto flex h-12 max-w-[1440px] items-center justify-between gap-6 px-4 sm:px-6 md:h-16 lg:px-10">
-          <Brand />
+      {!isVideoReadingPage && (
+        <header className="sticky top-0 z-40 shrink-0 border-b bg-canvas/95 text-coal backdrop-blur-xl transition-colors duration-300">
+          <div className="relative mx-auto flex h-12 max-w-[1440px] items-center justify-between gap-6 px-4 sm:px-6 md:h-16 lg:px-10">
+            <Brand />
 
-          <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 md:flex">
-            {navItems.map((item) => (
-              <HeaderNavLink item={item} key={item.to} />
-            ))}
-          </nav>
+            <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 md:flex">
+              {navItems.map((item) => (
+                <HeaderNavLink item={item} key={item.to} />
+              ))}
+            </nav>
 
-          <div className="hidden items-center gap-2 md:flex">
-            <ThemeToggle />
-            <div className="relative">
+            <div className="hidden items-center gap-2 md:flex">
+              <ThemeToggle />
+              <div className="relative">
+                <Button
+                  aria-expanded={dictionaryOpen}
+                  aria-label="Mở từ điển"
+                  onClick={() => toggleDictionary("desktop")}
+                  size="icon"
+                  type="button"
+                  variant="ghost"
+                >
+                  <img alt="Dịch" className="h-5 w-5 dark:brightness-0 dark:invert" src="https://res.cloudinary.com/dknin0hhf/image/upload/v1783514800/translate_zo4sh6.png" />
+                </Button>
+                {dictionaryOpen && dictionaryMode === "desktop" ? (
+                  <DictionaryPopover onClose={() => setDictionaryOpen(false)} />
+                ) : null}
+              </div>
+              {user?.role === "admin" ? (
+                <>
+                  <span className="mr-1 rounded-full bg-cream px-3 py-1.5 text-xs font-semibold text-ink-body">Admin</span>
+                  <Button aria-label="Đăng xuất" onClick={handleLogout} size="icon" type="button" variant="ghost">
+                    <LogOut size={17} />
+                  </Button>
+                </>
+              ) : (
+                <Button
+                  onClick={() => navigate("/login")}
+                  size="sm"
+                  type="button"
+                  variant="outline"
+                >
+                  <LogIn size={16} /> Admin
+                </Button>
+              )}
+            </div>
+
+            <div className="flex items-center gap-1 md:hidden">
+              <ThemeToggle />
               <Button
                 aria-expanded={dictionaryOpen}
                 aria-label="Mở từ điển"
-                onClick={() => toggleDictionary("desktop")}
+                className="h-9 w-9"
+                onClick={() => toggleDictionary("mobile")}
                 size="icon"
                 type="button"
                 variant="ghost"
               >
                 <img alt="Dịch" className="h-5 w-5 dark:brightness-0 dark:invert" src="https://res.cloudinary.com/dknin0hhf/image/upload/v1783514800/translate_zo4sh6.png" />
               </Button>
-              {dictionaryOpen && dictionaryMode === "desktop" ? (
-                <DictionaryPopover onClose={() => setDictionaryOpen(false)} />
-              ) : null}
-            </div>
-            {user?.role === "admin" ? (
-              <>
-                <span className="mr-1 rounded-full bg-cream px-3 py-1.5 text-xs font-semibold text-ink-body">Admin</span>
-                <Button aria-label="Đăng xuất" onClick={handleLogout} size="icon" type="button" variant="ghost">
-                  <LogOut size={17} />
-                </Button>
-              </>
-            ) : (
               <Button
-                onClick={() => navigate("/login")}
-                size="sm"
+                aria-label="Mở menu"
+                className="h-9 w-9"
+                onClick={() => {
+                  setMobileOpen(true);
+                  setDictionaryOpen(false);
+                }}
+                size="icon"
                 type="button"
-                variant="outline"
+                variant="ghost"
               >
-                <LogIn size={16} /> Admin
+                <Menu size={21} />
               </Button>
-            )}
+            </div>
           </div>
-
-          <div className="flex items-center gap-1 md:hidden">
-            <ThemeToggle />
-            <Button
-              aria-expanded={dictionaryOpen}
-              aria-label="Mở từ điển"
-              className="h-9 w-9"
-              onClick={() => toggleDictionary("mobile")}
-              size="icon"
-              type="button"
-              variant="ghost"
-            >
-              <img alt="Dịch" className="h-5 w-5 dark:brightness-0 dark:invert" src="https://res.cloudinary.com/dknin0hhf/image/upload/v1783514800/translate_zo4sh6.png" />
-            </Button>
-            <Button
-              aria-label="Mở menu"
-              className="h-9 w-9"
-              onClick={() => {
-                setMobileOpen(true);
-                setDictionaryOpen(false);
-              }}
-              size="icon"
-              type="button"
-              variant="ghost"
-            >
-              <Menu size={21} />
-            </Button>
-          </div>
-        </div>
-      </header>
+        </header>
+      )}
 
       {dictionaryOpen && dictionaryMode === "mobile" ? (
         <div className="fixed inset-0 z-50 md:hidden">

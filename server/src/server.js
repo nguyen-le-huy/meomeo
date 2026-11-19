@@ -11,9 +11,18 @@ async function startServer() {
   startYoutubeTranscriptWorker();
   startMovieStreamWorker();
 
-  app.listen(config.port, () => {
+  const server = app.listen(config.port, () => {
     console.log(`Server is running on port ${config.port}`);
   });
+
+  const shutdown = () => {
+    server.close(() => {
+      process.exit(0);
+    });
+  };
+
+  process.once("SIGTERM", shutdown);
+  process.once("SIGINT", shutdown);
 }
 
 startServer();
