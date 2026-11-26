@@ -85,6 +85,14 @@ const questionsOutputSchema = z.object({
     .min(1),
 });
 
+const translateArticleOutputSchema = z.object({
+  translatedTitle: z.string().default(""),
+  translatedSummary: z.string().default(""),
+  translatedHtml: z.string().min(1),
+  bilingualHtml: z.string().default(""),
+  translatedParagraphs: z.array(z.string()).default([]),
+});
+
 // ---------------------------------------------------------------------------
 // Core LLM caller — provider-aware, 1 retry
 // ---------------------------------------------------------------------------
@@ -220,4 +228,55 @@ Return ONLY valid JSON:
   }
 
   return { questions: parsed.data.questions.slice(0, count) };
+}
+
+export async function translateArticleWithAi({ content, title = "", summary = "", provider = "openai" }) {
+  const preClean = preCleanHtml(content);
+
+  const raw = await callLlm(
+    [
+      {
+        role: "system",
+        content: `You are an expert English-to-Vietnamese translator and editor for the English learning platform Meomeo.
+Translate English reading articles into natural, fluent, accurate, and culturally appropriate Vietnamese for Vietnamese learners.
+
+Rules:
+1. Translate accurately and idiomatically. Preserve paragraph and heading breaks.
+2. Output HTML with standard tags: <p> for paragraphs, <h2> for headings/subheadings, <blockquote> for quotes.
+3. "translatedTitle": Translate the title into Vietnamese (empty if none provided).
+4. "translatedSummary": Translate the summary into Vietnamese (empty if none provided).
+5. "translatedHtml": The entire article body translated into Vietnamese.
+6. "bilingualHtml": A bilingual version pairing each original English block with its Vietnamese translation underneath:
+   <p>English text...</p>
+   <p class="bilingual-vi">Bản dịch tiếng Việt...</p>
+   (For <h2> or <blockquote>, pair similarly with the translated version right below).
+7. "translatedParagraphs": An array of each translated paragraph/heading as plain text.
+
+Return ONLY valid JSON matching:
+{
+  "translatedTitle": "...",
+  "translatedSummary": "...",
+  "translatedHtml": "<p>...</p>",
+  "bilingualHtml": "<p>...</p><p class=\\"bilingual-vi\\">...</p>",
+  "translatedParagraphs": ["..."]
+}`,
+      },
+      {
+        role: "user",
+        content: `Translate this article into Vietnamese:
+${title ? `Title: ${title}\n` : ""}${summary ? `Summary: ${summary}\n` : ""}
+Article Body:
+${preClean}`,
+      },
+    ],
+    provider,
+  );
+
+  const parsed = translateArticleOutputSchema.safeParse(raw);
+  if (!parsed.success) {
+    console.error("[ReadingAI] translate-article Zod error:", JSON.stringify(parsed.error.flatten()));
+    throw createHttpError(502, "AI service returned an unexpected response format. Please try again.");
+  }
+
+  return parsed.data;
 }

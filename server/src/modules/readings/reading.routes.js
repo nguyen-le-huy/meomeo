@@ -10,6 +10,7 @@ import {
   updateReadingController,
   cleanFormatAiController,
   generateQuestionsAiController,
+  translateArticleAiController,
 } from "./reading.controller.js";
 import {
   createReadingSchema,
@@ -20,6 +21,7 @@ import {
   updateReadingSchema,
   cleanFormatSchema,
   generateQuestionsSchema,
+  translateArticleSchema,
 } from "./reading.validation.js";
 import {
   submitAttemptController,
@@ -41,6 +43,7 @@ const router = Router();
 // AI endpoints — admin only
 router.post("/ai/clean-format", requireAuth, requireRole("admin"), validate(cleanFormatSchema), cleanFormatAiController);
 router.post("/ai/generate-questions", requireAuth, requireRole("admin"), validate(generateQuestionsSchema), generateQuestionsAiController);
+router.post("/ai/translate-article", requireAuth, requireRole("admin"), validate(translateArticleSchema), translateArticleAiController);
 
 router.get("/", optionalAuth, validate(readingQuerySchema), getReadingsController);
 router.get("/latest", optionalAuth, getLatestReadingController);

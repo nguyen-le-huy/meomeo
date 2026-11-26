@@ -198,8 +198,8 @@ export default function VideoReadingAudioBar({
                   <span className="hidden sm:inline">Tự cuộn</span>
                   <span
                     className={cn(
-                      "h-2 w-2 rounded-full",
-                      autoScroll ? "bg-coral" : "bg-ink-muted/30",
+                      "h-2 w-2 rounded-full transition-colors",
+                      autoScroll ? "bg-coral shadow-[0_0_6px_rgba(204,120,92,0.6)]" : "bg-ink-muted/30",
                     )}
                   />
                 </Button>

@@ -186,6 +186,28 @@ export default function VideoReadingToolbar({
             ) : null}
           </div>
 
+          {/* Auto-scroll toggle */}
+          <Button
+            className={cn(
+              "h-8 gap-1.5 rounded-lg px-2 text-xs font-medium transition",
+              autoScroll
+                ? "bg-cream text-coral font-semibold dark:bg-coral/15"
+                : "text-ink-muted hover:bg-cream hover:text-coal dark:hover:bg-[#252320] dark:hover:text-[#faf9f5]",
+            )}
+            onClick={onToggleAutoScroll}
+            size="sm"
+            title={autoScroll ? "Tắt tự cuộn theo phụ đề" : "Bật tự cuộn theo phụ đề"}
+            variant="ghost"
+          >
+            <span className="hidden sm:inline">Tự cuộn</span>
+            <span
+              className={cn(
+                "h-2 w-2 rounded-full transition-colors",
+                autoScroll ? "bg-coral shadow-[0_0_6px_rgba(204,120,92,0.6)]" : "bg-ink-muted/30",
+              )}
+            />
+          </Button>
+
           {/* Mode switch menu */}
           <div className="relative">
             <Button

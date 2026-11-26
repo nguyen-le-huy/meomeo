@@ -46,6 +46,10 @@ const readingBodySchema = z
     secondaryImageCaption: z.string().trim().max(500).optional(),
     paragraphs: z.array(z.string().trim().min(1)).min(1).optional(),
     bodyHtml: z.string().max(500000).optional(),
+    translatedTitle: z.string().trim().max(250).optional(),
+    translatedSummary: z.string().trim().max(800).optional(),
+    translatedBodyHtml: z.string().max(500000).optional(),
+    translatedParagraphs: z.array(z.string().trim()).optional(),
     questions: z.array(questionSchema).optional(),
     isPublished: z.preprocess(optionalBoolean, z.boolean().optional()),
   })
@@ -104,6 +108,18 @@ export const generateQuestionsSchema = z.object({
     level: z
       .enum(["TOEIC A2", "TOEIC B1", "TOEIC B2", "TOEIC C1", "IELTS 5.0-6.0", "IELTS 6.5+"])
       .default("TOEIC B1"),
+    provider: z.enum(["openai", "deepseek"]).default("openai"),
+  }),
+});
+
+export const translateArticleSchema = z.object({
+  body: z.object({
+    content: z
+      .string()
+      .min(10, "Nội dung cần tối thiểu 10 ký tự để dịch")
+      .max(100000, "Nội dung tối đa 100,000 ký tự"),
+    title: z.string().max(300).optional().default(""),
+    summary: z.string().max(1000).optional().default(""),
     provider: z.enum(["openai", "deepseek"]).default("openai"),
   }),
 });

@@ -54,7 +54,7 @@ const VideoReadingLine = memo(function VideoReadingLine({
 
       <div
         className="flex-1 cursor-pointer select-text space-y-0.5 sm:space-y-1"
-        onClick={() => onPlaySegment?.(segment.startTime)}
+        onClick={() => onPlaySegment?.(segment.startTime, segment._id)}
         role="button"
         tabIndex={0}
       >
@@ -94,7 +94,7 @@ const VideoReadingLine = memo(function VideoReadingLine({
           className="flex h-7 w-7 items-center justify-center rounded-md bg-white/90 text-coal shadow-xs hover:bg-cream hover:text-coral dark:bg-[#252320] dark:text-[#faf9f5] dark:hover:bg-[#2c2925] dark:hover:text-coral"
           onClick={(e) => {
             e.stopPropagation();
-            onPlaySegment?.(segment.startTime);
+            onPlaySegment?.(segment.startTime, segment._id);
           }}
           title="Nghe câu này"
           type="button"

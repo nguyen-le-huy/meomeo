@@ -44,6 +44,10 @@ const readingLessonSchema = new mongoose.Schema(
       },
     },
     bodyHtml: { type: String, default: "" },
+    translatedTitle: { type: String, default: "", trim: true, maxlength: 220 },
+    translatedSummary: { type: String, default: "", trim: true, maxlength: 800 },
+    translatedBodyHtml: { type: String, default: "" },
+    translatedParagraphs: { type: [String], default: [] },
     questions: {
       type: [readingQuestionSchema],
       default: [],

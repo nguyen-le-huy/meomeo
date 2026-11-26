@@ -84,7 +84,7 @@ export default function VideoReadingPage() {
   const [playbackRate, setPlaybackRate] = useState(1);
   const [fontSize, setFontSize] = useState("md");
   const [displayMode, setDisplayMode] = useState("bilingual");
-  const [autoScroll, setAutoScroll] = useState(false);
+  const [autoScroll, setAutoScroll] = useState(true);
   const [showMiniPlayer, setShowMiniPlayer] = useState(false);
   const [editingSegment, setEditingSegment] = useState(null);
   const userScrollingTimeoutRef = useRef(null);
@@ -94,14 +94,43 @@ export default function VideoReadingPage() {
     video?.duration || loadedDuration || (segments.length ? segments[segments.length - 1].endTime : 0);
 
   const activeIndex = useMemo(() => {
-    return segments.findIndex(
+    if (!segments.length) return -1;
+    const exact = segments.findIndex(
       (segment) => currentTime >= segment.startTime && currentTime < segment.endTime,
     );
+    if (exact !== -1) return exact;
+
+    if (currentTime < segments[0].startTime) return -1;
+
+    for (let i = segments.length - 1; i >= 0; i--) {
+      const seg = segments[i];
+      if (currentTime >= seg.startTime) {
+        const nextSeg = segments[i + 1];
+        if (!nextSeg || currentTime < nextSeg.startTime) {
+          if (currentTime - seg.endTime < 2.0) {
+            return i;
+          }
+        }
+        break;
+      }
+    }
+    return -1;
   }, [currentTime, segments]);
 
   const activeSegment = activeIndex >= 0 ? segments[activeIndex] : null;
 
   const stanzas = useMemo(() => groupSegmentsIntoStanzas(segments), [segments]);
+
+  const scrollToSegment = useCallback((segmentId, smooth = true) => {
+    if (!segmentId) return;
+    const element = document.querySelector(`[data-segment-id="${segmentId}"]`);
+    if (element) {
+      element.scrollIntoView({
+        behavior: smooth ? "smooth" : "auto",
+        block: "center",
+      });
+    }
+  }, []);
 
   // Listen to manual user scroll to avoid fighting the user
   useEffect(() => {
@@ -112,7 +141,7 @@ export default function VideoReadingPage() {
       }
       userScrollingTimeoutRef.current = window.setTimeout(() => {
         isUserScrollingRef.current = false;
-      }, 3000);
+      }, 2500);
     }
 
     window.addEventListener("wheel", handleUserScroll, { passive: true });
@@ -129,40 +158,88 @@ export default function VideoReadingPage() {
   // Auto-scroll to active segment ONLY when autoScroll is enabled AND user is not manually scrolling
   useEffect(() => {
     if (!autoScroll || !activeSegment?._id || isUserScrollingRef.current) return;
-    const element = document.querySelector(`[data-segment-id="${activeSegment._id}"]`);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-  }, [activeSegment?._id, autoScroll]);
+    scrollToSegment(activeSegment._id, true);
+  }, [activeSegment?._id, autoScroll, scrollToSegment]);
 
   // Player handlers
-  const handlePlayFrom = useCallback((startTime) => {
-    playerRef.current?.playFrom(startTime);
-    setIsPlaying(true);
-  }, []);
+  const handlePlayFrom = useCallback(
+    (startTime, segmentId) => {
+      isUserScrollingRef.current = false;
+      if (userScrollingTimeoutRef.current) {
+        window.clearTimeout(userScrollingTimeoutRef.current);
+      }
+      setCurrentTime(startTime);
+      playerRef.current?.playFrom(startTime);
+      setIsPlaying(true);
+      if (autoScroll) {
+        const targetId = segmentId || activeSegment?._id;
+        if (targetId) {
+          requestAnimationFrame(() => {
+            scrollToSegment(targetId, true);
+          });
+        }
+      }
+    },
+    [activeSegment?._id, autoScroll, scrollToSegment],
+  );
 
   const handleTogglePlay = useCallback(() => {
     if (isPlaying) {
       playerRef.current?.pauseVideo();
       setIsPlaying(false);
     } else {
+      isUserScrollingRef.current = false;
+      if (userScrollingTimeoutRef.current) {
+        window.clearTimeout(userScrollingTimeoutRef.current);
+      }
       if (currentTime > 0) {
         playerRef.current?.playFrom(currentTime);
       } else {
         playerRef.current?.playVideo();
       }
       setIsPlaying(true);
+      if (autoScroll) {
+        const targetId = activeSegment?._id || segments[0]?._id;
+        if (targetId) {
+          requestAnimationFrame(() => {
+            scrollToSegment(targetId, true);
+          });
+        }
+      }
     }
-  }, [currentTime, isPlaying]);
+  }, [activeSegment?._id, autoScroll, currentTime, isPlaying, scrollToSegment, segments]);
+
+  const handleToggleAutoScroll = useCallback(() => {
+    setAutoScroll((prev) => {
+      const next = !prev;
+      if (next) {
+        isUserScrollingRef.current = false;
+        if (userScrollingTimeoutRef.current) {
+          window.clearTimeout(userScrollingTimeoutRef.current);
+        }
+        const targetId = activeSegment?._id || segments[0]?._id;
+        if (targetId) {
+          requestAnimationFrame(() => {
+            scrollToSegment(targetId, true);
+          });
+        }
+      }
+      return next;
+    });
+  }, [activeSegment?._id, scrollToSegment, segments]);
 
   const handleSeek = useCallback((time) => {
+    isUserScrollingRef.current = false;
+    if (userScrollingTimeoutRef.current) {
+      window.clearTimeout(userScrollingTimeoutRef.current);
+    }
     setCurrentTime(time);
     playerRef.current?.playFrom(time);
   }, []);
 
   const handleReplaySegment = useCallback(() => {
     if (activeSegment) {
-      handlePlayFrom(activeSegment.startTime);
+      handlePlayFrom(activeSegment.startTime, activeSegment._id);
     }
   }, [activeSegment, handlePlayFrom]);
 
@@ -248,7 +325,7 @@ export default function VideoReadingPage() {
         isAudio={isAudio}
         onCopyAll={handleCopyAll}
         onPrint={handlePrint}
-        onToggleAutoScroll={() => setAutoScroll((prev) => !prev)}
+        onToggleAutoScroll={handleToggleAutoScroll}
         onUpdateDisplayMode={setDisplayMode}
         onUpdateFontSize={setFontSize}
         videoId={video._id}
@@ -403,7 +480,7 @@ export default function VideoReadingPage() {
         onChangePlaybackRate={handleChangePlaybackRate}
         onReplaySegment={handleReplaySegment}
         onSeek={handleSeek}
-        onToggleAutoScroll={() => setAutoScroll((prev) => !prev)}
+        onToggleAutoScroll={handleToggleAutoScroll}
         onToggleMiniPlayer={() => setShowMiniPlayer((prev) => !prev)}
         onTogglePlay={handleTogglePlay}
         playbackRate={playbackRate}

@@ -1,5 +1,6 @@
-import { Edit3, FilePlus2, Heading2, ImagePlus, ListPlus, Plus, Quote, RemoveFormatting, Sparkles, Trash2 } from "lucide-react";
+import { Edit3, FilePlus2, Heading2, ImagePlus, Languages, ListPlus, Plus, Quote, RemoveFormatting, Sparkles, Trash2 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { cn } from "../../../utils/cn.js";
 import { Alert } from "../../../components/ui/alert.jsx";
 import { Button } from "../../../components/ui/button.jsx";
 import { Spinner } from "../../../components/ui/spinner.jsx";
@@ -14,9 +15,10 @@ import {
 } from "../../../components/ui/dialog.jsx";
 import { Input } from "../../../components/ui/input.jsx";
 import { Textarea } from "../../../components/ui/textarea.jsx";
-import { useCleanFormatMutation } from "../hooks/useReadings.js";
+import { useCleanFormatMutation, useTranslateArticleMutation } from "../hooks/useReadings.js";
 import ReadingPreviewDiffModal from "./ReadingPreviewDiffModal.jsx";
 import ReadingQuizGeneratorDialog from "./ReadingQuizGeneratorDialog.jsx";
+import ReadingTranslationModal from "./ReadingTranslationModal.jsx";
 
 const emptyQuestion = {
   prompt: "",
@@ -29,6 +31,8 @@ const emptyForm = {
   title: "",
   slug: "",
   summary: "",
+  translatedTitle: "",
+  translatedSummary: "",
   author: "Meo Meo English",
   authorRole: "Biên tập viên",
   level: "TOEIC A2",
@@ -41,6 +45,8 @@ const emptyForm = {
   secondaryImageCaption: "",
   paragraphsText: "",
   bodyHtml: "",
+  translatedBodyHtml: "",
+  translatedParagraphsText: "",
   isPublished: true,
 };
 
@@ -82,6 +88,8 @@ function toForm(reading) {
     title: reading.title || "",
     slug: reading.slug || "",
     summary: reading.summary || "",
+    translatedTitle: reading.translatedTitle || "",
+    translatedSummary: reading.translatedSummary || "",
     author: reading.author || "Meo Meo English",
     authorRole: reading.authorRole || "Biên tập viên",
     level: reading.level || "TOEIC A2",
@@ -94,6 +102,8 @@ function toForm(reading) {
     secondaryImageCaption: reading.secondaryImageCaption || "",
     paragraphsText: (reading.paragraphs || []).join("\n\n"),
     bodyHtml: reading.bodyHtml || "",
+    translatedBodyHtml: reading.translatedBodyHtml || "",
+    translatedParagraphsText: (reading.translatedParagraphs || []).join("\n\n"),
     isPublished: reading.isPublished ?? true,
   };
 }
@@ -120,10 +130,17 @@ function deriveParagraphsFromHtml(html) {
     .filter(Boolean);
 }
 
-function buildPayload(form, questions, editorHtml) {
-  const paragraphs = editorHtml
-    ? deriveParagraphsFromHtml(editorHtml)
+function buildPayload(form, questions, currentEditorHtml, activeLangTab = "en", otherBodyHtml = "") {
+  const enHtml = activeLangTab === "en" ? (currentEditorHtml || form.bodyHtml) : (otherBodyHtml || form.bodyHtml);
+  const viHtml = activeLangTab === "vi" ? (currentEditorHtml || form.translatedBodyHtml) : (otherBodyHtml || form.translatedBodyHtml);
+
+  const paragraphs = enHtml
+    ? deriveParagraphsFromHtml(enHtml)
     : parseParagraphs(form.paragraphsText);
+
+  const translatedParagraphs = viHtml
+    ? deriveParagraphsFromHtml(viHtml)
+    : parseParagraphs(form.translatedParagraphsText || "");
 
   return {
     title: form.title,
@@ -140,7 +157,11 @@ function buildPayload(form, questions, editorHtml) {
     secondaryImageCredit: form.secondaryImageCredit,
     secondaryImageCaption: form.secondaryImageCaption,
     paragraphs: paragraphs.length ? paragraphs : ["Nội dung bài viết"],
-    bodyHtml: editorHtml || form.bodyHtml || undefined,
+    bodyHtml: enHtml || undefined,
+    translatedTitle: form.translatedTitle || undefined,
+    translatedSummary: form.translatedSummary || undefined,
+    translatedBodyHtml: viHtml || undefined,
+    translatedParagraphs: translatedParagraphs.length ? translatedParagraphs : undefined,
     questions: questions
       .map((question) => {
         const choices = question.choicesText
@@ -191,15 +212,21 @@ export default function ReadingEditorDialog({
   const [questions, setQuestions] = useState([]);
   const [diffModalOpen, setDiffModalOpen] = useState(false);
   const [aiCleanResult, setAiCleanResult] = useState(null);
+  const [translationModalOpen, setTranslationModalOpen] = useState(false);
+  const [aiTranslateResult, setAiTranslateResult] = useState(null);
   const [toast, setToast] = useState(null);
   const getEditorBodyFromReading = (r) => r?.bodyHtml || (r?.paragraphs || []).map((p) => `<p>${p}</p>`).join("") || "";
+  const getTranslatedBodyFromReading = (r) => r?.translatedBodyHtml || (r?.translatedParagraphs || []).map((p) => `<p>${p}</p>`).join("") || "";
   const [editorBody, setEditorBody] = useState("");
+  const [translatedEditorBody, setTranslatedEditorBody] = useState("");
+  const [activeLangTab, setActiveLangTab] = useState("en"); // "en" | "vi"
   const isEditing = Boolean(reading?._id);
   const readingStats = useMemo(() => getReadingStats(form), [form]);
   const bodyEditorRef = useRef(null);
   const hydrationDoneRef = useRef(false);
   const savedEditorRangeRef = useRef(null);
   const cleanFormatMutation = useCleanFormatMutation();
+  const translateMutation = useTranslateArticleMutation();
   const [aiProvider, setAiProvider] = useState("openai");
 
   useEffect(() => {
@@ -211,7 +238,10 @@ export default function ReadingEditorDialog({
     setForm(toForm(reading));
     setQuestions(reading?.questions?.length ? reading.questions.map(toQuestionForm) : []);
     const nextHtml = getEditorBodyFromReading(reading);
+    const nextViHtml = getTranslatedBodyFromReading(reading);
     setEditorBody(nextHtml);
+    setTranslatedEditorBody(nextViHtml);
+    setActiveLangTab("en");
     hydrationDoneRef.current = false;
 
     if (bodyEditorRef.current) {
@@ -238,9 +268,12 @@ export default function ReadingEditorDialog({
 
   const setupBodyEditorRef = (node) => {
     bodyEditorRef.current = node;
-    if (node && !hydrationDoneRef.current && editorBody) {
-      node.innerHTML = editorBody;
-      hydrationDoneRef.current = true;
+    if (node && !hydrationDoneRef.current) {
+      const initialHtml = activeLangTab === "en" ? editorBody : translatedEditorBody;
+      if (initialHtml) {
+        node.innerHTML = initialHtml;
+        hydrationDoneRef.current = true;
+      }
     }
   };
 
@@ -248,11 +281,37 @@ export default function ReadingEditorDialog({
     setForm((current) => ({ ...current, [field]: value }));
   }
 
+  function switchLangTab(newTab) {
+    if (newTab === activeLangTab) return;
+    const currentDomHtml = bodyEditorRef.current?.innerHTML || "";
+
+    if (activeLangTab === "en") {
+      setEditorBody(currentDomHtml);
+      setActiveLangTab("vi");
+      const targetHtml = translatedEditorBody;
+      if (bodyEditorRef.current) {
+        bodyEditorRef.current.innerHTML = targetHtml;
+      }
+    } else {
+      setTranslatedEditorBody(currentDomHtml);
+      setActiveLangTab("en");
+      const targetHtml = editorBody;
+      if (bodyEditorRef.current) {
+        bodyEditorRef.current.innerHTML = targetHtml;
+      }
+    }
+  }
+
   function appendParagraphTemplate(template = "") {
-    const currentHtml = bodyEditorRef.current?.innerHTML || editorBody || "";
+    const currentHtml = bodyEditorRef.current?.innerHTML || (activeLangTab === "en" ? editorBody : translatedEditorBody) || "";
     const nextHtml = `${currentHtml.trim()}${currentHtml.trim() ? "\n\n" : ""}${template}`.trimStart();
-    setEditorBody(nextHtml);
-    setForm((current) => ({ ...current, paragraphsText: (bodyEditorRef.current?.textContent || current.paragraphsText || "") }));
+    if (activeLangTab === "en") {
+      setEditorBody(nextHtml);
+      setForm((current) => ({ ...current, paragraphsText: (bodyEditorRef.current?.textContent || current.paragraphsText || "") }));
+    } else {
+      setTranslatedEditorBody(nextHtml);
+      setForm((current) => ({ ...current, translatedParagraphsText: (bodyEditorRef.current?.textContent || current.translatedParagraphsText || "") }));
+    }
     requestAnimationFrame(() => {
       if (bodyEditorRef.current) bodyEditorRef.current.innerHTML = nextHtml;
       bodyEditorRef.current?.focus();
@@ -263,8 +322,13 @@ export default function ReadingEditorDialog({
   function updateEditorStateFromDom() {
     const editor = bodyEditorRef.current;
     if (!editor) return;
-    setEditorBody(editor.innerHTML || "");
-    updateField("paragraphsText", editor.textContent || "");
+    if (activeLangTab === "en") {
+      setEditorBody(editor.innerHTML || "");
+      updateField("paragraphsText", editor.textContent || "");
+    } else {
+      setTranslatedEditorBody(editor.innerHTML || "");
+      updateField("translatedParagraphsText", editor.textContent || "");
+    }
   }
 
   function restoreEditorSelection() {
@@ -366,6 +430,83 @@ export default function ReadingEditorDialog({
     showToast(`Nội dung đã được chuẩn hóa thành công.${metaNote}`, "success");
   }
 
+  async function handleAiTranslate() {
+    const currentDomHtml = bodyEditorRef.current?.innerHTML || "";
+    const englishContent = activeLangTab === "en" ? (currentDomHtml || editorBody || "") : (editorBody || "");
+    if (!englishContent.trim()) {
+      showToast("Vui lòng nhập nội dung bản gốc tiếng Anh trước khi dịch.", "warning");
+      return;
+    }
+    try {
+      const result = await translateMutation.mutateAsync({
+        content: englishContent,
+        title: form.title,
+        summary: form.summary,
+        provider: aiProvider,
+      });
+      setAiTranslateResult(result);
+      setTranslationModalOpen(true);
+    } catch (err) {
+      const msg = err?.response?.data?.message || "Không thể kết nối với dịch vụ AI để dịch bài.";
+      showToast(msg, "error");
+    }
+  }
+
+  function handleTranslationApply({ html, mode, translatedTitle, translatedSummary, translatedHtml, applyMeta }) {
+    if (mode === "separate") {
+      const viHtml = translatedHtml || html;
+      setTranslatedEditorBody(viHtml);
+      const viText = deriveParagraphsFromHtml(viHtml).join("\n\n");
+
+      setForm((current) => ({
+        ...current,
+        translatedBodyHtml: viHtml,
+        translatedParagraphsText: viText,
+        ...(applyMeta && translatedTitle ? { translatedTitle } : {}),
+        ...(applyMeta && translatedSummary ? { translatedSummary } : {}),
+      }));
+
+      // Switch to VI tab and load translation into DOM editor
+      setActiveLangTab("vi");
+      if (bodyEditorRef.current) {
+        bodyEditorRef.current.innerHTML = viHtml;
+      }
+      requestAnimationFrame(() => {
+        if (bodyEditorRef.current) bodyEditorRef.current.innerHTML = viHtml;
+      });
+
+      setTranslationModalOpen(false);
+      translateMutation.reset();
+      showToast("✅ Đã lưu bản dịch vào Bản tiếng Việt (VI) thành công! Bản gốc tiếng Anh (EN) vẫn được giữ nguyên vẹn.", "success");
+    } else if (mode === "bilingual") {
+      setEditorBody(html);
+      setForm((current) => ({
+        ...current,
+        bodyHtml: html,
+        paragraphsText: deriveParagraphsFromHtml(html).join("\n\n"),
+      }));
+      if (activeLangTab === "en" && bodyEditorRef.current) {
+        bodyEditorRef.current.innerHTML = html;
+      }
+      setTranslationModalOpen(false);
+      translateMutation.reset();
+      showToast("✅ Đã áp dụng nội dung song ngữ thành công.", "success");
+    } else {
+      // replace
+      if (activeLangTab === "en") {
+        setEditorBody(html);
+      } else {
+        setTranslatedEditorBody(html);
+      }
+      if (bodyEditorRef.current) {
+        bodyEditorRef.current.innerHTML = html;
+      }
+      setTranslationModalOpen(false);
+      translateMutation.reset();
+      showToast("✅ Đã thay thế nội dung thành công.", "success");
+    }
+  }
+
   function showToast(message, variant = "success") {
     setToast({ message, variant });
     setTimeout(() => setToast(null), 4000);
@@ -393,8 +534,10 @@ export default function ReadingEditorDialog({
 
   async function submitReading(event) {
     event.preventDefault();
-    const editorHtml = bodyEditorRef.current?.innerHTML || editorBody || form.bodyHtml || "";
-    const payload = buildPayload(form, questions, editorHtml);
+    const currentDomHtml = bodyEditorRef.current?.innerHTML || "";
+    const currentEditorHtml = currentDomHtml;
+    const otherBodyHtml = activeLangTab === "en" ? translatedEditorBody : editorBody;
+    const payload = buildPayload(form, questions, currentEditorHtml, activeLangTab, otherBodyHtml);
 
     try {
       if (isEditing) {
@@ -404,13 +547,15 @@ export default function ReadingEditorDialog({
           setForm(toForm(updated));
           setQuestions(updated.questions?.length ? updated.questions.map(toQuestionForm) : questions);
           const nextHtml = getEditorBodyFromReading(updated);
+          const nextViHtml = getTranslatedBodyFromReading(updated);
           setEditorBody(nextHtml);
+          setTranslatedEditorBody(nextViHtml);
           if (bodyEditorRef.current) {
-            bodyEditorRef.current.innerHTML = nextHtml;
+            bodyEditorRef.current.innerHTML = activeLangTab === "en" ? nextHtml : nextViHtml;
           }
           onSaved?.(updated);
         }
-        showToast("Lưu bài viết thành công.", "success");
+        showToast("Lưu bài viết thành công (đã cập nhật 2 phiên bản EN & VI).", "success");
       } else {
         const response = await createReadingMutation.mutateAsync(payload);
         const created = response?.data?.data?.reading || null;
@@ -428,6 +573,7 @@ export default function ReadingEditorDialog({
     createReadingMutation?.error?.response?.data?.message ||
     updateReadingMutation?.error?.response?.data?.message ||
     cleanFormatMutation?.error?.response?.data?.message ||
+    translateMutation?.error?.response?.data?.message ||
     "";
   const validationMessages = extractValidationMessages(createReadingMutation?.error).concat(
     extractValidationMessages(updateReadingMutation?.error)
@@ -440,7 +586,7 @@ export default function ReadingEditorDialog({
       <Dialog
         onOpenChange={(nextOpen) => {
           if (!nextOpen) {
-            if (diffModalOpen) return;
+            if (diffModalOpen || translationModalOpen) return;
             onClose?.();
           }
         }}
@@ -449,7 +595,7 @@ export default function ReadingEditorDialog({
         <DialogContent
           className="bottom-2 left-2 right-2 top-2 max-h-none w-auto max-w-none translate-x-0 translate-y-0 gap-0 overflow-y-auto overflow-x-hidden rounded-xl p-0 sm:bottom-4 sm:left-4 sm:right-4 sm:top-4"
           onEscapeKeyDown={(event) => {
-            if (diffModalOpen) event.preventDefault();
+            if (diffModalOpen || translationModalOpen) event.preventDefault();
           }}
           onInteractOutside={(event) => {
             event.preventDefault();
@@ -481,10 +627,46 @@ export default function ReadingEditorDialog({
           <section className="overflow-hidden rounded-xl border border-[#d8d0c6] bg-[#fbfaf6] shadow-[0_18px_60px_rgba(20,20,19,0.06)] dark:bg-[#1a1917]">
             <div className="border-b border-[#e6dfd8] bg-canvas px-5 py-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <h3 className="text-sm font-black uppercase tracking-[0.12em] text-ink-muted">Studio biên tập</h3>
-                  <p className="mt-1 text-sm font-medium text-ink-muted">Quản lý thông tin, hình ảnh và nội dung bài viết trước khi xuất bản.</p>
+                <div className="flex flex-wrap items-center gap-4">
+                  <div>
+                    <h3 className="text-sm font-black uppercase tracking-[0.12em] text-ink-muted">Studio biên tập</h3>
+                    <p className="mt-1 text-sm font-medium text-ink-muted">Quản lý 2 phiên bản bài viết: Bản gốc tiếng Anh và Bản dịch tiếng Việt.</p>
+                  </div>
+
+                  {/* Language Version Switcher */}
+                  <div className="flex items-center rounded-xl border border-[#d8d0c6] bg-cream-soft p-1 dark:border-[#38342f] dark:bg-[#181715]">
+                    <button
+                      className={cn(
+                        "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition",
+                        activeLangTab === "en"
+                          ? "bg-coal text-white shadow-xs dark:bg-coral dark:text-white"
+                          : "text-ink-muted hover:text-coal dark:hover:text-[#faf9f5]",
+                      )}
+                      onClick={() => switchLangTab("en")}
+                      type="button"
+                    >
+                      <span>🇺🇸 Bản gốc (EN)</span>
+                    </button>
+                    <button
+                      className={cn(
+                        "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition",
+                        activeLangTab === "vi"
+                          ? "bg-coral text-white shadow-xs"
+                          : "text-ink-muted hover:text-coal dark:hover:text-[#faf9f5]",
+                      )}
+                      onClick={() => switchLangTab("vi")}
+                      type="button"
+                    >
+                      <span>🇻🇳 Bản dịch (VI)</span>
+                      {form.translatedTitle || form.translatedBodyHtml ? (
+                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" title="Đã có bản dịch" />
+                      ) : (
+                        <span className="rounded bg-white/70 px-1 text-[10px] font-normal text-ink-muted dark:bg-[#252320]">Chưa có</span>
+                      )}
+                    </button>
+                  </div>
                 </div>
+
                 <div className="flex flex-wrap gap-2 text-xs font-black text-ink-muted">
                   <span className="rounded-full bg-cream px-3 py-1">{readingStats.wordCount} từ</span>
                   <span className="rounded-full bg-cream px-3 py-1">{readingStats.paragraphs.length} đoạn</span>
@@ -497,11 +679,17 @@ export default function ReadingEditorDialog({
               <div className="min-w-0 space-y-4 p-4 sm:p-5">
                 <div className="rounded-lg border border-[#e6dfd8] bg-canvas p-4 shadow-sm">
                   <div className="mb-3 flex items-center justify-between gap-3">
-                    <p className="text-xs font-black uppercase tracking-[0.12em] text-ink-muted">Thông tin xuất bản</p>
+                    <p className="text-xs font-black uppercase tracking-[0.12em] text-ink-muted">
+                      Thông tin xuất bản · {activeLangTab === "en" ? "🇺🇸 Bản gốc (EN)" : "🇻🇳 Bản dịch (VI)"}
+                    </p>
                     <span className="rounded-full bg-cream-soft px-3 py-1 text-xs font-bold text-ink-muted">Cài đặt bài viết</span>
                   </div>
                   <div className="grid gap-3 md:grid-cols-2">
-                    <Input onChange={(event) => updateField("title", event.target.value)} placeholder="Tiêu đề bài viết" required value={form.title} />
+                    {activeLangTab === "en" ? (
+                      <Input onChange={(event) => updateField("title", event.target.value)} placeholder="Tiêu đề tiếng Anh (Bản gốc)" required value={form.title} />
+                    ) : (
+                      <Input onChange={(event) => updateField("translatedTitle", event.target.value)} placeholder="Tiêu đề tiếng Việt (Bản dịch)" value={form.translatedTitle || ""} />
+                    )}
                     <Input onChange={(event) => updateField("slug", event.target.value)} placeholder="duong-dan-bai-viet" value={form.slug} />
                     <Input onChange={(event) => updateField("level", event.target.value)} placeholder="IELTS / TOEIC A2" value={form.level} />
                     <div className="flex h-10 items-center rounded-lg border border-[#d8d0c6] bg-cream-soft px-3.5 text-sm font-semibold text-ink-muted">
@@ -519,12 +707,20 @@ export default function ReadingEditorDialog({
 
                 <div className="rounded-lg border border-[#e6dfd8] bg-canvas p-4 shadow-sm">
                   <div className="mb-3 flex items-center justify-between gap-3">
-                    <p className="text-xs font-black uppercase tracking-[0.12em] text-ink-muted">Mô tả ngắn</p>
-                    <Button onClick={generateSummary} size="sm" type="button" variant="outline">
-                      Tạo từ đoạn đầu
-                    </Button>
+                    <p className="text-xs font-black uppercase tracking-[0.12em] text-ink-muted">
+                      Mô tả ngắn · {activeLangTab === "en" ? "🇺🇸 Bản gốc (EN)" : "🇻🇳 Bản dịch (VI)"}
+                    </p>
+                    {activeLangTab === "en" ? (
+                      <Button onClick={generateSummary} size="sm" type="button" variant="outline">
+                        Tạo từ đoạn đầu
+                      </Button>
+                    ) : null}
                   </div>
-                  <Textarea className="min-h-24 text-base leading-7" onChange={(event) => updateField("summary", event.target.value)} placeholder="Tóm tắt nội dung hiển thị trên danh sách bài viết" required value={form.summary} />
+                  {activeLangTab === "en" ? (
+                    <Textarea className="min-h-24 text-base leading-7" onChange={(event) => updateField("summary", event.target.value)} placeholder="Tóm tắt nội dung hiển thị trên danh sách bài viết (tiếng Anh)" required value={form.summary} />
+                  ) : (
+                    <Textarea className="min-h-24 text-base leading-7" onChange={(event) => updateField("translatedSummary", event.target.value)} placeholder="Tóm tắt nội dung bản tiếng Việt (tùy chọn)" value={form.translatedSummary || ""} />
+                  )}
                 </div>
 
                 <div className="rounded-lg border border-[#e6dfd8] bg-canvas p-4 shadow-sm">
@@ -543,7 +739,19 @@ export default function ReadingEditorDialog({
                   <div className="z-10 flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[#eee8df] bg-[#fffdf8]/95 px-4 py-3 backdrop-blur dark:border-[#2e2b27] dark:bg-[#1f1e1b]/95">
                     <div className="flex min-w-0 items-center gap-2">
                       <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#d8d0c6] text-lg font-light text-ink-muted">+</span>
-                      <span className="truncate text-xs font-black uppercase tracking-[0.14em] text-ink-muted">Nội dung bài viết</span>
+                      <span className="truncate text-xs font-black uppercase tracking-[0.14em] text-ink-muted">
+                        {activeLangTab === "en" ? "Nội dung bài viết (Bản gốc EN)" : "Nội dung bài viết (Bản dịch VI)"}
+                      </span>
+                      <span
+                        className={cn(
+                          "rounded px-2 py-0.5 text-[10px] font-bold uppercase",
+                          activeLangTab === "en"
+                            ? "bg-cream text-coal dark:bg-[#252320] dark:text-[#faf9f5]"
+                            : "bg-coral text-white",
+                        )}
+                      >
+                        {activeLangTab === "en" ? "EN" : "VI"}
+                      </span>
                     </div>
                     <div className="flex flex-wrap gap-2">
                       <Button onClick={formatSelectionAsNormalText} size="sm" type="button" variant="ghost">
@@ -569,6 +777,18 @@ export default function ReadingEditorDialog({
                       >
                         {!cleanFormatMutation.isPending && <Sparkles size={15} />}
                         AI Format
+                      </Button>
+                      <Button
+                        disabled={translateMutation.isPending || !(editorBody || "").trim()}
+                        isLoading={translateMutation.isPending}
+                        onClick={handleAiTranslate}
+                        size="sm"
+                        title="Dịch bài viết sang tiếng Việt bằng AI"
+                        type="button"
+                        variant="outline"
+                      >
+                        {!translateMutation.isPending && <Languages size={15} />}
+                        Dịch AI
                       </Button>
                       <select
                         aria-label="Cỡ chữ"
@@ -606,22 +826,50 @@ export default function ReadingEditorDialog({
                       <div className="mb-8 border-b border-[#eee8df] pb-6 dark:border-[#2e2b27]">
                         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8b8176] dark:text-[#a09d96]">{form.level || "Reading"}</p>
                         <h2 className="mt-3 font-serif text-4xl font-medium leading-[1.08] tracking-[-0.03em] text-[#242424] dark:text-[#faf9f5] sm:text-5xl">
-                          {form.title || "Tiêu đề bài viết"}
+                          {activeLangTab === "en" ? (form.title || "Tiêu đề bài viết (EN)") : (form.translatedTitle || "Tiêu đề bài viết (VI)")}
                         </h2>
                         <p className="mt-4 text-xl leading-8 text-[#6b6b6b] dark:text-[#a09d96]">
-                          {form.summary || "Viết mô tả ngắn ở phía trên, sau đó bắt đầu soạn nội dung bên dưới."}
+                          {activeLangTab === "en"
+                            ? (form.summary || "Viết mô tả ngắn ở phía trên, sau đó bắt đầu soạn nội dung bên dưới.")
+                            : (form.translatedSummary || "Viết mô tả ngắn tiếng Việt ở phía trên, hoặc bấm [Dịch AI] để tự sinh.")}
                         </p>
                       </div>
+
+                      {activeLangTab === "vi" && !translatedEditorBody.trim() && (
+                        <div className="mb-6 rounded-xl border border-dashed border-coral/40 bg-coral/5 p-5 text-center">
+                          <p className="text-sm font-bold text-coral">Chưa có nội dung bản dịch tiếng Việt</p>
+                          <p className="mt-1 text-xs text-ink-muted">
+                            Bạn có thể tự gõ nội dung tiếng Việt bên dưới hoặc bấm nút bên dưới để dịch tự động từ bản gốc tiếng Anh.
+                          </p>
+                          <Button
+                            className="mt-3"
+                            disabled={translateMutation.isPending || !(editorBody || "").trim()}
+                            isLoading={translateMutation.isPending}
+                            onClick={handleAiTranslate}
+                            size="sm"
+                            type="button"
+                          >
+                            {!translateMutation.isPending && <Languages size={15} />}
+                            Dịch từ bản gốc tiếng Anh bằng AI
+                          </Button>
+                        </div>
+                      )}
 
                       <div
                         aria-label="Article body editor"
                         className="medium-editor-body min-h-[420px] whitespace-pre-wrap pb-24 font-serif text-[21px] leading-[1.72] text-[#242424] outline-none empty:before:pointer-events-none empty:before:text-[#a8a29a] empty:before:content-[attr(data-placeholder)] dark:text-[#faf9f5] dark:empty:before:text-[#6c6a64]"
                         contentEditable
-                        data-placeholder="Bắt đầu viết nội dung..."
+                        data-placeholder={activeLangTab === "en" ? "Bắt đầu viết nội dung (tiếng Anh)..." : "Bắt đầu viết nội dung bản dịch (tiếng Việt)..."}
                         onInput={(event) => {
                           const nextHtml = event.currentTarget.innerHTML || "";
-                          setEditorBody(nextHtml);
-                          updateField("paragraphsText", event.currentTarget.textContent || "");
+                          const nextText = event.currentTarget.textContent || "";
+                          if (activeLangTab === "en") {
+                            setEditorBody(nextHtml);
+                            updateField("paragraphsText", nextText);
+                          } else {
+                            setTranslatedEditorBody(nextHtml);
+                            updateField("translatedParagraphsText", nextText);
+                          }
                         }}
                         onKeyDown={(event) => {
                           if (event.key !== "Enter") return;
@@ -637,8 +885,15 @@ export default function ReadingEditorDialog({
                           selection.removeAllRanges();
                           selection.addRange(range);
                           const editor = event.currentTarget;
-                          setEditorBody(editor.innerHTML || "");
-                          updateField("paragraphsText", editor.textContent || "");
+                          const nextHtml = editor.innerHTML || "";
+                          const nextText = editor.textContent || "";
+                          if (activeLangTab === "en") {
+                            setEditorBody(nextHtml);
+                            updateField("paragraphsText", nextText);
+                          } else {
+                            setTranslatedEditorBody(nextHtml);
+                            updateField("translatedParagraphsText", nextText);
+                          }
                         }}
                         ref={setupBodyEditorRef}
                         role="textbox"
@@ -652,9 +907,23 @@ export default function ReadingEditorDialog({
               <aside className="hidden border-t border-[#e6dfd8] bg-canvas p-4 xl:block xl:border-l xl:border-t-0">
                 <div className="sticky top-4 space-y-4">
                   <div>
-                    <p className="text-xs font-black uppercase tracking-[0.12em] text-ink-muted">Xem trước bài viết</p>
-                    <h4 className="mt-2 line-clamp-3 text-2xl font-black leading-tight">{form.title || "Bài viết chưa có tiêu đề"}</h4>
-                    <p className="mt-2 line-clamp-4 text-sm leading-6 text-ink-muted">{form.summary || "Mô tả ngắn sẽ hiển thị tại đây."}</p>
+                    <div className="flex items-center justify-between">
+                      <p className="text-xs font-black uppercase tracking-[0.12em] text-ink-muted">Xem trước bài viết</p>
+                      <span
+                        className={cn(
+                          "rounded px-1.5 py-0.5 text-[10px] font-bold uppercase",
+                          activeLangTab === "en" ? "bg-cream text-coal dark:bg-[#252320] dark:text-[#faf9f5]" : "bg-coral text-white"
+                        )}
+                      >
+                        {activeLangTab === "en" ? "Bản EN" : "Bản VI"}
+                      </span>
+                    </div>
+                    <h4 className="mt-2 line-clamp-3 text-2xl font-black leading-tight">
+                      {activeLangTab === "en" ? (form.title || "Bài viết chưa có tiêu đề") : (form.translatedTitle || "Chưa có tiêu đề tiếng Việt")}
+                    </h4>
+                    <p className="mt-2 line-clamp-4 text-sm leading-6 text-ink-muted">
+                      {activeLangTab === "en" ? (form.summary || "Mô tả ngắn sẽ hiển thị tại đây.") : (form.translatedSummary || "Mô tả tiếng Việt sẽ hiển thị tại đây.")}
+                    </p>
                   </div>
                   {form.imageUrl ? (
                     <figure className="overflow-hidden rounded-xl border border-[#e6dfd8]">
@@ -775,6 +1044,18 @@ export default function ReadingEditorDialog({
           }}
           originalHtml={bodyEditorRef.current?.innerHTML || editorBody}
           result={aiCleanResult}
+        />
+
+        {/* AI Translation — Preview & Apply Modal */}
+        <ReadingTranslationModal
+          isOpen={translationModalOpen}
+          onApply={handleTranslationApply}
+          onClose={() => {
+            setTranslationModalOpen(false);
+            translateMutation.reset();
+          }}
+          originalHtml={bodyEditorRef.current?.innerHTML || editorBody}
+          result={aiTranslateResult}
         />
       </DialogContent>
     </Dialog>

@@ -18,6 +18,10 @@ export function normalizeReading(reading) {
     secondaryImageCredit: reading.secondaryImageCredit || "Meomeo Library",
     paragraphs: reading.paragraphs || [],
     bodyHtml: reading.bodyHtml || "",
+    translatedTitle: reading.translatedTitle || "",
+    translatedSummary: reading.translatedSummary || "",
+    translatedBodyHtml: reading.translatedBodyHtml || "",
+    translatedParagraphs: reading.translatedParagraphs || [],
     questions: reading.questions || [],
   };
 }

@@ -8,7 +8,7 @@ import {
   publishReading,
   updateReading,
 } from "./reading.service.js";
-import { cleanFormatWithAi, generateQuestionsWithAi } from "./readingAi.service.js";
+import { cleanFormatWithAi, generateQuestionsWithAi, translateArticleWithAi } from "./readingAi.service.js";
 import { successResponse } from "../../utils/apiResponse.js";
 import { asyncHandler } from "../../utils/asyncHandler.js";
 
@@ -66,5 +66,11 @@ export const generateQuestionsAiController = asyncHandler(async (req, res) => {
   const { content, count, level, provider } = req.validated.body;
   const result = await generateQuestionsWithAi(content, count, level, provider);
   return successResponse(res, "Questions generated successfully", result);
+});
+
+export const translateArticleAiController = asyncHandler(async (req, res) => {
+  const { content, title, summary, provider } = req.validated.body;
+  const result = await translateArticleWithAi({ content, title, summary, provider });
+  return successResponse(res, "Article translated successfully", result);
 });
 

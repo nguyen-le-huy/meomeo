@@ -8,6 +8,7 @@ import { useReading } from "../hooks/useReadings.js";
 import { useMyAttempt, useSubmitAttempt, useAttempts, useDeleteAttempt } from "../hooks/useAttempts.js";
 import { normalizeReading } from "../utils/readingFormat.js";
 import { useAuthStore } from "../../auth/stores/authStore.js";
+import { cn } from "../../../utils/cn.js";
 
 const SAFE_TAGS = ["p", "div", "br", "img", "a", "strong", "em", "b", "i", "u", "h1", "h2", "h3", "h4", "h5", "h6", "figure", "figcaption", "blockquote", "ul", "ol", "li", "span", "hr", "pre", "code", "sub", "sup"];
 
@@ -370,6 +371,7 @@ export default function ReadingPracticePage() {
   const [localAnswers, setLocalAnswers] = useState({});
   const [showResult, setShowResult] = useState(false);
   const [showQuestions, setShowQuestions] = useState(false);
+  const [readingLang, setReadingLang] = useState("en");
   const highlightStorageKey = `reading-highlights-${lesson?._id || slug}`;
   const [highlights, setHighlights] = useState([]);
   const skipNextHighlightSaveRef = useRef(false);
@@ -383,6 +385,7 @@ export default function ReadingPracticePage() {
     setLocalAnswers({});
     setShowResult(false);
     setShowQuestions(false);
+    setReadingLang("en");
     submitMutation.reset();
   }, [slug]);
 
@@ -434,6 +437,12 @@ export default function ReadingPracticePage() {
   }
 
   const paragraphs = lesson.paragraphs || [lesson.passage].filter(Boolean);
+  const translatedParagraphs = lesson.translatedParagraphs || [];
+  const hasVietnamese = Boolean(
+    (lesson.translatedBodyHtml && lesson.translatedBodyHtml.trim()) ||
+    translatedParagraphs.length > 0 ||
+    (lesson.translatedTitle && lesson.translatedTitle.trim())
+  );
   const hasQuestions = lesson.questions.length > 0;
 
   const answers = submittedAttempt
@@ -481,9 +490,29 @@ export default function ReadingPracticePage() {
         <article className="bbc-article min-h-0 min-w-0 overflow-y-auto overflow-x-hidden rounded-xl border border-[#d8d0c6] bg-canvas shadow-sm">
           <div className="mx-auto min-w-0 max-w-[700px] overflow-x-hidden px-3 py-4 sm:px-6 lg:py-8">
             <header>
-              <h1 className="bbc-article-title">
-                {lesson.title}
-              </h1>
+              {readingLang === "vi" && lesson.translatedTitle ? (
+                <>
+                  <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-coral/10 px-2.5 py-0.5 text-xs font-bold text-coral">
+                    <span>🇻🇳</span> Bản dịch tiếng Việt
+                  </div>
+                  <h1 className="bbc-article-title">
+                    {lesson.translatedTitle}
+                  </h1>
+                </>
+              ) : readingLang === "bilingual" && lesson.translatedTitle ? (
+                <>
+                  <h1 className="bbc-article-title">
+                    {lesson.title}
+                  </h1>
+                  <h2 className="mt-3 font-serif text-2xl font-medium italic text-[#59554e] dark:text-[#b3afa8] sm:text-3xl">
+                    {lesson.translatedTitle}
+                  </h2>
+                </>
+              ) : (
+                <h1 className="bbc-article-title">
+                  {lesson.title}
+                </h1>
+              )}
               <p className="bbc-article-meta mt-5">{lesson.displayDate}</p>
               <div className="bbc-article-meta mt-4">
                 <p className="font-bold text-coal">{lesson.author}</p>
@@ -491,17 +520,64 @@ export default function ReadingPracticePage() {
               </div>
             </header>
 
-            <div className="bbc-article-toolbar mt-4 flex items-center gap-5 border-y border-[#d8d0c6] py-3">
-              <button className="inline-flex items-center gap-2" type="button">
-                Share <Share2 size={16} />
-              </button>
-              <button className="inline-flex items-center gap-2" type="button">
-                Save <Bookmark size={16} />
-              </button>
+            <div className="bbc-article-toolbar mt-4 flex flex-wrap items-center justify-between gap-3 border-y border-[#d8d0c6] py-3">
+              <div className="flex items-center gap-4">
+                <button className="inline-flex items-center gap-2" type="button">
+                  Share <Share2 size={16} />
+                </button>
+                <button className="inline-flex items-center gap-2" type="button">
+                  Save <Bookmark size={16} />
+                </button>
+              </div>
+
+              {hasVietnamese ? (
+                <div className="inline-flex items-center rounded-lg border border-[#d8d0c6] bg-cream-soft/80 p-0.5 text-xs font-bold dark:border-[#3a3732] dark:bg-[#252320]">
+                  <button
+                    className={cn(
+                      "flex items-center gap-1 rounded-md px-2.5 py-1 transition",
+                      readingLang === "en"
+                        ? "bg-canvas text-coal shadow-sm dark:bg-[#1a1917] dark:text-[#faf9f5]"
+                        : "text-ink-muted hover:text-coal"
+                    )}
+                    onClick={() => setReadingLang("en")}
+                    title="Bản gốc tiếng Anh"
+                    type="button"
+                  >
+                    <span>🇺🇸</span> EN Gốc
+                  </button>
+                  <button
+                    className={cn(
+                      "flex items-center gap-1 rounded-md px-2.5 py-1 transition",
+                      readingLang === "vi"
+                        ? "bg-coral text-white shadow-sm"
+                        : "text-ink-muted hover:text-coal"
+                    )}
+                    onClick={() => setReadingLang("vi")}
+                    title="Bản dịch tiếng Việt"
+                    type="button"
+                  >
+                    <span>🇻🇳</span> VI Dịch
+                  </button>
+                  <button
+                    className={cn(
+                      "flex items-center gap-1 rounded-md px-2.5 py-1 transition",
+                      readingLang === "bilingual"
+                        ? "bg-canvas text-coal shadow-sm dark:bg-[#1a1917] dark:text-[#faf9f5]"
+                        : "text-ink-muted hover:text-coal"
+                    )}
+                    onClick={() => setReadingLang("bilingual")}
+                    title="Hiển thị song ngữ đối chiếu"
+                    type="button"
+                  >
+                    <span>📖</span> Song ngữ
+                  </button>
+                </div>
+              ) : null}
+
               {hasQuestions ? (
                 <button
                   aria-pressed={!showQuestions}
-                  className="ml-auto inline-flex items-center gap-2"
+                  className="inline-flex items-center gap-2"
                   onClick={() => setShowQuestions((current) => !current)}
                   type="button"
                 >
@@ -521,7 +597,44 @@ export default function ReadingPracticePage() {
               <p className="bbc-article-caption mt-2">{lesson.imageCaption}</p>
             </figure>
 
-            {lesson.bodyHtml ? (
+            {readingLang === "vi" ? (
+              lesson.translatedBodyHtml ? (
+                <div className="mt-6">
+                  <BodyHtmlRenderer highlights={visibleHighlights} html={lesson.translatedBodyHtml} />
+                </div>
+              ) : translatedParagraphs.length > 0 ? (
+                <div className="bbc-article-body mt-6 space-y-5">
+                  {translatedParagraphs.map((paragraph, index) => (
+                    <RichParagraph highlights={visibleHighlights} key={index} value={paragraph} />
+                  ))}
+                </div>
+              ) : (
+                <div className="mt-6">
+                  <BodyHtmlRenderer highlights={visibleHighlights} html={lesson.bodyHtml} />
+                </div>
+              )
+            ) : readingLang === "bilingual" ? (
+              <div className="bbc-article-body mt-6 space-y-8">
+                {paragraphs.map((paragraph, index) => {
+                  const translatedPara = translatedParagraphs[index] || "";
+                  return (
+                    <div className="space-y-3" key={index}>
+                      <div className="text-[#242424] dark:text-[#faf9f5]">
+                        <RichParagraph highlights={visibleHighlights} value={paragraph} />
+                      </div>
+                      {translatedPara ? (
+                        <div className="rounded-xl border border-[#ded8ce] bg-[#fbf9f5] px-4 py-3.5 font-serif text-[18px] leading-[1.65] text-[#423e38] dark:border-[#2e2b27] dark:bg-[#1a1917] dark:text-[#cfcac2]">
+                          <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-coral">
+                            <span>🇻🇳</span> Bản dịch
+                          </div>
+                          <p>{translatedPara}</p>
+                        </div>
+                      ) : null}
+                    </div>
+                  );
+                })}
+              </div>
+            ) : lesson.bodyHtml ? (
               <div className="mt-6">
                 <BodyHtmlRenderer highlights={visibleHighlights} html={lesson.bodyHtml} />
               </div>

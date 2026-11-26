@@ -52,3 +52,7 @@ export function generateQuestionsWithAi(content, count, level, provider = "opena
   return apiClient.post("/readings/ai/generate-questions", { content, count, level, provider });
 }
 
+export function translateArticleWithAi({ content, title, summary, provider = "openai" }) {
+  return apiClient.post("/readings/ai/translate-article", { content, title, summary, provider });
+}
+

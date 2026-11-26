@@ -9,6 +9,7 @@ import {
   updateReading,
   cleanFormatWithAi,
   generateQuestionsWithAi,
+  translateArticleWithAi,
 } from "../services/readingApi.js";
 
 function invalidateReadings(queryClient) {
@@ -106,6 +107,13 @@ export function useGenerateQuestionsMutation() {
   return useMutation({
     mutationFn: ({ content, count, level, provider }) =>
       generateQuestionsWithAi(content, count, level, provider).then((r) => r.data.data),
+  });
+}
+
+export function useTranslateArticleMutation() {
+  return useMutation({
+    mutationFn: ({ content, title, summary, provider }) =>
+      translateArticleWithAi({ content, title, summary, provider }).then((r) => r.data.data),
   });
 }
 

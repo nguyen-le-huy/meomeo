@@ -33,7 +33,7 @@ export default function BilingualSubtitleList({
 
   useEffect(() => {
     if (activeRef.current) {
-      activeRef.current.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      activeRef.current.scrollIntoView({ behavior: "smooth", block: "center" });
     }
   }, [activeIndex]);
 

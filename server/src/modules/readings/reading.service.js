@@ -48,7 +48,13 @@ function sanitizePayload(data) {
       payload.paragraphs = deriveParagraphsFromHtml(payload.bodyHtml);
     }
   }
+  if (payload.translatedBodyHtml) {
+    if (!payload.translatedParagraphs || payload.translatedParagraphs.length === 0) {
+      payload.translatedParagraphs = deriveParagraphsFromHtml(payload.translatedBodyHtml);
+    }
+  }
   if (payload.paragraphs) payload.paragraphs = payload.paragraphs.map((paragraph) => paragraph.trim()).filter(Boolean);
+  if (payload.translatedParagraphs) payload.translatedParagraphs = payload.translatedParagraphs.map((paragraph) => paragraph.trim()).filter(Boolean);
   delete payload.durationLabel;
   delete payload.wordCount;
   delete payload.estimatedReadingMinutes;
