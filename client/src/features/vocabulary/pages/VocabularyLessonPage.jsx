@@ -36,7 +36,6 @@ function getNextLesson(dayId, lessonId) {
 const MATCH_REPETITIONS = 3;
 const MATCH_ROUND_SIZE = 3;
 const CORRECT_SOUND_URL = "https://res.cloudinary.com/dq6rydlgi/video/upload/v1784197327/ElevenLabs_Gentle_ding_for_saved_settings_confirmation_kafunf.mp3";
-const LESSON_CHARACTER_GIF_URL = "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExY2R4Y3lpaDA4OHlmMmw4MHJwYmExOGtndXF2NmJkajBxb2xndGNwcyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/lfHhjolWxCtpHTWvIV/giphy.gif";
 
 function playCorrectSound() {
   const audio = new Audio(CORRECT_SOUND_URL);
@@ -45,14 +44,7 @@ function playCorrectSound() {
 }
 
 function LessonCharacter() {
-  return (
-    <img
-      alt=""
-      className="h-16 w-16 shrink-0 object-contain"
-      draggable="false"
-      src={LESSON_CHARACTER_GIF_URL}
-    />
-  );
+  return null;
 }
 
 function AnswerFeedback({ correct, correctText = "Chính xác.", incorrectText }) {
@@ -219,7 +211,7 @@ function FlashcardsLesson({ day, lesson, onProgressChange }) {
                 <Volume2 size={18} />
               </button>
             ) : (
-              <span className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#e6dfd8] bg-canvas px-3 py-1.5 shadow-sm">
+              <span className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#e5e3df] bg-canvas px-3 py-1.5 shadow-sm">
                 <span className="font-mono text-lg font-semibold text-ink-muted">{word.phonetic}</span>
                 <button
                   aria-label="Nghe phát âm"
@@ -240,7 +232,7 @@ function FlashcardsLesson({ day, lesson, onProgressChange }) {
           <span className="vocabulary-flip-card-face vocabulary-flip-card-back">
             <button
               aria-label="Nghe từ"
-              className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-canvas text-coral shadow-sm ring-1 ring-[#e6dfd8] transition hover:bg-cream-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral/35"
+              className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-canvas text-coral shadow-sm ring-1 ring-[#e5e3df] transition hover:bg-cream-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral/35"
               onClick={(event) => {
                 event.stopPropagation();
                 playLearningAudio(card.type === "collocation" ? card.phrase : word.word, card.type === "word" ? word.audioUrl : "");
@@ -250,7 +242,7 @@ function FlashcardsLesson({ day, lesson, onProgressChange }) {
               <Volume2 size={17} />
             </button>
             <span className="block font-display text-3xl font-semibold text-coal sm:text-4xl">{backMeaning}</span>
-            <span className="mt-5 block w-full max-w-xl rounded-lg border border-[#e6dfd8] bg-canvas/75 p-4 text-left shadow-sm">
+            <span className="mt-5 block w-full max-w-xl rounded-lg border border-[#e5e3df] bg-canvas/75 p-4 text-left shadow-sm">
               <span className="block text-xs font-black uppercase tracking-wide text-coral">Ví dụ</span>
               <span className="mt-2 flex items-start gap-3 text-base font-semibold leading-7 text-ink-body">
                 <span className="min-w-0 flex-1">{backExample}</span>
@@ -397,13 +389,13 @@ function ChoiceLesson({ day, lesson, onProgressChange }) {
     if (state === "matched") return `${base} border-[#95dc7b] bg-[#f0ffe9] text-[#2d7b00] shadow-[0_2px_0_#95dc7b]`;
     if (state === "wrong") return `${base} border-red-300 bg-red-50 text-red-700`;
     if (state === "selected") return `${base} border-coral bg-[#fff4eb] text-coal shadow-[0_2px_0_#d6795d] ring-1 ring-coral/20`;
-    return `${base} border-[#e2ddd6] bg-white text-coal shadow-[0_2px_0_#e2ddd6] hover:border-coral/50 hover:bg-cream-soft`;
+    return `${base} border-[#e5e3df] bg-white text-coal shadow-[0_2px_0_#e5e3df] hover:border-coral/50 hover:bg-cream-soft`;
   }
 
   return (
     <div className="mt-6 sm:mt-8">
       <p className="mb-3 text-sm font-black text-ink-muted">Câu {roundIndex + 1} / {rounds.length}</p>
-      <div className="rounded-lg border border-[#e6dfd8] bg-[#fffdf9] p-2.5 shadow-sm sm:p-5">
+      <div className="rounded-lg border border-[#e5e3df] bg-[#fffdf9] p-2.5 shadow-sm sm:p-5">
         <p className="mb-3 px-1 text-base font-black leading-6 text-coal sm:mb-4 sm:px-0 sm:text-lg">Chọn các cặp tương ứng</p>
 
         <div className="grid grid-cols-2 gap-2 sm:gap-4">
@@ -508,16 +500,16 @@ function ListeningFillLesson({ day, lesson, onProgressChange }) {
 
       <div className="mt-6 flex items-start gap-3">
         <LessonCharacter />
-        <div className="relative flex-1 rounded-lg border border-[#e2ddd6] bg-white px-4 py-3 text-base font-semibold leading-7 text-ink-body shadow-[0_2px_0_#e2ddd6]">
+        <div className="relative flex-1 rounded-lg border border-[#e5e3df] bg-white px-4 py-3 text-base font-semibold leading-7 text-ink-body shadow-[0_2px_0_#e5e3df]">
           <span>{promptText}</span>
         </div>
       </div>
 
-      <div className="mt-6 min-h-[8.5rem] border-y border-[#e2ddd6] py-4">
+      <div className="mt-6 min-h-[8.5rem] border-y border-[#e5e3df] py-4">
         <div className="flex min-h-12 flex-wrap items-start gap-2">
           {selectedTokens.map((option) => (
             <button
-              className="rounded-lg border border-[#d8d2cb] bg-white px-3 py-2 text-sm font-bold text-coal shadow-[0_2px_0_#d8d2cb] transition hover:bg-cream-soft disabled:opacity-70"
+              className="rounded-lg border border-[#e5e3df] bg-white px-3 py-2 text-sm font-bold text-coal shadow-[0_2px_0_#e5e3df] transition hover:bg-cream-soft disabled:opacity-70"
               disabled={checked}
               key={option.id}
               onClick={() => removeToken(option)}
@@ -534,7 +526,7 @@ function ListeningFillLesson({ day, lesson, onProgressChange }) {
           const selected = selectedTokens.some((item) => item.id === option.id);
           return (
             <button
-              className={`rounded-lg border px-3 py-2 text-sm font-bold transition ${selected ? "invisible" : "border-[#d8d2cb] bg-white text-ink-body shadow-[0_2px_0_#d8d2cb] hover:bg-cream-soft"}`}
+              className={`rounded-lg border px-3 py-2 text-sm font-bold transition ${selected ? "invisible" : "border-[#e5e3df] bg-white text-ink-body shadow-[0_2px_0_#e5e3df] hover:bg-cream-soft"}`}
               disabled={checked || selected}
               key={option.id}
               onClick={() => selectToken(option)}
@@ -596,10 +588,10 @@ function ClozeQuizLesson({ day, lesson, onProgressChange }) {
 
       <div className="mt-6 flex items-center gap-3">
         <LessonCharacter />
-        <div className="inline-flex overflow-hidden rounded-lg border border-[#e2ddd6] bg-white shadow-[0_2px_0_#e2ddd6]">
+        <div className="inline-flex overflow-hidden rounded-lg border border-[#e5e3df] bg-white shadow-[0_2px_0_#e5e3df]">
           <button
             aria-label="Nghe câu"
-            className="flex h-12 w-14 items-center justify-center border-r border-[#e2ddd6] text-[#1cb0f6] transition hover:bg-[#eef9ff]"
+            className="flex h-12 w-14 items-center justify-center border-r border-[#e5e3df] text-[#1cb0f6] transition hover:bg-[#eef9ff]"
             onClick={() => playLearningAudio(word.example, word.exampleAudioUrl || word.audioUrl)}
             type="button"
           >
@@ -628,7 +620,7 @@ function ClozeQuizLesson({ day, lesson, onProgressChange }) {
         </div>
       </div>
 
-      <div className="mt-6 rounded-lg border border-[#e2ddd6] bg-white p-4 text-lg font-semibold leading-9 text-ink-body shadow-[0_2px_0_#e2ddd6]">
+      <div className="mt-6 rounded-lg border border-[#e5e3df] bg-white p-4 text-lg font-semibold leading-9 text-ink-body shadow-[0_2px_0_#e5e3df]">
         <span>{sentenceParts[0]}</span>
         <input
           aria-label="Từ còn thiếu"
@@ -661,7 +653,7 @@ export default function VocabularyLessonPage() {
 
   if (isLoading) return <LoadingState className="min-h-[60vh]" label="Đang tải nội dung bài học..." />;
   if (!day || !lesson) return <Navigate to="/vocabulary" replace />;
-  if (!day.words.length) return <div className="mx-auto mt-12 max-w-xl rounded-xl border border-dashed border-[#d8d0c6] bg-cream-soft/30 px-6 py-12 text-center"><h1 className="text-xl font-black">Bài này chưa có nội dung</h1><p className="mt-2 text-sm text-ink-muted">Admin cần thêm flashcard hoặc tạo câu hỏi trước khi học.</p><Button className="mt-5" onClick={() => window.history.back()} type="button" variant="outline"><ArrowLeft size={16} /> Quay lại</Button></div>;
+  if (!day.words.length) return <div className="mx-auto mt-12 max-w-xl rounded-lg border border-dashed border-[#c8c4be] bg-cream-soft/30 px-6 py-12 text-center"><h1 className="text-xl font-black">Bài này chưa có nội dung</h1><p className="mt-2 text-sm text-ink-muted">Admin cần thêm flashcard hoặc tạo câu hỏi trước khi học.</p><Button className="mt-5" onClick={() => window.history.back()} type="button" variant="outline"><ArrowLeft size={16} /> Quay lại</Button></div>;
 
   return (
     <LessonShell day={day} lesson={lesson} progressIndex={progressIndex} progressPercent={lessonProgressPercent}>

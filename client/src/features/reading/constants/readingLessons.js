@@ -11,11 +11,11 @@ export const readingLessons = [
     durationLabel: "5 phút",
     imageUrl:
       "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=80",
-    imageCredit: "Meomeo Library",
+    imageCredit: "LangPro Library",
     imageCaption: "Office notices are common in short TOEIC reading passages.",
     secondaryImageUrl:
       "https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=1200&q=80",
-    secondaryImageCredit: "Meomeo Library",
+    secondaryImageCredit: "LangPro Library",
     secondaryImageCaption: "Visitors usually need to check in before entering a work area.",
     summary: "Đọc một thông báo ngắn tại văn phòng và luyện trả lời câu hỏi TOEIC.",
     paragraphs: [

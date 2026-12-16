@@ -198,7 +198,7 @@ export default function VideoLibraryContent({
   return (
     <section className={className}>
       <div className="mb-8 flex items-end justify-between gap-4">
-        <h2 className="mt-2 font-display text-2xl font-normal tracking-tight sm:text-3xl">{title}</h2>
+        <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h2>
         {isAdmin ? (
           <VideoLibraryAdminActions
             createTopicMutation={createTopicMutation}

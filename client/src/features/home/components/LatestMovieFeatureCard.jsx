@@ -4,12 +4,12 @@ export default function LatestMovieFeatureCard({ movie, onOpenLibrary, onPlay })
   if (!movie) return null;
 
   return (
-    <section aria-labelledby="latest-movie-title" className="relative border-b border-[#e6dfd8] py-8 sm:py-10">
-      <article className="relative flex flex-col rounded-2xl bg-[#13141a] text-white shadow-2xl sm:flex-row">
+    <section aria-labelledby="latest-movie-title" className="relative border-b border-[#e5e3df] py-8 sm:py-10">
+      <article className="relative flex flex-col rounded-xl bg-[#13141a] text-white shadow-2xl sm:flex-row">
 
         {/* Poster */}
         <div
-          className="group relative cursor-pointer w-full shrink-0 overflow-hidden rounded-t-2xl sm:w-[280px] sm:rounded-l-2xl sm:rounded-tr-none lg:w-[320px]"
+          className="group relative cursor-pointer w-full shrink-0 overflow-hidden rounded-t-xl sm:w-[280px] sm:rounded-l-xl sm:rounded-tr-none lg:w-[320px]"
           onClick={onPlay}
         >
           {movie.poster ? (

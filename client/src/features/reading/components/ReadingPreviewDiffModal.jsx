@@ -24,12 +24,12 @@ export default function ReadingPreviewDiffModal({ isOpen, onClose, originalHtml,
   return (
     <div
       aria-modal="true"
-      className="absolute inset-0 z-50 flex flex-col overflow-hidden rounded-xl bg-canvas text-coal shadow-2xl dark:bg-[#1f1e1b] dark:text-[#faf9f5]"
+      className="absolute inset-0 z-50 flex flex-col overflow-hidden rounded-lg bg-canvas text-coal shadow-2xl dark:bg-[#1f1e1b] dark:text-[#faf9f5]"
       onClick={(e) => e.stopPropagation()}
       role="dialog"
     >
       {/* Header */}
-      <div className="sticky top-0 z-20 flex shrink-0 items-center justify-between border-b border-[#e6dfd8] bg-canvas px-5 py-4 dark:border-[#2e2b27] dark:bg-[#1f1e1b]">
+      <div className="sticky top-0 z-20 flex shrink-0 items-center justify-between border-b border-[#e5e3df] bg-canvas px-5 py-4 dark:border-[#2e2b27] dark:bg-[#1f1e1b]">
         <div>
           <h3 className="font-display text-xl font-medium sm:text-2xl">
             So sánh nội dung — Trước & Sau chuẩn hóa AI
@@ -49,7 +49,7 @@ export default function ReadingPreviewDiffModal({ isOpen, onClose, originalHtml,
       </div>
 
       {/* Metadata row */}
-      <div className="shrink-0 border-b border-[#e6dfd8] bg-cream-soft px-5 py-3 dark:border-[#2e2b27] dark:bg-[#252320]">
+      <div className="shrink-0 border-b border-[#e5e3df] bg-cream-soft px-5 py-3 dark:border-[#2e2b27] dark:bg-[#252320]">
         <p className="mb-2 text-xs font-black uppercase tracking-[0.12em] text-ink-muted">
           Thông tin AI trích xuất tự động
         </p>
@@ -80,8 +80,8 @@ export default function ReadingPreviewDiffModal({ isOpen, onClose, originalHtml,
       {/* Two-column diff body */}
       <div className="grid min-h-0 flex-1 grid-cols-1 md:grid-cols-2">
         {/* Left — original */}
-        <div className="flex min-h-0 flex-col border-b border-[#e6dfd8] md:border-b-0 md:border-r dark:border-[#2e2b27]">
-          <div className="sticky top-0 z-10 flex shrink-0 items-center gap-2 border-b border-[#e6dfd8] bg-[#fff8f0] px-5 py-2.5 dark:border-[#2e2b27] dark:bg-amber-950/40">
+        <div className="flex min-h-0 flex-col border-b border-[#e5e3df] md:border-b-0 md:border-r dark:border-[#2e2b27]">
+          <div className="sticky top-0 z-10 flex shrink-0 items-center gap-2 border-b border-[#e5e3df] bg-[#fff8f0] px-5 py-2.5 dark:border-[#2e2b27] dark:bg-amber-950/40">
             <FileText className="text-amber-500" size={15} />
             <span className="text-xs font-black uppercase tracking-[0.12em] text-amber-700 dark:text-amber-400">
               Bản gốc
@@ -95,7 +95,7 @@ export default function ReadingPreviewDiffModal({ isOpen, onClose, originalHtml,
 
         {/* Right — cleaned */}
         <div className="flex min-h-0 flex-col">
-          <div className="sticky top-0 z-10 flex shrink-0 items-center gap-2 border-b border-[#e6dfd8] bg-emerald-50 px-5 py-2.5 dark:border-[#2e2b27] dark:bg-emerald-950/40">
+          <div className="sticky top-0 z-10 flex shrink-0 items-center gap-2 border-b border-[#e5e3df] bg-emerald-50 px-5 py-2.5 dark:border-[#2e2b27] dark:bg-emerald-950/40">
             <BookOpen className="text-emerald-600" size={15} />
             <span className="text-xs font-black uppercase tracking-[0.12em] text-emerald-700 dark:text-emerald-400">
               Bản AI chuẩn hóa
@@ -109,7 +109,7 @@ export default function ReadingPreviewDiffModal({ isOpen, onClose, originalHtml,
       </div>
 
       {/* Footer */}
-      <div className="sticky bottom-0 z-20 flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-[#e6dfd8] bg-canvas px-5 py-4 dark:border-[#2e2b27] dark:bg-[#1f1e1b]">
+      <div className="sticky bottom-0 z-20 flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-[#e5e3df] bg-canvas px-5 py-4 dark:border-[#2e2b27] dark:bg-[#1f1e1b]">
         <label className="flex cursor-pointer items-center gap-2 text-sm font-semibold text-coal select-none dark:text-white">
           <input
             checked={applyMeta}

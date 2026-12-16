@@ -194,7 +194,7 @@ export default function TopicManagerDialog({
       open={isOpen}
     >
       <DialogTrigger asChild>
-        <Button className="rounded-xl" type="button" variant="outline">
+        <Button className="rounded-lg" type="button" variant="outline">
           <FolderPlus size={16} /> Topic
         </Button>
       </DialogTrigger>
@@ -206,7 +206,7 @@ export default function TopicManagerDialog({
 
         <div className="grid min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-5 lg:grid-cols-[1fr_1.1fr] lg:grid-rows-1">
           <form
-            className="self-start space-y-3 rounded-2xl border border-[#e6dfd8] bg-cream-soft p-4 lg:sticky lg:top-0"
+            className="self-start space-y-3 rounded-xl border border-[#e5e3df] bg-cream-soft p-4 lg:sticky lg:top-0"
             onSubmit={submitTopic}
           >
             <p className="text-sm font-black text-coal">{editingTopic ? "Sửa topic" : "Thêm topic mới"}</p>

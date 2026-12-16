@@ -41,7 +41,7 @@ export default function BilingualAdminToolbar({
   }
 
   return (
-    <div className="space-y-3 rounded-xl bg-cream-soft p-4">
+    <div className="space-y-3 rounded-lg bg-cream-soft p-4">
       <div className="flex flex-wrap items-center gap-2">
         <Badge variant={transcriptStatus === "completed" ? "success" : "warning"}>
           Transcript: {transcriptStatus}

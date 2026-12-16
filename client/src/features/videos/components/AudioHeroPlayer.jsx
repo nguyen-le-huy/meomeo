@@ -188,7 +188,7 @@ const AudioHeroPlayer = forwardRef(function AudioHeroPlayer(
         {/* Album art */}
         <div
           className={[
-            "relative z-10 shrink-0 rounded-2xl shadow-2xl transition-transform duration-500 overflow-hidden",
+            "relative z-10 shrink-0 rounded-xl shadow-2xl transition-transform duration-500 overflow-hidden",
             "w-28 h-28 sm:w-36 sm:h-36 lg:w-44 lg:h-44",
             isPlaying ? "scale-105 shadow-[0_0_60px_rgba(220,80,60,0.35)]" : "scale-100",
           ].join(" ")}
@@ -208,7 +208,7 @@ const AudioHeroPlayer = forwardRef(function AudioHeroPlayer(
           {/* Spinning vinyl ring overlay when playing */}
           {isPlaying && (
             <div
-              className="absolute inset-0 rounded-2xl border-2 border-white/10 animate-spin"
+              className="absolute inset-0 rounded-xl border-2 border-white/10 animate-spin"
               style={{ animationDuration: "8s" }}
             />
           )}

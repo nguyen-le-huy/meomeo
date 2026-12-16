@@ -98,7 +98,7 @@ export default function DictionaryPage() {
         <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="eyebrow flex items-center gap-2"><Languages size={14} /> Từ điển Anh–Việt</p>
-            <h1 className="mt-2 font-display text-3xl font-normal tracking-[-0.035em] text-coal sm:text-4xl">Tra từ theo ngữ cảnh</h1>
+            <h1 className="mt-2 font-display text-3xl font-semibold tracking-[-0.035em] text-coal sm:text-4xl">Tra từ theo ngữ cảnh</h1>
           </div>
           <p className="max-w-lg text-sm leading-relaxed text-ink-muted sm:text-right">
             Nghĩa tiếng Việt, IPA, cách dùng và ví dụ tự nhiên trong một lần tra.
@@ -112,10 +112,10 @@ export default function DictionaryPage() {
           <span className="hidden text-xs text-ink-muted sm:inline">Hỗ trợ từ đơn, cụm từ, câu và đoạn văn</span>
         </div>
 
-        <form className="relative mt-3 overflow-hidden rounded-2xl border border-[#d8d0c6] bg-canvas shadow-[0_18px_48px_rgba(20,20,19,0.08)]" onSubmit={handleSubmit}>
+        <form className="relative mt-3 overflow-hidden rounded-xl border border-[#c8c4be] bg-canvas shadow-[0_18px_48px_rgba(20,20,19,0.08)]" onSubmit={handleSubmit}>
           <span
             aria-hidden="true"
-            className="absolute left-1/2 top-2.5 z-10 hidden h-9 w-9 -translate-x-1/2 items-center justify-center rounded-full border border-[#d8d0c6] bg-canvas text-coal shadow-sm md:flex"
+            className="absolute left-1/2 top-2.5 z-10 hidden h-9 w-9 -translate-x-1/2 items-center justify-center rounded-full border border-[#c8c4be] bg-canvas text-coal shadow-sm md:flex"
             title="Anh sang Việt"
           >
             <ArrowLeftRight size={16} />
@@ -191,7 +191,7 @@ export default function DictionaryPage() {
                 ) : null}
 
                 {!loading && error ? (
-                  <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">{error}</div>
+                  <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">{error}</div>
                 ) : null}
 
                 {!loading && !error && !result ? (
@@ -221,7 +221,7 @@ export default function DictionaryPage() {
 
         <div className="mt-6 flex flex-wrap items-start justify-center gap-8">
           <Link className="group flex flex-col items-center gap-2 text-sm font-semibold text-ink-muted" to="/dictionary/history">
-            <span className="flex h-14 w-14 items-center justify-center rounded-full border border-[#d8d0c6] bg-canvas transition group-hover:border-coral/50 group-hover:bg-cream-soft group-hover:text-coral">
+            <span className="flex h-14 w-14 items-center justify-center rounded-full border border-[#c8c4be] bg-canvas transition group-hover:border-coral/50 group-hover:bg-cream-soft group-hover:text-coral">
               <Clock3 size={23} />
             </span>
             Nhật ký
@@ -229,7 +229,7 @@ export default function DictionaryPage() {
         </div>
 
         {!historyLoading && history.length ? (
-          <section className="mt-9 border-t border-[#e6dfd8] pt-6">
+          <section className="mt-9 border-t border-[#e5e3df] pt-6">
             <div className="flex items-center justify-between gap-3">
               <h2 className="text-sm font-semibold text-coal">Tra gần đây</h2>
               <Button asChild size="sm" variant="ghost"><Link to="/dictionary/history">Xem tất cả <ArrowRight size={14} /></Link></Button>
@@ -237,7 +237,7 @@ export default function DictionaryPage() {
             <div className="mt-3 flex flex-wrap gap-2">
               {history.map((item) => (
                 <button
-                  className="rounded-full border border-[#d8d0c6] bg-canvas px-4 py-2 text-sm font-semibold text-ink-body transition hover:border-coral/50 hover:bg-cream-soft hover:text-coral focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral/35"
+                  className="rounded-full border border-[#c8c4be] bg-canvas px-4 py-2 text-sm font-semibold text-ink-body transition hover:border-coral/50 hover:bg-cream-soft hover:text-coral focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral/35"
                   key={item._id}
                   onClick={() => selectHistoryItem(item)}
                   type="button"
@@ -253,7 +253,7 @@ export default function DictionaryPage() {
           <div className="mt-10 grid gap-3 sm:grid-cols-3">
             {suggestionQueries.map((suggestion, index) => (
               <button
-                className="flex items-center gap-3 rounded-xl border border-[#e6dfd8] bg-canvas p-4 text-left transition hover:-translate-y-0.5 hover:border-coral/40 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral/35"
+                className="flex items-center gap-3 rounded-lg border border-[#e5e3df] bg-canvas p-4 text-left transition hover:-translate-y-0.5 hover:border-coral/40 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral/35"
                 key={suggestion}
                 onClick={() => performLookup(suggestion)}
                 type="button"

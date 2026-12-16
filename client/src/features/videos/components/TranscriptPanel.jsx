@@ -64,7 +64,7 @@ export default function TranscriptPanel({
   }
 
   return (
-    <aside className="hidden min-h-0 flex-col rounded-2xl border border-[#e6dfd8] bg-white p-4 shadow-[0_18px_45px_rgba(20,20,19,0.07)] dark:border-[#2e2b27] dark:bg-[#1f1e1b] xl:flex xl:h-full xl:max-h-full">
+    <aside className="hidden min-h-0 flex-col rounded-xl border border-[#e5e3df] bg-white p-4 shadow-[0_18px_45px_rgba(20,20,19,0.07)] dark:border-[#2e2b27] dark:bg-[#1f1e1b] xl:flex xl:h-full xl:max-h-full">
       <div className="mb-3 flex items-center justify-between gap-3">
         <h2 className="eyebrow">Bản chép</h2>
         <div className="flex items-center gap-2">
@@ -72,10 +72,10 @@ export default function TranscriptPanel({
           <button
             aria-label={hideTranscript ? "Hiện transcript" : "Ẩn transcript"}
             className={[
-              "inline-flex h-8 items-center gap-1.5 rounded-xl border px-2.5 text-xs font-black shadow-sm transition",
+              "inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-black shadow-sm transition",
               hideTranscript
                 ? "border-coral/40 bg-coral/10 text-coral hover:bg-coral/20"
-                : "border-[#e6dfd8] bg-white text-coal hover:bg-cream-soft dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5] dark:hover:bg-[#2c2925]",
+                : "border-[#e5e3df] bg-white text-coal hover:bg-cream-soft dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5] dark:hover:bg-[#2c2925]",
             ].join(" ")}
             onClick={onToggleHideTranscript}
             title={hideTranscript ? "Hiện transcript" : "Ẩn transcript"}
@@ -86,7 +86,7 @@ export default function TranscriptPanel({
           </button>
           {isAdmin ? (
             <button
-              className="inline-flex h-8 items-center gap-1 rounded-xl border border-[#e6dfd8] bg-white px-3 text-xs font-black text-coal shadow-sm transition hover:bg-cream-soft dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5] dark:hover:bg-[#2c2925]"
+              className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#e5e3df] bg-white px-3 text-xs font-black text-coal shadow-sm transition hover:bg-cream-soft dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5] dark:hover:bg-[#2c2925]"
               onClick={() => setShowAddTranscriptForm((current) => !current)}
               type="button"
             >
@@ -95,7 +95,7 @@ export default function TranscriptPanel({
           ) : null}
           {isAdmin ? (
             <button
-              className="inline-flex h-8 items-center gap-1 rounded-xl border border-[#e6dfd8] bg-white px-3 text-xs font-black text-coal shadow-sm transition hover:bg-cream-soft disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5] dark:hover:bg-[#2c2925]"
+              className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#e5e3df] bg-white px-3 text-xs font-black text-coal shadow-sm transition hover:bg-cream-soft disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5] dark:hover:bg-[#2c2925]"
               disabled={!selectedIds.length || isDeleting}
               onClick={() => deleteSegments(selectedIds)}
               type="button"
@@ -138,8 +138,8 @@ export default function TranscriptPanel({
           segments.map((item, index) => (
             <div
               className={[
-                "rounded-2xl border p-4 text-sm shadow-sm transition",
-                index === currentIndex ? "border-coral bg-coral/5 shadow-[0_10px_24px_rgba(204,120,92,0.10)]" : "border-[#e6dfd8] bg-white hover:bg-cream-soft/60 dark:border-[#2e2b27] dark:bg-[#252320] dark:hover:bg-[#2c2925]",
+                "rounded-xl border p-4 text-sm shadow-sm transition",
+                index === currentIndex ? "border-coral bg-coral/5 shadow-[0_10px_24px_rgba(204,120,92,0.10)]" : "border-[#e5e3df] bg-white hover:bg-cream-soft/60 dark:border-[#2e2b27] dark:bg-[#252320] dark:hover:bg-[#2c2925]",
               ].join(" ")}
               key={item._id}
             >
@@ -154,7 +154,7 @@ export default function TranscriptPanel({
                     />
                   ) : null}
                   <button
-                    className="rounded-xl border border-[#e6dfd8] bg-cream-soft px-3 py-1 text-sm font-black text-coal dark:border-[#38342f] dark:bg-[#2e2b27] dark:text-[#faf9f5]"
+                    className="rounded-lg border border-[#e5e3df] bg-cream-soft px-3 py-1 text-sm font-black text-coal dark:border-[#38342f] dark:bg-[#2e2b27] dark:text-[#faf9f5]"
                     onClick={() => onSelect(index)}
                     type="button"
                   >
@@ -188,7 +188,7 @@ export default function TranscriptPanel({
                   onSave={(data) => onUpdate(item, data)}
                 />
               ) : hideTranscript ? (
-                <p className="rounded-xl border border-dashed border-[#e6dfd8] bg-cream-soft/70 px-3 py-2.5 text-center text-xs font-bold text-ink-muted dark:border-[#2e2b27] dark:bg-[#1f1e1b] dark:text-[#a09d96]">
+                <p className="rounded-lg border border-dashed border-[#e5e3df] bg-cream-soft/70 px-3 py-2.5 text-center text-xs font-bold text-ink-muted dark:border-[#2e2b27] dark:bg-[#1f1e1b] dark:text-[#a09d96]">
                   Transcript đang ẩn
                 </p>
               ) : (
@@ -197,7 +197,7 @@ export default function TranscriptPanel({
             </div>
           ))
         ) : (
-          <div className="space-y-3 rounded-2xl border border-dashed border-[#e6dfd8] bg-cream-soft p-4 text-sm font-bold text-coal/60">
+          <div className="space-y-3 rounded-xl border border-dashed border-[#e5e3df] bg-cream-soft p-4 text-sm font-bold text-coal/60">
             <p>Chưa có transcript. Admin bấm “Phân tích transcript” để lấy subtitle từ YouTube hoặc thêm thủ công.</p>
             {isAdmin && !showAddTranscriptForm ? (
               <button
@@ -236,7 +236,7 @@ function TranscriptCreateForm({ className = "", isSaving, lastEndTime = 0, onCan
 
   return (
     <form
-      className={`${className} space-y-2 rounded-2xl border border-[#e6dfd8] bg-cream-soft p-3 text-sm shadow-sm dark:border-[#2e2b27] dark:bg-[#252320]`}
+      className={`${className} space-y-2 rounded-xl border border-[#e5e3df] bg-cream-soft p-3 text-sm shadow-sm dark:border-[#2e2b27] dark:bg-[#252320]`}
       onSubmit={(event) => {
         event.preventDefault();
         onSave(form);
@@ -254,7 +254,7 @@ function TranscriptCreateForm({ className = "", isSaving, lastEndTime = 0, onCan
         <label className="space-y-1 text-xs font-bold text-coal/65">
           Bắt đầu
           <input
-            className="h-9 w-full rounded-lg border border-[#e6dfd8] bg-white px-2 text-sm font-bold text-coal outline-none dark:border-[#2e2b27] dark:bg-[#181715] dark:text-[#faf9f5]"
+            className="h-9 w-full rounded-lg border border-[#e5e3df] bg-white px-2 text-sm font-bold text-coal outline-none dark:border-[#2e2b27] dark:bg-[#181715] dark:text-[#faf9f5]"
             min="0"
             onChange={(event) => setForm((current) => ({ ...current, startTime: Number(event.target.value) }))}
             step="0.1"
@@ -265,7 +265,7 @@ function TranscriptCreateForm({ className = "", isSaving, lastEndTime = 0, onCan
         <label className="space-y-1 text-xs font-bold text-coal/65">
           Kết thúc
           <input
-            className="h-9 w-full rounded-lg border border-[#e6dfd8] bg-white px-2 text-sm font-bold text-coal outline-none dark:border-[#2e2b27] dark:bg-[#181715] dark:text-[#faf9f5]"
+            className="h-9 w-full rounded-lg border border-[#e5e3df] bg-white px-2 text-sm font-bold text-coal outline-none dark:border-[#2e2b27] dark:bg-[#181715] dark:text-[#faf9f5]"
             min="0"
             onChange={(event) => setForm((current) => ({ ...current, endTime: Number(event.target.value) }))}
             step="0.1"
@@ -286,7 +286,7 @@ function TranscriptCreateForm({ className = "", isSaving, lastEndTime = 0, onCan
         <Button disabled={!form.text.trim()} isLoading={isSaving} type="submit">
           Lưu card
         </Button>
-        <button className="h-10 rounded-lg border border-[#e6dfd8] bg-white px-3 text-sm font-black text-coal dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5]" onClick={onCancel} type="button">
+        <button className="h-10 rounded-lg border border-[#e5e3df] bg-white px-3 text-sm font-black text-coal dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5]" onClick={onCancel} type="button">
           Hủy
         </button>
       </div>

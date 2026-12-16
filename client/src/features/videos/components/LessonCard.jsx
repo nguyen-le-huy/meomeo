@@ -68,7 +68,7 @@ export default function LessonCard({
     <article
       className={cn(
         "group cursor-pointer rounded-lg bg-transparent font-roboto outline-none transition duration-150 focus-visible:ring-2 focus-visible:ring-coral/35",
-        isFeatured && "rounded-xl",
+        isFeatured && "rounded-lg",
       )}
       data-lesson-card
       onClick={onSelect}
@@ -91,7 +91,7 @@ export default function LessonCard({
           />
         ) : isAudio ? (
           <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#1e1c18] via-[#2a2620] to-[#181715] text-coral transition duration-200 group-hover:brightness-110">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-coral/20 text-coral shadow-inner">
+            <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-coral/20 text-coral shadow-inner">
               <Headphones size={28} />
             </div>
           </div>
@@ -160,7 +160,7 @@ export default function LessonCard({
       </div>
 
       {isAdmin ? (
-        <div className="mt-3 space-y-2 border-t border-[#e6dfd8] pt-3" onClick={(event) => event.stopPropagation()}>
+        <div className="mt-3 space-y-2 pt-1" onClick={(event) => event.stopPropagation()}>
           <div className="grid grid-cols-2 gap-2">
             <Select
               onValueChange={(value) => {

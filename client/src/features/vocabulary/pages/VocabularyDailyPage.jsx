@@ -67,9 +67,9 @@ export default function VocabularyDailyPage() {
   return (
     <section className="min-h-full bg-canvas px-4 py-8 text-coal sm:px-6 lg:px-10">
       <div className="mx-auto max-w-6xl">
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#e6dfd8] pb-6">
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#e5e3df] pb-6">
           <div>
-            <h1 className="mt-2 font-display text-3xl font-normal tracking-normal sm:text-4xl">Từ vựng mỗi ngày</h1>
+            <h1 className="mt-2 font-display text-3xl font-semibold tracking-normal sm:text-4xl">Từ vựng mỗi ngày</h1>
           </div>
           {user?.role === "admin" ? <Button onClick={() => navigate("/admin/vocabulary")} type="button" variant="outline"><Settings2 size={16} /> Quản lý bài học</Button> : null}
         </div>
@@ -90,7 +90,7 @@ export default function VocabularyDailyPage() {
 
             return (
               <button
-                className="group w-full rounded-lg border border-[#e6dfd8] bg-canvas p-4 text-left transition duration-200 hover:-translate-y-0.5 hover:border-[#d2c9be] hover:shadow-[0_12px_30px_rgba(20,20,19,0.08)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral/35 sm:p-6"
+                className="group w-full rounded-lg border border-[#e5e3df] bg-canvas p-4 text-left transition duration-200 hover:-translate-y-0.5 hover:border-[#d2c9be] hover:shadow-[0_12px_30px_rgba(20,20,19,0.08)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral/35 sm:p-6"
                 key={day.id}
                 onClick={() => navigate(`/vocabulary/${day.id}`)}
                 type="button"
@@ -116,7 +116,7 @@ export default function VocabularyDailyPage() {
                           <span className="block text-lg font-semibold leading-none text-coal">{completion.completedCount}/{completion.totalCount}</span>
                           <span className="mt-1.5 block text-xs text-ink-muted">Bài hoàn thành</span>
                         </span>
-                        <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#e6dfd8] text-ink-muted transition group-hover:border-coral/30 group-hover:bg-coral group-hover:text-white">
+                        <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#e5e3df] text-ink-muted transition group-hover:border-coral/30 group-hover:bg-coral group-hover:text-white">
                           <ChevronRight size={18} />
                         </span>
                       </span>

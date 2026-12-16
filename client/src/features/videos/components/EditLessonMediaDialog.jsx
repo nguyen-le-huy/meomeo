@@ -123,7 +123,7 @@ export default function EditLessonMediaDialog({ isOpen, onClose, video }) {
   return (
     <Dialog onOpenChange={(open) => { if (!open && !isPending) onClose(); }} open={isOpen}>
       <DialogContent className="max-w-lg overflow-hidden p-0">
-        <DialogHeader className="border-b border-[#e6dfd8] bg-canvas px-5 py-4 dark:border-[#2e2b27]">
+        <DialogHeader className="border-b border-[#e5e3df] bg-canvas px-5 py-4 dark:border-[#2e2b27]">
           <DialogTitle className="text-xl font-bold">
             Chỉnh sửa {isAudio ? "Audio" : "Video"}
           </DialogTitle>
@@ -167,7 +167,7 @@ export default function EditLessonMediaDialog({ isOpen, onClose, video }) {
             </div>
 
             {/* Live Preview Card */}
-            <div className="relative aspect-video w-full overflow-hidden rounded-lg border border-[#e6dfd8] bg-cream-strong shadow-inner dark:border-[#2e2b27] dark:bg-[#252320]">
+            <div className="relative aspect-video w-full overflow-hidden rounded-lg border border-[#e5e3df] bg-cream-strong shadow-inner dark:border-[#2e2b27] dark:bg-[#252320]">
               {previewUrl ? (
                 <img
                   alt="Thumbnail preview"
@@ -181,7 +181,7 @@ export default function EditLessonMediaDialog({ isOpen, onClose, video }) {
                 />
               ) : isAudio ? (
                 <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#1e1c18] via-[#2a2620] to-[#181715] text-coral">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-coral/20 text-coral shadow-inner">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-coral/20 text-coral shadow-inner">
                     <Headphones size={28} />
                   </div>
                   <span className="mt-2 text-xs font-semibold text-ink-muted">Chưa có ảnh bìa</span>
@@ -200,7 +200,7 @@ export default function EditLessonMediaDialog({ isOpen, onClose, video }) {
             </div>
 
             {/* Toggle Modes: Upload vs URL */}
-            <div className="flex rounded-lg border border-[#e6dfd8] p-1 dark:border-[#2e2b27]">
+            <div className="flex rounded-lg border border-[#e5e3df] p-1 dark:border-[#2e2b27]">
               <button
                 className={`flex flex-1 items-center justify-center gap-1.5 rounded-md py-1.5 text-xs font-bold transition ${
                   imageMode === "url"
@@ -251,7 +251,7 @@ export default function EditLessonMediaDialog({ isOpen, onClose, video }) {
                   type="file"
                 />
                 <div
-                  className="flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-[#d8d0c6] p-4 text-center transition hover:border-coral hover:bg-cream-soft dark:border-[#2e2b27] dark:hover:bg-[#252320]"
+                  className="flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-[#c8c4be] p-4 text-center transition hover:border-coral hover:bg-cream-soft dark:border-[#2e2b27] dark:hover:bg-[#252320]"
                   onClick={() => fileInputRef.current?.click()}
                 >
                   <Upload className="text-coral" size={24} />
@@ -285,7 +285,7 @@ export default function EditLessonMediaDialog({ isOpen, onClose, video }) {
           </div>
 
           {/* Footer Actions */}
-          <div className="flex justify-end gap-2 border-t border-[#e6dfd8] pt-4 dark:border-[#2e2b27]">
+          <div className="flex justify-end gap-2 border-t border-[#e5e3df] pt-4 dark:border-[#2e2b27]">
             <Button disabled={isPending} onClick={onClose} type="button" variant="outline">
               Huỷ
             </Button>

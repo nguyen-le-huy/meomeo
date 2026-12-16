@@ -12,9 +12,6 @@ import VideoReadingPage from "../features/videos/pages/VideoReadingPage.jsx";
 import AdminReadingsPage from "../features/reading/pages/AdminReadingsPage.jsx";
 import ReadingLibraryPage from "../features/reading/pages/ReadingLibraryPage.jsx";
 import ReadingPracticePage from "../features/reading/pages/ReadingPracticePage.jsx";
-import EbookLibraryPage from "../features/ebooks/pages/EbookLibraryPage.jsx";
-import EbookReaderPage from "../features/ebooks/pages/EbookReaderPage.jsx";
-import AdminEbooksPage from "../features/ebooks/pages/AdminEbooksPage.jsx";
 import DictionaryHistoryPage from "../features/dictionary/pages/DictionaryHistoryPage.jsx";
 import DictionaryPage from "../features/dictionary/pages/DictionaryPage.jsx";
 import VocabularyDailyPage from "../features/vocabulary/pages/VocabularyDailyPage.jsx";
@@ -56,17 +53,14 @@ export const router = createBrowserRouter([
               { path: "vocabulary", element: <VocabularyDailyPage /> },
               { path: "vocabulary/:dayId", element: <VocabularyDayPathPage /> },
               { path: "vocabulary/:dayId/:lessonId", element: <VocabularyLessonPage /> },
-              { path: "ebooks", element: <EbookLibraryPage /> },
               { path: "dictionary", element: <DictionaryPage /> },
               { path: "dictionary/history", element: <DictionaryHistoryPage /> },
-              { path: "ebooks/:slug", element: <EbookReaderPage /> },
               { path: "topics/:slug", element: <TopicVideosPage /> },
               { path: "videos/:id", element: <VideoLearningPage /> },
               { path: "videos/:id/dictation", element: <VideoLearningPage /> },
               { path: "videos/:id/bilingual", element: <BilingualWatchPage /> },
               { path: "videos/:id/reading", element: <VideoReadingPage /> },
               { path: "admin/readings", element: <AdminReadingsPage /> },
-              { path: "admin/ebooks", element: <AdminEbooksPage /> },
               { path: "admin/vocabulary", element: <AdminVocabularyPage /> },
               { path: "admin", element: <Navigate to="/" replace /> },
               { path: "admin/*", element: <Navigate to="/" replace /> },

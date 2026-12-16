@@ -130,7 +130,7 @@ export default function AddMovieDialog({ createMutation, onCreated }) {
                 <label className="mt-1 flex cursor-pointer items-start gap-2.5 rounded-md p-2 text-sm hover:bg-white/5">
                   <input
                     checked={form.subtitleSource === "external"}
-                    className="mt-1 accent-[#e06f50]"
+                    className="mt-1 accent-[#7b6be0]"
                     disabled={busy}
                     name="subtitleSource"
                     onChange={() => updateField("subtitleSource", "external")}
@@ -141,7 +141,7 @@ export default function AddMovieDialog({ createMutation, onCreated }) {
                 <label className={`flex items-start gap-2.5 rounded-md p-2 text-sm ${isMkv ? "cursor-pointer hover:bg-white/5" : "cursor-not-allowed opacity-45"}`}>
                   <input
                     checked={form.subtitleSource === "embedded"}
-                    className="mt-1 accent-[#e06f50]"
+                    className="mt-1 accent-[#7b6be0]"
                     disabled={busy || !isMkv}
                     name="subtitleSource"
                     onChange={() => {
@@ -196,9 +196,9 @@ export default function AddMovieDialog({ createMutation, onCreated }) {
             />
             {file ? <span className="mt-2 block text-xs text-white/45">{file.name} · {(file.size / 1024 / 1024).toFixed(1)} MB</span> : null}
           </label>
-          {progress > 0 ? <div><div className="mb-1 flex justify-between text-xs text-white/55"><span>Đang upload</span><span>{progress}%</span></div><div className="h-2 overflow-hidden rounded bg-white/10"><div className="h-full bg-[#e06f50] transition-all" style={{ width: `${progress}%` }} /></div></div> : null}
+          {progress > 0 ? <div><div className="mb-1 flex justify-between text-xs text-white/55"><span>Đang upload</span><span>{progress}%</span></div><div className="h-2 overflow-hidden rounded bg-white/10"><div className="h-full bg-[#7b6be0] transition-all" style={{ width: `${progress}%` }} /></div></div> : null}
           {uploadError ? <Alert variant="error">{uploadError}</Alert> : null}
-          <Button className="w-full bg-[#e06f50] text-white hover:bg-[#c95f43]" disabled={busy || !file || !poster || (needsExternalSubtitle && !subtitle)} type="submit">{busy ? `Đang xử lý ${progress || 0}%` : "Tạo draft và upload"}</Button>
+          <Button className="w-full bg-[#7b6be0] text-white hover:bg-[#4534b3]" disabled={busy || !file || !poster || (needsExternalSubtitle && !subtitle)} type="submit">{busy ? `Đang xử lý ${progress || 0}%` : "Tạo draft và upload"}</Button>
         </form>
       </DialogContent>
     </Dialog>

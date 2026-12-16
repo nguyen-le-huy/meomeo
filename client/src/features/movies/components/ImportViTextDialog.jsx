@@ -108,11 +108,11 @@ export default function ImportViTextDialog({ movie, segments, mutation, onClose 
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
       onClick={(e) => e.target === e.currentTarget && !busy && onClose()}
     >
-      <div className="flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-white/10 bg-[#171717] shadow-2xl">
+      <div className="flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-lg border border-white/10 bg-[#171717] shadow-2xl">
         {/* Header */}
         <div className="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-4">
           <div className="flex items-center gap-2.5">
-            <Languages size={18} className="text-[#e06f50]" />
+            <Languages size={18} className="text-[#7b6be0]" />
             <div>
               <h2 className="text-sm font-semibold text-white">Import VI — Văn bản thuần</h2>
               <p className="text-xs text-white/40">
@@ -282,7 +282,7 @@ export default function ImportViTextDialog({ movie, segments, mutation, onClose 
             </button>
           ) : (
             <button
-              className="rounded-md bg-[#e06f50] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#c95f43] disabled:opacity-40"
+              className="rounded-md bg-[#7b6be0] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#4534b3] disabled:opacity-40"
               disabled={busy}
               onClick={handleSave}
               type="button"

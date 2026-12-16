@@ -5,6 +5,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from ".
 import { Spinner } from "../../../components/ui/spinner.jsx";
 import { formatDuration } from "../utils/dictationText.js";
 import { useUpdateVideo } from "../hooks/useVideoLearning.js";
+import LearningModeSwitcher from "./LearningModeSwitcher.jsx";
 import SegmentYoutubePlayer from "./SegmentYoutubePlayer.jsx";
 
 export default function VideoColumn({
@@ -21,9 +22,9 @@ export default function VideoColumn({
 }) {
   const updateVideoMutation = useUpdateVideo();
   return (
-    <section className="min-w-0 max-w-full overflow-hidden bg-white shadow-[0_18px_45px_rgba(20,20,19,0.07)] md:rounded-2xl md:border md:border-[#e6dfd8] md:p-4 dark:border-[#2e2b27] dark:bg-[#1f1e1b] xl:flex xl:h-full xl:min-h-0 xl:flex-col">
-      <div className="mb-4 hidden items-center justify-between gap-3 xl:flex">
-        <h2 className="eyebrow">Video lesson</h2>
+    <section className="min-w-0 max-w-full overflow-hidden bg-white shadow-[0_18px_45px_rgba(20,20,19,0.07)] md:rounded-xl md:border md:border-[#e5e3df] md:p-4 dark:border-[#2e2b27] dark:bg-[#1f1e1b] xl:flex xl:h-full xl:min-h-0 xl:flex-col">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 px-3 pt-3 md:px-0 md:pt-0">
+        <LearningModeSwitcher current="dictation" videoId={video._id} />
         {video.duration ? (
           <Badge className="rounded-full bg-cream-soft px-3 py-1 text-coal dark:border dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5]">{formatDuration(video.duration)}</Badge>
         ) : null}
@@ -47,7 +48,7 @@ export default function VideoColumn({
           <p className="mb-2 text-xs font-black uppercase tracking-wide text-coal/65">Điều khiển</p>
           <div className="grid grid-cols-2 gap-2">
             <Button
-              className="h-12 rounded-xl bg-coal text-canvas hover:bg-coral-dark dark:bg-[#faf9f5] dark:text-[#181715]"
+              className="h-12 rounded-lg bg-coal text-canvas hover:bg-coral-dark dark:bg-[#faf9f5] dark:text-[#181715]"
               disabled={!segment || !isYoutubeReady}
               onClick={onStartFirstSegment}
               type="button"
@@ -56,7 +57,7 @@ export default function VideoColumn({
               <Play size={18} /> Bắt đầu
             </Button>
             <Button
-              className="h-12 rounded-xl border-[#d8d0c6] bg-white shadow-sm hover:bg-cream-soft dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5] dark:hover:bg-[#2c2925]"
+              className="h-12 rounded-lg border-[#c8c4be] bg-white shadow-sm hover:bg-cream-soft dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5] dark:hover:bg-[#2c2925]"
               disabled={!segment || !isYoutubeReady}
               onClick={onReplayCurrentSegment}
               type="button"
@@ -66,7 +67,7 @@ export default function VideoColumn({
             </Button>
           </div>
         </div>
-        <div className="hidden min-h-0 border-t border-[#e6dfd8] dark:border-[#2e2b27] pt-4 xl:block">
+        <div className="hidden min-h-0 border-t border-[#e5e3df] dark:border-[#2e2b27] pt-4 xl:block">
           <p className="text-xl font-semibold leading-tight text-coal">{video.title}</p>
           <div className="mt-2 flex items-center gap-2">
             <span className="text-sm text-ink-muted">YouTube · {video.level}</span>
@@ -82,7 +83,7 @@ export default function VideoColumn({
                   }}
                   value={video.language || (video.transcriptLanguage === "zh" ? "zh-CN" : video.transcriptLanguage === "es" ? "es-ES" : "en-US")}
                 >
-                  <SelectTrigger className="h-7 w-auto min-w-[125px] rounded-full border-[#e6dfd8] bg-cream-soft px-2.5 text-xs font-bold text-ink-body shadow-none hover:bg-cream dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5]">
+                  <SelectTrigger className="h-7 w-auto min-w-[125px] rounded-full border-[#e5e3df] bg-cream-soft px-2.5 text-xs font-bold text-ink-body shadow-none hover:bg-cream dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5]">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -94,7 +95,7 @@ export default function VideoColumn({
                 {updateVideoMutation.isPending && <Spinner className="h-3.5 w-3.5 text-coral" />}
               </div>
             ) : (
-              <Badge className="rounded-full border border-[#e6dfd8] bg-cream-soft text-xs font-semibold text-ink-body dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5]">
+              <Badge className="rounded-full border border-[#e5e3df] bg-cream-soft text-xs font-semibold text-ink-body dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5]">
                 {video.language === "zh-CN" || video.transcriptLanguage === "zh"
                   ? "🇨🇳 Tiếng Trung"
                   : video.language === "es-ES" || video.transcriptLanguage === "es"
@@ -105,7 +106,7 @@ export default function VideoColumn({
           </div>
           {isAdmin ? (
             <Button
-              className="mt-3 rounded-xl border-[#d8d0c6] bg-white shadow-sm hover:bg-cream-soft"
+              className="mt-3 rounded-lg border-[#c8c4be] bg-white shadow-sm hover:bg-cream-soft"
               disabled={analyzeMutation.isPending}
               onClick={() => {
                 if (video.bilingualStatus === "completed") {

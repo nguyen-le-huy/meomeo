@@ -138,7 +138,7 @@ function parseBodyImageBlock(value) {
   if (markdownImage?.groups?.url) {
     return {
       caption: markdownImage.groups.caption || "",
-      credit: markdownImage.groups.credit || "Meomeo Library",
+      credit: markdownImage.groups.credit || "LangPro Library",
       url: markdownImage.groups.url,
     };
   }
@@ -147,7 +147,7 @@ function parseBodyImageBlock(value) {
   if (imageBlock?.groups?.url) {
     return {
       caption: imageBlock.groups.caption || "",
-      credit: imageBlock.groups.credit || "Meomeo Library",
+      credit: imageBlock.groups.credit || "LangPro Library",
       url: imageBlock.groups.url.trim(),
     };
   }
@@ -272,27 +272,27 @@ function AdminAttemptsPanel({ attempts, deleteMutation, isAdmin, isLoading, read
   if (!isAdmin) return null;
   if (isLoading) {
     return (
-      <div className="border-t border-[#d8d0c6] pt-6">
+      <div className="border-t border-[#c8c4be] pt-6">
         <LoadingState className="min-h-24" label="Đang tải danh sách bài nộp..." size="md" />
       </div>
     );
   }
   if (!attempts?.length) {
     return (
-      <div className="border-t border-[#d8d0c6] pt-6">
+      <div className="border-t border-[#c8c4be] pt-6">
         <p className="text-sm font-semibold text-ink-muted">Chưa có ai nộp bài đọc này.</p>
       </div>
     );
   }
 
   return (
-    <div className="border-t border-[#d8d0c6] pt-6">
+    <div className="border-t border-[#c8c4be] pt-6">
       <h3 className="text-sm font-black uppercase tracking-[0.12em] text-ink-muted">
         Admin — Lịch sử nộp bài ({attempts.length})
       </h3>
       <div className="mt-4 space-y-3">
         {attempts.map((attempt) => (
-          <div className="rounded-lg border border-[#e6dfd8] bg-canvas p-4" key={attempt._id}>
+          <div className="rounded-lg border border-[#e5e3df] bg-canvas p-4" key={attempt._id}>
             <div className="flex items-center justify-between gap-3">
               <div>
                 <p className="text-sm font-bold text-coal">
@@ -487,7 +487,7 @@ export default function ReadingPracticePage() {
             : "grid-rows-1 md:grid-cols-1",
         ].join(" ")}
       >
-        <article className="bbc-article min-h-0 min-w-0 overflow-y-auto overflow-x-hidden rounded-xl border border-[#d8d0c6] bg-canvas shadow-sm">
+        <article className="bbc-article min-h-0 min-w-0 overflow-y-auto overflow-x-hidden rounded-lg border border-[#c8c4be] bg-canvas shadow-sm">
           <div className="mx-auto min-w-0 max-w-[700px] overflow-x-hidden px-3 py-4 sm:px-6 lg:py-8">
             <header>
               {readingLang === "vi" && lesson.translatedTitle ? (
@@ -520,7 +520,7 @@ export default function ReadingPracticePage() {
               </div>
             </header>
 
-            <div className="bbc-article-toolbar mt-4 flex flex-wrap items-center justify-between gap-3 border-y border-[#d8d0c6] py-3">
+            <div className="bbc-article-toolbar mt-4 flex flex-wrap items-center justify-between gap-3 border-y border-[#c8c4be] py-3">
               <div className="flex items-center gap-4">
                 <button className="inline-flex items-center gap-2" type="button">
                   Share <Share2 size={16} />
@@ -531,7 +531,7 @@ export default function ReadingPracticePage() {
               </div>
 
               {hasVietnamese ? (
-                <div className="inline-flex items-center rounded-lg border border-[#d8d0c6] bg-cream-soft/80 p-0.5 text-xs font-bold dark:border-[#3a3732] dark:bg-[#252320]">
+                <div className="inline-flex items-center rounded-lg border border-[#c8c4be] bg-cream-soft/80 p-0.5 text-xs font-bold dark:border-[#3a3732] dark:bg-[#252320]">
                   <button
                     className={cn(
                       "flex items-center gap-1 rounded-md px-2.5 py-1 transition",
@@ -623,7 +623,7 @@ export default function ReadingPracticePage() {
                         <RichParagraph highlights={visibleHighlights} value={paragraph} />
                       </div>
                       {translatedPara ? (
-                        <div className="rounded-xl border border-[#ded8ce] bg-[#fbf9f5] px-4 py-3.5 font-serif text-[18px] leading-[1.65] text-[#423e38] dark:border-[#2e2b27] dark:bg-[#1a1917] dark:text-[#cfcac2]">
+                        <div className="rounded-lg border border-[#ded8ce] bg-[#fbf9f5] px-4 py-3.5 font-serif text-[18px] leading-[1.65] text-[#423e38] dark:border-[#2e2b27] dark:bg-[#1a1917] dark:text-[#cfcac2]">
                           <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-coral">
                             <span>🇻🇳</span> Bản dịch
                           </div>
@@ -669,7 +669,7 @@ export default function ReadingPracticePage() {
         </article>
 
         {showQuestions && hasQuestions ? (
-          <section className="min-h-0 overflow-y-auto rounded-xl border border-[#d8d0c6] bg-canvas shadow-sm">
+          <section className="min-h-0 overflow-y-auto rounded-lg border border-[#c8c4be] bg-canvas shadow-sm">
             <div className="mx-auto max-w-[760px] px-3 py-4 sm:px-6 lg:py-8">
               <form
                 className="space-y-5"
@@ -691,7 +691,7 @@ export default function ReadingPracticePage() {
                     const isWrong = showAnswers && userAnswer && userAnswer !== question.answer;
 
                     return (
-                      <fieldset className="rounded-lg border border-[#e6dfd8] bg-canvas p-4" key={question.prompt}>
+                      <fieldset className="rounded-lg border border-[#e5e3df] bg-canvas p-4" key={question.prompt}>
                         <legend className="px-1 text-sm font-semibold text-coal">
                           {index + 1}. {question.prompt}
                           {showAnswers && isCorrect ? (
@@ -716,7 +716,7 @@ export default function ReadingPracticePage() {
                                       ? "border-red-200 bg-red-50 text-red-700 dark:border-red-800/60 dark:bg-red-950/50 dark:text-red-300"
                                       : selected && !showAnswers
                                         ? "border-coral bg-cream-soft text-coal"
-                                        : "border-[#e6dfd8] bg-canvas hover:bg-cream-soft dark:bg-[#22201d] dark:hover:bg-cream",
+                                        : "border-[#e5e3df] bg-canvas hover:bg-cream-soft dark:bg-[#22201d] dark:hover:bg-cream",
                                 ].join(" ")}
                                 key={choice}
                               >

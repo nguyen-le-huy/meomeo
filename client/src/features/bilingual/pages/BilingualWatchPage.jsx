@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, BookOpen, Captions, ChevronDown, ChevronUp, Maximize, Minimize, Pause, Play, RefreshCw, Settings2 } from "lucide-react";
+import { ArrowLeft, Captions, ChevronDown, ChevronUp, Maximize, Minimize, Pause, Play, RefreshCw, Settings2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "../../../components/ui/button.jsx";
 import { Badge } from "../../../components/ui/badge.jsx";
@@ -19,6 +19,7 @@ import {
   useGenerateVietsub,
   useUpdateBilingualSegment,
 } from "../hooks/useBilingualWatch.js";
+import LearningModeSwitcher from "../../videos/components/LearningModeSwitcher.jsx";
 import "../../movies/styles/netflix-chill.css";
 
 export default function BilingualWatchPage() {
@@ -159,17 +160,7 @@ export default function BilingualWatchPage() {
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <Button
-                  asChild
-                  className="h-8 gap-1.5 rounded-lg border border-white/15 bg-white/10 px-2.5 text-xs font-semibold text-white hover:bg-white/20"
-                  size="sm"
-                  variant="ghost"
-                >
-                  <Link to={`/videos/${id}/reading`}>
-                    <BookOpen className="h-3.5 w-3.5 text-coral" />
-                    <span className="hidden sm:inline">Đọc báo sub</span>
-                  </Link>
-                </Button>
+                <LearningModeSwitcher current="bilingual" videoId={id} className="h-8 min-w-[150px] rounded-lg border-white/15 bg-white/10 text-white hover:bg-white/20 [&_svg]:text-white/70" contentClassName="z-[60]" />
                 <div className="hidden shrink-0 items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-3 py-1.5 text-xs font-medium text-white/65 sm:flex">
                   <Captions className="h-3.5 w-3.5 text-coral" />
                   {segments.length} đoạn
@@ -219,7 +210,7 @@ export default function BilingualWatchPage() {
 
           {/* Right: Subtitle list — desktop */}
           <aside className="hidden min-h-0 min-w-0 max-w-full border-l border-black/10 bg-canvas lg:flex lg:flex-col">
-            <div className="flex h-20 shrink-0 items-center justify-between border-b border-[#e6dfd8] px-5 2xl:px-6">
+            <div className="flex h-20 shrink-0 items-center justify-between border-b border-[#e5e3df] px-5 2xl:px-6">
               <div className="flex items-center gap-3">
                 <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-cream text-coral">
                   <Captions className="h-5 w-5" />
@@ -247,7 +238,7 @@ export default function BilingualWatchPage() {
 
           {/* Right: Subtitle list — mobile */}
           <div className="flex min-h-0 min-w-0 max-w-full flex-1 flex-col overflow-hidden bg-canvas lg:hidden">
-            <div className="flex h-14 shrink-0 items-center justify-between border-b border-[#e6dfd8] px-4">
+            <div className="flex h-14 shrink-0 items-center justify-between border-b border-[#e5e3df] px-4">
               <div className="flex items-center gap-2.5">
                 <Captions className="h-4 w-4 text-coral" />
                 <h2 className="text-sm font-semibold">Phụ đề song ngữ</h2>
@@ -295,17 +286,7 @@ export default function BilingualWatchPage() {
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <Button
-                  asChild
-                  className="h-8 gap-1.5 rounded-lg border border-white/15 bg-white/10 px-2.5 text-xs font-semibold text-white hover:bg-white/20"
-                  size="sm"
-                  variant="ghost"
-                >
-                  <Link to={`/videos/${id}/reading`}>
-                    <BookOpen className="h-3.5 w-3.5 text-coral" />
-                    <span className="hidden sm:inline">Đọc báo sub</span>
-                  </Link>
-                </Button>
+                <LearningModeSwitcher current="bilingual" videoId={id} className="h-8 min-w-[150px] rounded-lg border-white/15 bg-white/10 text-white hover:bg-white/20 [&_svg]:text-white/70" contentClassName="z-[60]" />
                 <div className="hidden shrink-0 items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-3 py-1.5 text-xs font-medium text-white/65 sm:flex">
                   <Captions className="h-3.5 w-3.5 text-coral" />
                   {segments.length} đoạn
@@ -315,7 +296,7 @@ export default function BilingualWatchPage() {
 
             <div className="flex min-h-0 min-w-0 flex-1 items-center justify-center overflow-hidden bg-[#11110f] p-2 sm:p-4 lg:p-5 [container-type:size]">
               <div
-                className={`movie-player-surface relative w-full max-w-full shrink-0 overflow-hidden bg-black shadow-[0_24px_70px_rgba(0,0,0,0.35)] sm:rounded-xl aspect-video lg:w-[min(100cqw,calc(100cqh*16/9))] ${isPseudoFullscreen ? "movie-player-pseudo-fullscreen" : ""}`}
+                className={`movie-player-surface relative w-full max-w-full shrink-0 overflow-hidden bg-black shadow-[0_24px_70px_rgba(0,0,0,0.35)] sm:rounded-lg aspect-video lg:w-[min(100cqw,calc(100cqh*16/9))] ${isPseudoFullscreen ? "movie-player-pseudo-fullscreen" : ""}`}
                 ref={playerContainerRef}
               >
                 <SegmentYoutubePlayer
@@ -337,7 +318,7 @@ export default function BilingualWatchPage() {
                 <div className="pointer-events-auto absolute inset-0 z-10" onClick={handleTogglePlay}>
                 {transcriptIsProcessing && segments.length === 0 ? (
                   <div className="flex h-full w-full items-center justify-center bg-black/45 px-5">
-                    <div className="max-w-sm rounded-2xl border border-white/15 bg-[#181715]/95 p-5 text-center shadow-2xl backdrop-blur-md">
+                    <div className="max-w-sm rounded-xl border border-white/15 bg-[#181715]/95 p-5 text-center shadow-2xl backdrop-blur-md">
                       <RefreshCw className="mx-auto mb-3 h-7 w-7 animate-spin text-coral" />
                       <p className="text-sm font-semibold text-white sm:text-base">
                         {transcriptStageLabels[video.transcriptStage] || "Đang chuẩn bị transcript…"}
@@ -355,7 +336,7 @@ export default function BilingualWatchPage() {
                   </div>
                 ) : video.transcriptStatus === "failed" && segments.length === 0 ? (
                   <div className="flex h-full w-full items-center justify-center bg-black/45 px-5">
-                    <div className="max-w-md rounded-2xl border border-red-400/25 bg-[#181715]/95 p-5 text-center shadow-2xl backdrop-blur-md">
+                    <div className="max-w-md rounded-xl border border-red-400/25 bg-[#181715]/95 p-5 text-center shadow-2xl backdrop-blur-md">
                       <p className="text-sm font-semibold text-white sm:text-base">Không thể tự tạo transcript</p>
                       <p className="mt-2 text-xs leading-5 text-white/60">
                         {video.transcriptError || "Hãy thử phân tích lại hoặc nhập transcript thủ công."}
@@ -468,7 +449,7 @@ export default function BilingualWatchPage() {
         </div>
 
         <aside className="hidden min-h-0 min-w-0 max-w-full border-l border-black/10 bg-canvas lg:flex lg:flex-col">
-            <div className="flex h-20 shrink-0 items-center justify-between border-b border-[#e6dfd8] px-5 2xl:px-6">
+            <div className="flex h-20 shrink-0 items-center justify-between border-b border-[#e5e3df] px-5 2xl:px-6">
               <div className="flex items-center gap-3">
                 <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-cream text-coral">
                   <Captions className="h-5 w-5" />
@@ -495,7 +476,7 @@ export default function BilingualWatchPage() {
           </aside>
 
           <div className="flex min-h-0 min-w-0 max-w-full flex-1 flex-col overflow-hidden bg-canvas lg:hidden">
-            <div className="flex h-14 shrink-0 items-center justify-between border-b border-[#e6dfd8] px-4">
+            <div className="flex h-14 shrink-0 items-center justify-between border-b border-[#e5e3df] px-4">
               <div className="flex items-center gap-2.5">
                 <Captions className="h-4 w-4 text-coral" />
                 <h2 className="text-sm font-semibold">Phụ đề song ngữ</h2>

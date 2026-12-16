@@ -28,23 +28,25 @@ function DialogOverlay({ className, ...props }) {
   );
 }
 
-function DialogContent({ children, className, ...props }) {
+function DialogContent({ children, className, showCloseButton = true, ...props }) {
   return (
     <DialogPortal>
       <DialogOverlay />
       <DialogPrimitive.Content
         className={cn(
-          "fixed left-1/2 top-1/2 z-50 grid w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl border border-[#e6dfd8] bg-canvas p-5 text-coal shadow-2xl outline-none overflow-x-hidden dark:border-[#2e2b27] dark:bg-[#1f1e1b] dark:text-[#faf9f5]",
+          "fixed left-1/2 top-1/2 z-50 grid w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 -translate-y-1/2 gap-4 rounded-lg border border-[#e5e3df] bg-canvas p-5 text-coal shadow-[0_16px_48px_-8px_rgba(15,15,15,0.16)] outline-none overflow-x-hidden dark:border-[#2e2b27] dark:bg-[#1f1e1b] dark:text-[#faf9f5]",
           className,
         )}
         data-slot="dialog-content"
         {...props}
       >
         {children}
-        <DialogPrimitive.Close className="absolute right-4 top-4 rounded-sm opacity-70 transition hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-coal/20">
-          <X size={18} />
-          <span className="sr-only">Close</span>
-        </DialogPrimitive.Close>
+        {showCloseButton ? (
+          <DialogPrimitive.Close className="absolute right-4 top-4 z-30 rounded-sm opacity-70 transition hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-coal/20">
+            <X size={18} />
+            <span className="sr-only">Close</span>
+          </DialogPrimitive.Close>
+        ) : null}
       </DialogPrimitive.Content>
     </DialogPortal>
   );
@@ -55,7 +57,7 @@ function DialogHeader({ className, ...props }) {
 }
 
 function DialogTitle({ className, ...props }) {
-  return <DialogPrimitive.Title className={cn("font-display text-2xl font-normal tracking-tight", className)} data-slot="dialog-title" {...props} />;
+  return <DialogPrimitive.Title className={cn("font-display text-2xl font-semibold tracking-[-0.5px]", className)} data-slot="dialog-title" {...props} />;
 }
 
 function DialogDescription({ className, ...props }) {

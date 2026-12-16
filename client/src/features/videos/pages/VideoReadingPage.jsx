@@ -28,6 +28,7 @@ import {
 } from "../../bilingual/hooks/useBilingualWatch.js";
 import { formatDuration } from "../utils/videoLibrary.js";
 import { cn } from "../../../utils/cn.js";
+import { exportReadingPdf } from "../utils/readingPdf.js";
 
 function groupSegmentsIntoStanzas(segments) {
   if (!segments || !segments.length) return [];
@@ -275,9 +276,14 @@ export default function VideoReadingPage() {
     return navigator.clipboard.writeText(fullText);
   }, [displayMode, stanzas]);
 
-  const handlePrint = useCallback(() => {
-    window.print();
-  }, []);
+  const handleExportPdf = useCallback(async () => {
+    try {
+      await exportReadingPdf({ displayMode, stanzas, title: video?.title || "Bài đọc" });
+    } catch (error) {
+      console.error("Export PDF failed", error);
+      window.alert("Không thể xuất PDF. Vui lòng thử lại.");
+    }
+  }, [displayMode, stanzas, video?.title]);
 
   const handleSaveSegment = useCallback(
     async (segmentId, segmentData) => {
@@ -324,7 +330,7 @@ export default function VideoReadingPage() {
         fontSize={fontSize}
         isAudio={isAudio}
         onCopyAll={handleCopyAll}
-        onPrint={handlePrint}
+        onExportPdf={handleExportPdf}
         onToggleAutoScroll={handleToggleAutoScroll}
         onUpdateDisplayMode={setDisplayMode}
         onUpdateFontSize={setFontSize}
@@ -335,7 +341,7 @@ export default function VideoReadingPage() {
       {/* Main Editorial Article Container */}
       <main className="mx-auto max-w-3xl px-4 pt-8 pb-16 sm:px-6 md:pt-12">
         {/* Article Headline & Metadata */}
-        <header className="mb-8 border-b border-[#e6dfd8] pb-6 sm:mb-10 sm:pb-8 dark:border-[#2e2b27]">
+        <header className="mb-8 border-b border-[#e5e3df] pb-6 sm:mb-10 sm:pb-8 dark:border-[#2e2b27]">
           <div className="mb-3 flex flex-wrap items-center gap-2">
             <span className="rounded-full bg-cream px-3 py-1 text-xs font-semibold text-coral dark:bg-coral/15 dark:text-coral">
               {video.channelTitle || (isAudio ? "Audio Lesson" : "YouTube Transcript")}
@@ -378,7 +384,7 @@ export default function VideoReadingPage() {
 
         {/* Translation Alert if missing */}
         {!hasTranslations ? (
-          <div className="mb-8 rounded-xl border border-amber-200 bg-amber-50/80 p-4 text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-300">
+          <div className="mb-8 rounded-lg border border-amber-200 bg-amber-50/80 p-4 text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-300">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="text-sm font-semibold">Bài đọc này hiện chưa có bản dịch tiếng Việt</p>
@@ -436,7 +442,7 @@ export default function VideoReadingPage() {
       {/* Floating Picture-in-Picture Mini Player (Video or Audio Visualizer) */}
       <div
         className={cn(
-          "fixed bottom-24 right-4 z-40 w-72 overflow-hidden rounded-xl border border-[#e6dfd8] bg-black shadow-2xl transition-all duration-300 sm:w-80",
+          "fixed bottom-24 right-4 z-40 w-72 overflow-hidden rounded-lg border border-[#e5e3df] bg-black shadow-2xl transition-all duration-300 sm:w-80",
           showMiniPlayer ? "scale-100 opacity-100" : "pointer-events-none scale-90 opacity-0",
         )}
       >

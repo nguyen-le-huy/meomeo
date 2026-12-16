@@ -57,7 +57,6 @@ export const config = {
       process.env.R2_ENDPOINT ||
       (process.env.R2_ACCOUNT_ID ? `https://${process.env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com` : ""),
     region: process.env.R2_REGION || "auto",
-    ebookPrefix: process.env.R2_EBOOK_PREFIX || "ebooks",
     publicBaseUrl: process.env.R2_PUBLIC_BASE_URL || "",
   },
   bunnyStream: {

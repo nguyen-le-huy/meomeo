@@ -328,8 +328,8 @@ const SegmentYoutubePlayer = forwardRef(function SegmentYoutubePlayer(
       className={[
         "relative w-full max-w-full min-w-0 overflow-hidden bg-[#181715]",
         immersive
-          ? "rounded-none border-0 sm:rounded-xl"
-          : "rounded-none border-b-4 border-coral md:rounded-xl md:border-4 md:border-[#181715]",
+          ? "rounded-none border-0 sm:rounded-lg"
+          : "rounded-none border-b-4 border-coral md:rounded-lg md:border-4 md:border-[#181715]",
         fitDesktop ? "xl:max-h-full" : "",
         disableInteraction ? "[&_iframe]:pointer-events-none [&_video]:pointer-events-none [&_audio]:pointer-events-none" : "",
         className,
@@ -358,14 +358,14 @@ const SegmentYoutubePlayer = forwardRef(function SegmentYoutubePlayer(
             <div className="relative z-10 flex flex-col items-center gap-3">
               <div
                 className={[
-                  "flex h-16 w-16 items-center justify-center rounded-2xl border border-white/20 shadow-xl transition-transform duration-300",
+                  "flex h-16 w-16 items-center justify-center rounded-xl border border-white/20 shadow-xl transition-transform duration-300",
                   isPlaying ? "scale-105 bg-coral text-white" : "bg-white/10 text-white/80",
                 ].join(" ")}
               >
                 {thumbnailUrl ? (
                   <img
                     alt={title}
-                    className="h-full w-full rounded-2xl object-cover"
+                    className="h-full w-full rounded-xl object-cover"
                     src={thumbnailUrl}
                   />
                 ) : (

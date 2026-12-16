@@ -149,7 +149,7 @@ export async function cleanFormatWithAi(rawContent, provider = "openai") {
     [
       {
         role: "system",
-        content: `You are a semantic HTML formatter for an English learning platform called Meomeo.
+        content: `You are a semantic HTML formatter for an English learning platform called LangPro.
 Your job:
 1. PRESERVE 100% of the original words, sentences, and paragraphs — no rewrites, no paraphrasing, no summaries, no additions.
 2. Remove ALL inline CSS, class attributes, div wrappers, span wrappers, hyperlinks.
@@ -192,7 +192,7 @@ export async function generateQuestionsWithAi(content, count, level, provider = 
     [
       {
         role: "system",
-        content: `You are a reading comprehension quiz generator for English learners on the Meomeo platform.
+        content: `You are a reading comprehension quiz generator for English learners on the LangPro platform.
 Rules:
 1. Generate exactly ${count} multiple-choice questions based ONLY on the provided article text.
 2. Each question must have exactly 4 choices (A, B, C, D) that are clearly distinct.
@@ -237,7 +237,7 @@ export async function translateArticleWithAi({ content, title = "", summary = ""
     [
       {
         role: "system",
-        content: `You are an expert English-to-Vietnamese translator and editor for the English learning platform Meomeo.
+        content: `You are an expert English-to-Vietnamese translator and editor for the English learning platform LangPro.
 Translate English reading articles into natural, fluent, accurate, and culturally appropriate Vietnamese for Vietnamese learners.
 
 Rules:

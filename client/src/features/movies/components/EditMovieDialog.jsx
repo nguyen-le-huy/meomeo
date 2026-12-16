@@ -105,7 +105,7 @@ export default function EditMovieDialog({ movie, mutation }) {
             <label className="text-sm"><span className="mb-1.5 flex items-center gap-1 text-white/65"><Star size={13} /> Điểm</span><Input className="border-white/15 bg-white/5 text-white" max="10" min="0" onChange={(event) => updateField("rating", event.target.value)} required step="0.1" type="number" value={form.rating} /></label>
           </div>
 
-          {poster ? <p className="truncate text-xs text-[#f3a38d]">Poster mới: {poster.name}</p> : null}
+          {poster ? <p className="truncate text-xs text-[#b9afef]">Poster mới: {poster.name}</p> : null}
           {error ? <Alert className="border-red-300/20 bg-red-300/10 text-red-100" variant="error">{error}</Alert> : null}
 
           <div className="flex items-center justify-between gap-3 pt-2">
@@ -116,7 +116,7 @@ export default function EditMovieDialog({ movie, mutation }) {
             >
               <UploadCloud size={15} /> Upload lại video mới
             </button>
-            <Button className="bg-[#e06f50] text-white hover:bg-[#c95f43]" isLoading={mutation.isPending} type="submit">
+            <Button className="bg-[#7b6be0] text-white hover:bg-[#4534b3]" isLoading={mutation.isPending} type="submit">
               Lưu thay đổi
             </Button>
           </div>

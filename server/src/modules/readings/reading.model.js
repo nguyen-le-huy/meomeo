@@ -30,10 +30,10 @@ const readingLessonSchema = new mongoose.Schema(
     durationLabel: { type: String, default: "1 phút", trim: true },
     publishedAt: { type: Date, default: Date.now },
     imageUrl: { type: String, required: true, trim: true },
-    imageCredit: { type: String, default: "Meomeo Library", trim: true },
+    imageCredit: { type: String, default: "LangPro Library", trim: true },
     imageCaption: { type: String, default: "", trim: true },
     secondaryImageUrl: { type: String, default: "", trim: true },
-    secondaryImageCredit: { type: String, default: "Meomeo Library", trim: true },
+    secondaryImageCredit: { type: String, default: "LangPro Library", trim: true },
     secondaryImageCaption: { type: String, default: "", trim: true },
     paragraphs: {
       type: [String],

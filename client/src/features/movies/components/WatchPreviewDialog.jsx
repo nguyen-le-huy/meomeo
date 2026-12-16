@@ -30,7 +30,7 @@ export default function WatchPreviewDialog({ movie, onOpenChange, open }) {
           <div className="absolute inset-0 bg-black/20" />
           <button
             aria-label={isPlaying ? "Tạm dừng" : "Phát"}
-            className="absolute inset-0 grid h-full w-full place-items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#e06f50]"
+            className="absolute inset-0 grid h-full w-full place-items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#7b6be0]"
             onClick={() => setIsPlaying((current) => !current)}
             type="button"
           >
@@ -54,7 +54,7 @@ export default function WatchPreviewDialog({ movie, onOpenChange, open }) {
 
           <div className="absolute inset-x-0 bottom-0 z-20 bg-black/75 px-3 pb-3 pt-5 sm:px-5">
             <div className="mb-3 h-1 overflow-hidden rounded-full bg-white/25">
-              <div className="h-full w-[37%] bg-[#e06f50]" />
+              <div className="h-full w-[37%] bg-[#7b6be0]" />
             </div>
             <div className="flex items-center gap-3">
               <button aria-label={isPlaying ? "Tạm dừng" : "Phát"} onClick={() => setIsPlaying((current) => !current)} type="button">
@@ -69,7 +69,7 @@ export default function WatchPreviewDialog({ movie, onOpenChange, open }) {
 
         <div className="grid gap-5 p-4 sm:p-6 md:grid-cols-[1fr_auto] md:items-end">
           <div>
-            <p className="text-xs font-bold uppercase text-[#e06f50]">Xem thử giao diện</p>
+            <p className="text-xs font-bold uppercase text-[#7b6be0]">Xem thử giao diện</p>
             <h2 className="mt-1 text-2xl font-bold">{movie.title}</h2>
             <p className="mt-1 text-sm text-white/50">{movie.vietnameseTitle} · {movie.year} · {movie.age}</p>
           </div>

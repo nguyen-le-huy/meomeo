@@ -77,7 +77,7 @@ export default function ReadingLibraryPage() {
         <div className="scroll-mt-16 flex flex-wrap items-end justify-between gap-4 pb-6 pt-8 md:scroll-mt-20" ref={listTopRef}>
           <div>
             <p className="eyebrow">Blog</p>
-            <h1 className="mt-2 font-display text-3xl font-normal tracking-tight sm:text-4xl">Tất cả bài đọc</h1>
+            <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight sm:text-4xl">Tất cả bài đọc</h1>
             <p className="mt-2 max-w-2xl text-sm font-medium leading-6 text-ink-muted">
               Chọn bài đọc, luyện hiểu nội dung và trả lời câu hỏi theo từng bài.
             </p>
@@ -120,7 +120,7 @@ export default function ReadingLibraryPage() {
         ) : null}
 
         {remainingReadingLessons.length > pageSize ? (
-          <div className="mt-12 grid grid-cols-[1fr_auto_1fr] items-center gap-3 border-t border-[#e6dfd8] pt-5">
+          <div className="mt-12 grid grid-cols-[1fr_auto_1fr] items-center gap-3 border-t border-[#e5e3df] pt-5">
             <Button className="justify-self-start" disabled={currentPage === 1} onClick={() => changePage(currentPage - 1)} size="sm" type="button" variant="outline"><ArrowLeft size={15} /><span><span className="hidden sm:inline">Trang </span>trước</span></Button>
             <p className="text-center text-xs font-semibold text-ink-muted">Trang {currentPage} / {totalPages}</p>
             <Button className="justify-self-end" disabled={currentPage === totalPages} onClick={() => changePage(currentPage + 1)} size="sm" type="button" variant="outline"><span><span className="hidden sm:inline">Trang </span>sau</span><ArrowRight size={15} /></Button>

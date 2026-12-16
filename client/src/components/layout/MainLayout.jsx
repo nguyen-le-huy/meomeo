@@ -4,30 +4,21 @@ import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "../ui/button.jsx";
 import { ThemeToggle } from "../ui/ThemeToggle.jsx";
 import { useAuthStore } from "../../features/auth/stores/authStore.js";
-import { useTheme } from "../../hooks/useTheme.js";
 import { queryClient } from "../../services/queryClient.js";
 import DictionaryPopover from "../../features/dictionary/components/DictionaryPopover.jsx";
 
-const logoUrl = "https://res.cloudinary.com/dknin0hhf/image/upload/v1781682627/Black_Cat_Sticker_psynzk.gif";
 const navItems = [
   { label: "Trang chủ", to: "/" },
   { label: "Học qua YouTube", to: "/youtube" },
   { label: "Blog", to: "/reading" },
-  { label: "Ebook", to: "/ebooks" },
   { label: "Từ điển", to: "/dictionary" },
   { label: "Từ đã tra", to: "/dictionary/history" },
 ];
 
 function Brand() {
-  const { isDark } = useTheme();
-
   return (
-    <NavLink aria-label="Meomeo home" className="inline-flex items-center" to="/">
-      <img
-        alt="Meomeo"
-        className={`h-8 w-8 shrink-0 object-contain md:h-10 md:w-10 transition duration-200 ${isDark ? "brightness-0 invert" : ""}`}
-        src={logoUrl}
-      />
+    <NavLink aria-label="LangPro home" className="inline-flex items-center" to="/">
+      <span className="text-lg font-semibold tracking-tight text-coal">LangPro</span>
     </NavLink>
   );
 }
@@ -50,7 +41,7 @@ function HeaderNavLink({ item, onClick }) {
     <NavLink
       className={({ isActive }) =>
         [
-          "rounded-lg px-3 py-2 text-sm font-semibold transition",
+          "rounded-md px-3 py-2 text-sm font-medium transition",
           isActive || isReadingActive || isVocabularyActive || isYoutubeActive
             ? "bg-cream text-coal"
             : "text-ink-muted hover:bg-cream-soft hover:text-coal",
@@ -80,7 +71,6 @@ export default function MainLayout() {
     (location.pathname.startsWith("/blog/") && location.pathname !== "/blog/");
   const isImmersivePage =
     (location.pathname.startsWith("/videos/") && !isVideoReadingPage) ||
-    location.pathname.startsWith("/ebooks/") ||
     isReadingPracticePage;
 
   useEffect(() => {
@@ -112,7 +102,7 @@ export default function MainLayout() {
 
   return (
     <div className={`${isImmersivePage ? "h-[100dvh] overflow-hidden" : "min-h-screen"} flex flex-col bg-canvas text-coal`}>
-      {!isVideoReadingPage && (
+      {(
         <header className="sticky top-0 z-40 shrink-0 border-b bg-canvas/95 text-coal backdrop-blur-xl transition-colors duration-300">
           <div className="relative mx-auto flex h-12 max-w-[1440px] items-center justify-between gap-6 px-4 sm:px-6 md:h-16 lg:px-10">
             <Brand />
@@ -142,7 +132,6 @@ export default function MainLayout() {
               </div>
               {user?.role === "admin" ? (
                 <>
-                  <span className="mr-1 rounded-full bg-cream px-3 py-1.5 text-xs font-semibold text-ink-body">Admin</span>
                   <Button aria-label="Đăng xuất" onClick={handleLogout} size="icon" type="button" variant="ghost">
                     <LogOut size={17} />
                   </Button>
@@ -231,7 +220,7 @@ export default function MainLayout() {
                 <HeaderNavLink item={item} key={item.to} onClick={() => setMobileOpen(false)} />
               ))}
             </nav>
-            <div className="mt-auto space-y-3 border-t border-[#e6dfd8] pt-5">
+            <div className="mt-auto space-y-3 border-t border-[#e5e3df] pt-5">
               <div className="flex items-center justify-between rounded-lg bg-cream-soft px-2 py-1.5">
                 <span className="text-xs font-semibold text-ink-muted">Giao diện</span>
                 <ThemeToggle />

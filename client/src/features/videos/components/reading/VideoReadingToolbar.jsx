@@ -9,7 +9,7 @@ import {
   Languages,
   Mic,
   PenTool,
-  Printer,
+  Download,
   Sparkles,
   Tv,
   Type,
@@ -23,7 +23,7 @@ export default function VideoReadingToolbar({
   fontSize,
   isAudio = false,
   onCopyAll,
-  onPrint,
+  onExportPdf,
   onToggleAutoScroll,
   onUpdateDisplayMode,
   onUpdateFontSize,
@@ -70,7 +70,7 @@ export default function VideoReadingToolbar({
 
   return (
     <header
-      className="sticky top-0 z-40 border-b border-[#e6dfd8] bg-canvas/95 backdrop-blur-md dark:border-[#2e2b27]"
+      className="sticky top-12 z-30 md:top-16 border-b border-[#e5e3df] bg-canvas/95 backdrop-blur-md dark:border-[#2e2b27]"
       ref={containerRef}
     >
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-2.5 sm:px-6">
@@ -120,7 +120,7 @@ export default function VideoReadingToolbar({
             </Button>
 
             {fontSizeOpen ? (
-              <div className="absolute right-0 top-full mt-1.5 w-44 rounded-xl border border-[#e6dfd8] bg-white p-1.5 shadow-lg dark:border-[#2e2b27] dark:bg-[#1f1e1b]">
+              <div className="absolute right-0 top-full mt-1.5 w-44 rounded-lg border border-[#e5e3df] bg-white p-1.5 shadow-lg dark:border-[#2e2b27] dark:bg-[#1f1e1b]">
                 {["sm", "md", "lg", "xl"].map((size) => (
                   <button
                     className={cn(
@@ -162,7 +162,7 @@ export default function VideoReadingToolbar({
             </Button>
 
             {displayModeOpen ? (
-              <div className="absolute right-0 top-full mt-1.5 w-48 rounded-xl border border-[#e6dfd8] bg-white p-1.5 shadow-lg dark:border-[#2e2b27] dark:bg-[#1f1e1b]">
+              <div className="absolute right-0 top-full mt-1.5 w-48 rounded-lg border border-[#e5e3df] bg-white p-1.5 shadow-lg dark:border-[#2e2b27] dark:bg-[#1f1e1b]">
                 {["bilingual", "en-only", "vi-only"].map((mode) => (
                   <button
                     className={cn(
@@ -211,7 +211,7 @@ export default function VideoReadingToolbar({
           {/* Mode switch menu */}
           <div className="relative">
             <Button
-              className="h-8 gap-1.5 rounded-lg border border-[#e6dfd8] bg-white px-2.5 text-xs font-medium text-coal hover:bg-cream-soft dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5] dark:hover:bg-[#2c2925]"
+              className="h-8 gap-1.5 rounded-lg border border-[#e5e3df] bg-white px-2.5 text-xs font-medium text-coal hover:bg-cream-soft dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5] dark:hover:bg-[#2c2925]"
               onClick={() => {
                 setModeSwitchOpen((prev) => !prev);
                 setFontSizeOpen(false);
@@ -226,7 +226,7 @@ export default function VideoReadingToolbar({
             </Button>
 
             {modeSwitchOpen ? (
-              <div className="absolute right-0 top-full mt-1.5 w-52 rounded-xl border border-[#e6dfd8] bg-white p-1.5 shadow-lg dark:border-[#2e2b27] dark:bg-[#1f1e1b]">
+              <div className="absolute right-0 top-full mt-1.5 w-52 rounded-lg border border-[#e5e3df] bg-white p-1.5 shadow-lg dark:border-[#2e2b27] dark:bg-[#1f1e1b]">
                 <Link
                   className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-medium text-coal hover:bg-cream-soft dark:hover:bg-[#252320]"
                   onClick={() => setModeSwitchOpen(false)}
@@ -271,16 +271,16 @@ export default function VideoReadingToolbar({
             {copied ? <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
           </Button>
 
-          {/* Print button */}
+          {/* Export PDF button */}
           <Button
-            aria-label="In bài đọc"
+            aria-label="Xuất PDF"
             className="hidden h-8 w-8 rounded-lg text-ink-muted hover:bg-cream hover:text-coal dark:hover:bg-[#252320] dark:hover:text-[#faf9f5] sm:inline-flex"
-            onClick={onPrint}
+            onClick={onExportPdf}
             size="icon"
-            title="In / Lưu PDF"
+            title="Xuất PDF"
             variant="ghost"
           >
-            <Printer className="h-3.5 w-3.5" />
+            <Download className="h-3.5 w-3.5" />
           </Button>
         </div>
       </div>

@@ -70,7 +70,7 @@ export default function ManageHomeHeroDialog({ featuredMovie, movies, mutation }
           {error ? <Alert className="border-red-300/20 bg-red-300/10 text-red-100" variant="error">{error}</Alert> : null}
 
           <div className="flex justify-end">
-            <Button className="bg-[#e06f50] text-white hover:bg-[#c95f43]" disabled={!selectedId || mutation.isPending} type="submit">
+            <Button className="bg-[#7b6be0] text-white hover:bg-[#4534b3]" disabled={!selectedId || mutation.isPending} type="submit">
               {mutation.isPending ? <LoaderCircle className="animate-spin" size={16} /> : <Check size={16} />}
               {mutation.isPending ? "Đang cập nhật..." : "Lưu thay đổi"}
             </Button>

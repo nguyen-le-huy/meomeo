@@ -34,7 +34,7 @@ function LessonNode({ day, index, lesson, progress }) {
 
   return (
     <button
-      className={`group grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-lg border p-4 text-left transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(20,20,19,0.07)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral/35 sm:gap-4 sm:p-5 ${isCurrent ? "border-coral/35 bg-coral/5 hover:border-coral/55" : "border-[#e6dfd8] bg-canvas hover:border-[#d2c9be]"}`}
+      className={`group grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-lg border p-4 text-left transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(20,20,19,0.07)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral/35 sm:gap-4 sm:p-5 ${isCurrent ? "border-coral/35 bg-coral/5 hover:border-coral/55" : "border-[#e5e3df] bg-canvas hover:border-[#d2c9be]"}`}
       onClick={() => navigate(`/vocabulary/${day.id}/${lesson.id}`)}
       type="button"
     >
@@ -51,7 +51,7 @@ function LessonNode({ day, index, lesson, progress }) {
         <span className="mt-1 hidden text-sm leading-5 text-ink-muted sm:block">{lesson.description}</span>
       </span>
 
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#e6dfd8] text-ink-muted transition group-hover:border-coral/30 group-hover:bg-coral group-hover:text-white">
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#e5e3df] text-ink-muted transition group-hover:border-coral/30 group-hover:bg-coral group-hover:text-white">
         <ChevronRight size={18} />
       </span>
     </button>
@@ -93,7 +93,7 @@ export default function VocabularyDayPathPage() {
   return (
     <section className="min-h-full bg-canvas px-4 py-6 text-coal sm:px-6 lg:px-10">
       <div className="mx-auto max-w-4xl">
-        <div className="border-b border-[#e6dfd8] pb-6 sm:pb-8">
+        <div className="border-b border-[#e5e3df] pb-6 sm:pb-8">
           <Button className="mb-4 px-0 text-ink-muted hover:bg-transparent hover:text-coal" onClick={() => navigate("/vocabulary")} size="sm" type="button" variant="ghost">
             <ArrowLeft size={16} /> Danh sách bài học
           </Button>

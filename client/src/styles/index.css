@@ -89,32 +89,32 @@
     color-scheme: light;
     font-synthesis: none;
 
-    --color-canvas: #faf9f5;
-    --color-canvas-rgb: 250 249 245;
+    --color-canvas: #ffffff;
+    --color-canvas-rgb: 255 255 255;
 
-    --color-coal: #141413;
-    --color-coal-rgb: 20 20 19;
+    --color-coal: #1a1a1a;
+    --color-coal-rgb: 26 26 26;
 
-    --color-cream: #efe9de;
-    --color-cream-rgb: 239 233 222;
+    --color-cream: #f0eeec;
+    --color-cream-rgb: 240 238 236;
 
-    --color-cream-soft: #f5f0e8;
-    --color-cream-soft-rgb: 245 240 232;
+    --color-cream-soft: #f6f5f4;
+    --color-cream-soft-rgb: 246 245 244;
 
-    --color-cream-strong: #e8e0d2;
-    --color-cream-strong-rgb: 232 224 210;
+    --color-cream-strong: #ede9e4;
+    --color-cream-strong-rgb: 237 233 228;
 
-    --color-ink-body: #3d3d3a;
-    --color-ink-body-rgb: 61 61 58;
+    --color-ink-body: #37352f;
+    --color-ink-body-rgb: 55 53 47;
 
-    --color-ink-muted: #6c6a64;
-    --color-ink-muted-rgb: 108 106 100;
+    --color-ink-muted: #787671;
+    --color-ink-muted-rgb: 120 118 113;
 
-    --color-matcha: #f5f0e8;
-    --color-matcha-rgb: 245 240 232;
+    --color-matcha: #f6f5f4;
+    --color-matcha-rgb: 246 245 244;
 
-    --color-hairline: #e6dfd8;
-    --color-hairline-rgb: 230 223 216;
+    --color-hairline: #e5e3df;
+    --color-hairline-rgb: 229 227 223;
 
     --color-surface-card: #ffffff;
     --color-surface-card-rgb: 255 255 255;
@@ -167,7 +167,7 @@
   body {
     background-color: var(--color-canvas);
     color: var(--color-coal);
-    font-family: "Google Sans", Arial, sans-serif;
+    font-family: Inter, -apple-system, system-ui, "Segoe UI", Helvetica, sans-serif;
     margin: 0;
     min-width: 320px;
     text-rendering: optimizeLegibility;
@@ -181,7 +181,7 @@
   }
 
   ::selection {
-    background: #cc785c;
+    background: #5645d4;
     color: white;
   }
 
@@ -213,9 +213,9 @@
 
 @layer components {
   .display-heading {
-    font-family: "Google Sans", Arial, sans-serif;
-    font-weight: 400;
-    letter-spacing: -0.035em;
+    font-family: Inter, -apple-system, system-ui, "Segoe UI", Helvetica, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.03em;
   }
 
   .eyebrow {
@@ -541,31 +541,6 @@
   }
 
 
-
-  .ebook-reader-shell button {
-    -webkit-tap-highlight-color: transparent;
-    transition: none !important;
-  }
-
-  .ebook-reader-shell button:active,
-  .ebook-reader-shell button:focus {
-    box-shadow: none !important;
-    filter: none !important;
-    outline: none !important;
-    transform: none !important;
-  }
-
-  .ebook-reader-shell .reader-static-button:hover,
-  .ebook-reader-shell .reader-static-button:active,
-  .ebook-reader-shell .reader-static-button:focus,
-  .ebook-reader-shell .reader-static-button:focus-visible {
-    background-color: var(--reader-static-button-bg, transparent) !important;
-    border-color: var(--reader-static-button-border, transparent) !important;
-    box-shadow: var(--reader-static-button-shadow, none) !important;
-    filter: none !important;
-    outline: none !important;
-    transform: none !important;
-  }
 
   .vocabulary-flip-card {
     -webkit-tap-highlight-color: transparent;

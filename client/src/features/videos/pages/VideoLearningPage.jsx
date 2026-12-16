@@ -9,7 +9,6 @@ import TranscriptPanel from "../components/TranscriptPanel.jsx";
 import VideoColumn from "../components/VideoColumn.jsx";
 import {
   correctSoundUrls,
-  correctStickerUrls,
   praiseMessages,
 } from "../constants/videoLearning.constants.js";
 import {
@@ -40,7 +39,6 @@ export default function VideoLearningPage() {
   const [isPlayerPlaying, setIsPlayerPlaying] = useState(false);
   const [isYoutubeReady, setIsYoutubeReady] = useState(false);
   const [correctPraise, setCorrectPraise] = useState("");
-  const [correctStickerUrl, setCorrectStickerUrl] = useState("");
   const [showAddTranscriptForm, setShowAddTranscriptForm] = useState(false);
   const [hideTranscript, setHideTranscript] = useState(() => {
     try { return localStorage.getItem("dictation-hide-transcript") === "1"; } catch { return false; }
@@ -84,7 +82,6 @@ export default function VideoLearningPage() {
   function resetDictationFeedback() {
     stopCorrectSound();
     setCorrectPraise("");
-    setCorrectStickerUrl("");
     lastCorrectKeyRef.current = "";
   }
 
@@ -246,7 +243,6 @@ export default function VideoLearningPage() {
     correctSoundRef.current.preload = "auto";
     correctSoundRef.current.play().catch(() => {});
     setCorrectPraise(praiseMessages[Math.floor(Math.random() * praiseMessages.length)]);
-    setCorrectStickerUrl(correctStickerUrls[Math.floor(Math.random() * correctStickerUrls.length)]);
   }, [answer, isAnswerCorrect, segment?._id]);
 
   useEffect(() => {
@@ -264,7 +260,6 @@ export default function VideoLearningPage() {
   useEffect(() => {
     if (!isAnswerCorrect) {
       setCorrectPraise("");
-      setCorrectStickerUrl("");
     }
   }, [isAnswerCorrect]);
 
@@ -321,11 +316,10 @@ export default function VideoLearningPage() {
           video={video}
         />
 
-        <section className="min-w-0 max-w-full overflow-hidden bg-white p-3 shadow-[0_18px_45px_rgba(20,20,19,0.07)] md:rounded-2xl md:border md:border-[#e6dfd8] md:p-4 dark:border-[#2e2b27] dark:bg-[#1f1e1b] xl:h-full xl:min-h-0">
+        <section className="min-w-0 max-w-full overflow-hidden bg-white p-3 shadow-[0_18px_45px_rgba(20,20,19,0.07)] md:rounded-xl md:border md:border-[#e5e3df] md:p-4 dark:border-[#2e2b27] dark:bg-[#1f1e1b] xl:h-full xl:min-h-0">
           <DictationPractice
             checkMutation={checkMutation}
             correctPraise={correctPraise}
-            correctStickerUrl={correctStickerUrl}
             currentIndex={currentIndex}
             difficulty={difficulty}
             hasStarted={hasStarted}

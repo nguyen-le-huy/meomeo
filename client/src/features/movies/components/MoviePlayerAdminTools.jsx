@@ -168,7 +168,7 @@ export default function MoviePlayerAdminTools({ eligibility, movie, mutations, s
         </button>
         <label className="inline-flex h-10 w-full cursor-pointer items-center justify-center gap-1.5 rounded border border-white/15 px-2 text-[11px] font-medium sm:h-9 sm:w-auto sm:px-3 sm:text-xs"><Languages size={14} /> Import VI<input accept=".srt,.vtt,.smi,.sami" className="sr-only" disabled={busy} onChange={(event) => importSubtitle("vi", event.target.files?.[0])} type="file" /></label>
         <button
-          className="inline-flex h-10 w-full cursor-pointer items-center justify-center gap-1.5 rounded border border-[#e06f50]/40 bg-[#e06f50]/10 px-2 text-[11px] font-medium text-[#f3a38d] disabled:opacity-40 sm:h-9 sm:w-auto sm:px-3 sm:text-xs"
+          className="inline-flex h-10 w-full cursor-pointer items-center justify-center gap-1.5 rounded border border-[#7b6be0]/40 bg-[#7b6be0]/10 px-2 text-[11px] font-medium text-[#b9afef] disabled:opacity-40 sm:h-9 sm:w-auto sm:px-3 sm:text-xs"
           disabled={busy || !segmentCount}
           onClick={() => setShowViTextDialog(true)}
           title="Import bản dịch tiếng Việt dạng văn bản thuần theo thứ tự câu"
@@ -179,7 +179,7 @@ export default function MoviePlayerAdminTools({ eligibility, movie, mutations, s
         <Select disabled={busy} onValueChange={setTranslationModel} value={translationModel}>
           <SelectTrigger
             aria-label="Chọn model dịch phụ đề"
-            className="h-10 border-white/15 bg-white/[0.04] px-2 text-[11px] font-medium text-white focus:border-[#e06f50] focus:ring-[#e06f50]/20 sm:h-9 sm:w-52 sm:px-3 sm:text-xs"
+            className="h-10 border-white/15 bg-white/[0.04] px-2 text-[11px] font-medium text-white focus:border-[#7b6be0] focus:ring-[#7b6be0]/20 sm:h-9 sm:w-52 sm:px-3 sm:text-xs"
             title="Chọn model dùng để tạo Vietsub"
           >
             <SelectValue />
@@ -193,7 +193,7 @@ export default function MoviePlayerAdminTools({ eligibility, movie, mutations, s
           </SelectContent>
         </Select>
         <button
-          className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded border border-[#e06f50]/55 bg-[#e06f50]/10 px-2 text-[11px] font-semibold text-[#f3a38d] disabled:opacity-40 sm:h-9 sm:w-auto sm:px-3 sm:text-xs"
+          className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded border border-[#7b6be0]/55 bg-[#7b6be0]/10 px-2 text-[11px] font-semibold text-[#b9afef] disabled:opacity-40 sm:h-9 sm:w-auto sm:px-3 sm:text-xs"
           disabled={busy || segmentCount < 1}
           onClick={createVietsub}
           title="Dịch phụ đề English sang tiếng Việt bằng AI"
@@ -212,7 +212,7 @@ export default function MoviePlayerAdminTools({ eligibility, movie, mutations, s
           <UploadCloud size={14} /> Thay video
         </button>
         <button
-          className={`col-span-2 inline-flex h-10 w-full items-center justify-center gap-1.5 rounded px-3 text-[11px] font-semibold sm:h-9 sm:w-auto sm:text-xs ${movie.isPublished ? "bg-white/10 text-white" : "bg-[#e06f50] text-white"}`}
+          className={`col-span-2 inline-flex h-10 w-full items-center justify-center gap-1.5 rounded px-3 text-[11px] font-semibold sm:h-9 sm:w-auto sm:text-xs ${movie.isPublished ? "bg-white/10 text-white" : "bg-[#7b6be0] text-white"}`}
           disabled={busy || (!movie.isPublished && !eligibility?.eligible)}
           onClick={() => mutations.publish.mutate({ id: movie._id, isPublished: !movie.isPublished })}
           type="button"
@@ -221,8 +221,8 @@ export default function MoviePlayerAdminTools({ eligibility, movie, mutations, s
         </button>
       </div>
       {movie.bilingualStatus === "processing" || busyAction === "vietsub" ? (
-        <div className="mt-2.5 rounded-md border border-[#e06f50]/30 bg-[#e06f50]/10 p-2.5">
-          <div className="mb-1.5 flex items-center justify-between text-xs text-[#f3a38d]">
+        <div className="mt-2.5 rounded-md border border-[#7b6be0]/30 bg-[#7b6be0]/10 p-2.5">
+          <div className="mb-1.5 flex items-center justify-between text-xs text-[#b9afef]">
             <span className="inline-flex items-center gap-1.5 font-medium">
               <LoaderCircle className="animate-spin" size={13} />
               Đang tạo Vietsub bằng AI...
@@ -233,7 +233,7 @@ export default function MoviePlayerAdminTools({ eligibility, movie, mutations, s
           </div>
           <div className="h-2 w-full overflow-hidden rounded-full bg-black/40">
             <div
-              className="h-full rounded-full bg-[#e06f50] transition-all duration-500 ease-out"
+              className="h-full rounded-full bg-[#7b6be0] transition-all duration-500 ease-out"
               style={{ width: `${Math.max(3, movie.bilingualProgress || 0)}%` }}
             />
           </div>

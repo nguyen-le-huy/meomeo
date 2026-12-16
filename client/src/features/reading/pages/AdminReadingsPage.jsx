@@ -172,10 +172,10 @@ export default function AdminReadingsPage() {
           <ArrowLeft size={16} /> Thư viện bài đọc
         </Button>
 
-        <header className="mt-5 flex flex-col gap-5 border-b border-[#e6dfd8] pb-7 sm:flex-row sm:items-end sm:justify-between">
+        <header className="mt-5 flex flex-col gap-5 border-b border-[#e5e3df] pb-7 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="eyebrow">Blog · Admin</p>
-            <h1 className="mt-2 font-display text-4xl font-normal tracking-tight sm:text-5xl">Quản lý blog</h1>
+            <h1 className="mt-2 font-display text-4xl font-semibold tracking-tight sm:text-5xl">Quản lý blog</h1>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-ink-muted">Biên tập bài viết, quản lý lịch xuất bản và xây dựng bộ câu hỏi đọc hiểu đi kèm.</p>
           </div>
           <Button className="w-full sm:w-auto" onClick={() => setIsCreating(true)} size="lg" type="button">
@@ -183,14 +183,14 @@ export default function AdminReadingsPage() {
           </Button>
         </header>
 
-        <div className="grid border-b border-[#e6dfd8] sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid border-b border-[#e5e3df] sm:grid-cols-2 lg:grid-cols-4">
           {[
             { icon: Newspaper, label: "Tổng bài viết", value: stats.total },
             { icon: Eye, label: "Đã xuất bản", value: stats.published },
             { icon: FileText, label: "Bản nháp", value: stats.drafts },
             { icon: CircleHelp, label: "Câu hỏi đọc hiểu", value: stats.questions },
           ].map((item, index) => (
-            <div className={`flex items-center gap-3 py-5 ${index % 2 ? "sm:border-l sm:pl-6" : ""} ${index > 1 ? "border-t lg:border-t-0" : ""} ${index > 0 ? "lg:border-l lg:pl-6" : ""} border-[#e6dfd8]`} key={item.label}>
+            <div className={`flex items-center gap-3 py-5 ${index % 2 ? "sm:border-l sm:pl-6" : ""} ${index > 1 ? "border-t lg:border-t-0" : ""} ${index > 0 ? "lg:border-l lg:pl-6" : ""} border-[#e5e3df]`} key={item.label}>
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-cream-soft text-coral"><item.icon size={18} /></span>
               <div>
                 <p className="text-2xl font-bold leading-none">{item.value}</p>
@@ -231,15 +231,15 @@ export default function AdminReadingsPage() {
         {isError ? <p className="mt-8 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700 dark:border-red-800/60 dark:bg-red-950/50 dark:text-red-300">{error?.response?.data?.message || "Không tải được danh sách bài viết."}</p> : null}
 
         {!isLoading && !isError && filteredReadings.length ? (
-          <div className="mt-5 overflow-hidden rounded-xl border border-[#e6dfd8] bg-canvas">
-            <div className="hidden grid-cols-[minmax(360px,1fr)_150px_130px_120px_150px] items-center gap-4 border-b border-[#e6dfd8] bg-cream-soft/55 px-5 py-3 text-xs font-bold uppercase text-ink-muted xl:grid">
+          <div className="mt-5 overflow-hidden rounded-lg border border-[#e5e3df] bg-canvas">
+            <div className="hidden grid-cols-[minmax(360px,1fr)_150px_130px_120px_150px] items-center gap-4 border-b border-[#e5e3df] bg-cream-soft/55 px-5 py-3 text-xs font-bold uppercase text-ink-muted xl:grid">
               <span>Bài viết</span><span>Tác giả</span><span>Ngày đăng</span><span>Trạng thái</span><span className="text-right">Thao tác</span>
             </div>
-            <div className="divide-y divide-[#e6dfd8]">
+            <div className="divide-y divide-[#e5e3df]">
               {visibleReadings.map((reading) => (
                 <article className="grid gap-4 px-4 py-4 transition hover:bg-cream-soft/30 xl:grid-cols-[minmax(360px,1fr)_150px_130px_120px_150px] xl:items-center xl:px-5" key={reading._id}>
                   <button className="group flex min-w-0 items-center gap-4 text-left" onClick={() => navigate(`/reading/${reading.slug}`)} type="button">
-                    <span className="h-[78px] w-[124px] shrink-0 overflow-hidden rounded-md bg-cream-soft ring-1 ring-[#e6dfd8]">
+                    <span className="h-[78px] w-[124px] shrink-0 overflow-hidden rounded-md bg-cream-soft ring-1 ring-[#e5e3df]">
                       <BlogCover reading={reading} />
                     </span>
                     <span className="min-w-0">
@@ -265,7 +265,7 @@ export default function AdminReadingsPage() {
                     <Badge variant={reading.isPublished ? "success" : "secondary"}>{reading.isPublished ? "Đã đăng" : "Bản nháp"}</Badge>
                   </div>
 
-                  <div className="flex items-center justify-between border-t border-[#e6dfd8] pt-3 xl:block xl:border-0 xl:pt-0">
+                  <div className="flex items-center justify-between border-t border-[#e5e3df] pt-3 xl:block xl:border-0 xl:pt-0">
                     <div className="flex flex-wrap items-center gap-2 xl:hidden">
                       <Badge variant={reading.isPublished ? "success" : "secondary"}>{reading.isPublished ? "Đã đăng" : "Bản nháp"}</Badge>
                       <span className="text-xs font-semibold text-ink-muted">{formatReadingDate(reading.publishedAt)}</span>
@@ -287,7 +287,7 @@ export default function AdminReadingsPage() {
         {!isLoading && !isError && filteredReadings.length ? <Pagination currentPage={currentPage} onPageChange={changePage} totalPages={totalPages} /> : null}
 
         {!isLoading && !isError && !filteredReadings.length ? (
-          <div className="mt-6 flex min-h-72 flex-col items-center justify-center rounded-xl border border-dashed border-[#d8d0c6] bg-cream-soft/25 px-6 text-center">
+          <div className="mt-6 flex min-h-72 flex-col items-center justify-center rounded-lg border border-dashed border-[#c8c4be] bg-cream-soft/25 px-6 text-center">
             <span className="flex h-12 w-12 items-center justify-center rounded-full bg-cream-soft text-ink-muted"><Newspaper size={22} /></span>
             <h2 className="mt-4 text-lg font-bold">{readings.length ? "Không tìm thấy bài viết" : "Blog chưa có bài viết"}</h2>
             <p className="mt-1 max-w-sm text-sm leading-6 text-ink-muted">{readings.length ? "Thử đổi từ khoá hoặc bộ lọc trạng thái." : "Viết bài đầu tiên để bắt đầu xây dựng thư viện nội dung."}</p>

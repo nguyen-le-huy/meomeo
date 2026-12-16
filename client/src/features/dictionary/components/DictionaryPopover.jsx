@@ -78,17 +78,17 @@ export default function DictionaryPopover({ align = "center", mobile = false, on
 
   return (
     <div
-      className={`pointer-events-auto z-50 flex flex-col overflow-hidden border-[#d8d0c6] bg-canvas shadow-2xl ${
+      className={`pointer-events-auto z-50 flex flex-col overflow-hidden border-[#c8c4be] bg-canvas shadow-2xl ${
         mobile
-          ? `fixed inset-x-3 top-14 max-h-[calc(100dvh-4.5rem)] w-auto rounded-xl border sm:inset-x-4 md:absolute md:inset-x-auto md:top-[calc(100%+0.5rem)] md:max-h-[min(78vh,720px)] md:w-[min(92vw,420px)] ${
+          ? `fixed inset-x-3 top-14 max-h-[calc(100dvh-4.5rem)] w-auto rounded-lg border sm:inset-x-4 md:absolute md:inset-x-auto md:top-[calc(100%+0.5rem)] md:max-h-[min(78vh,720px)] md:w-[min(92vw,420px)] ${
               align === "right" ? "md:right-0" : "md:left-1/2 md:-translate-x-1/2"
             }`
-          : `absolute top-[calc(100%+0.5rem)] max-h-[min(78vh,720px)] w-[min(92vw,420px)] rounded-xl border ${
+          : `absolute top-[calc(100%+0.5rem)] max-h-[min(78vh,720px)] w-[min(92vw,420px)] rounded-lg border ${
               align === "right" ? "right-0" : "left-1/2 -translate-x-1/2"
             }`
       }`}
     >
-      <div className="flex items-center justify-between border-b border-[#e6dfd8] bg-cream-soft px-4 py-3">
+      <div className="flex items-center justify-between border-b border-[#e5e3df] bg-cream-soft px-4 py-3">
         <div>
           <p className="font-display text-sm font-semibold text-coal">Từ điển Anh-Việt</p>
         </div>
@@ -97,7 +97,7 @@ export default function DictionaryPopover({ align = "center", mobile = false, on
         </Button>
       </div>
 
-      <form className="flex gap-2 border-b border-[#e6dfd8] bg-canvas p-3" onSubmit={handleLookup}>
+      <form className="flex gap-2 border-b border-[#e5e3df] bg-canvas p-3" onSubmit={handleLookup}>
         <Input
           autoFocus
           className="h-9"
@@ -111,7 +111,7 @@ export default function DictionaryPopover({ align = "center", mobile = false, on
         </Button>
       </form>
 
-      <div className="flex items-center justify-between gap-3 border-b border-[#e6dfd8] bg-canvas px-3 py-2">
+      <div className="flex items-center justify-between gap-3 border-b border-[#e5e3df] bg-canvas px-3 py-2">
         <label className="shrink-0 text-xs font-black uppercase tracking-wide text-ink-muted">Model dịch</label>
         <Select
           disabled={loading}
@@ -134,7 +134,7 @@ export default function DictionaryPopover({ align = "center", mobile = false, on
         </Select>
       </div>
 
-      <section className="border-b border-[#e6dfd8] bg-cream-soft px-3 py-2">
+      <section className="border-b border-[#e5e3df] bg-cream-soft px-3 py-2">
         <div className="flex items-center justify-between gap-2">
           <p className="flex items-center gap-1.5 text-xs font-black uppercase text-ink-muted">
             <Clock3 size={13} /> Lịch sử tra từ

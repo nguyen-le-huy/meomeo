@@ -37,7 +37,7 @@ export default function MoviePosterCard({ editMutation, isAdmin, isDeleting, mov
     <article className="group min-w-0">
       <button
         aria-label={`Xem ${movie.title}`}
-        className="block w-full min-w-0 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e06f50]"
+        className="block w-full min-w-0 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7b6be0]"
         onClick={() => onSelect(movie)}
         type="button"
       >
@@ -50,7 +50,7 @@ export default function MoviePosterCard({ editMutation, isAdmin, isDeleting, mov
           {progressState ? (
             <span className="absolute inset-x-0 bottom-0 bg-black/85 px-2 py-2">
               <span className="mb-1 flex justify-between text-[10px] font-semibold text-white/80"><span>{progressState.label}</span><span>{progressState.value}%</span></span>
-              <span className="block h-1.5 overflow-hidden rounded-full bg-white/20"><span className="block h-full bg-[#e06f50] transition-all duration-300" style={{ width: `${progressState.value}%` }} /></span>
+              <span className="block h-1.5 overflow-hidden rounded-full bg-white/20"><span className="block h-full bg-[#7b6be0] transition-all duration-300" style={{ width: `${progressState.value}%` }} /></span>
             </span>
           ) : null}
         </span>

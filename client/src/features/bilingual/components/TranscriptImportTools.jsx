@@ -157,7 +157,7 @@ export default function TranscriptImportTools({ onDone, segments, videoId }) {
   }
 
   return (
-    <div className="space-y-2 border-t border-[#e6dfd8] pt-3">
+    <div className="space-y-2 border-t border-[#e5e3df] pt-3">
       <div className="flex flex-wrap items-center gap-2">
         <Select onValueChange={setCopyLanguage} value={copyLanguage}>
           <SelectTrigger className="h-8 w-36 rounded-md px-3 text-xs">

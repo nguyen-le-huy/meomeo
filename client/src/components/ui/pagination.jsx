@@ -5,7 +5,7 @@ function Pagination({ currentPage, onPageChange, totalPages }) {
   if (totalPages <= 1) return null;
 
   return (
-    <nav aria-label="Phân trang" className="mt-8 grid grid-cols-[1fr_auto_1fr] items-center gap-3 border-t border-[#e6dfd8] pt-5">
+    <nav aria-label="Phân trang" className="mt-8 grid grid-cols-[1fr_auto_1fr] items-center gap-3 border-t border-[#e5e3df] pt-5">
       <Button className="justify-self-start" disabled={currentPage <= 1} onClick={() => onPageChange(currentPage - 1)} size="sm" type="button" variant="outline">
         <ArrowLeft size={15} />
         <span><span className="hidden sm:inline">Trang </span>trước</span>

@@ -45,17 +45,17 @@ export default function LatestReadingCard({ lesson, lessons = [], onManage, onOp
   }
 
   return (
-    <section className="border-b border-[#e6dfd8] py-8 sm:py-10">
+    <section className="border-b border-[#e5e3df] py-8 sm:py-10">
       <div className="mb-4 flex items-end justify-between gap-4">
         <div>
           <p className="eyebrow">Blog hôm nay</p>
-          <h2 className="mt-2 font-display text-2xl font-normal tracking-normal text-coal sm:text-3xl">
+          <h2 className="mt-2 font-display text-2xl font-semibold tracking-normal text-coal sm:text-3xl">
             Bài đọc mới nhất
           </h2>
         </div>
         {onManage ? (
           <button
-            className="hidden h-10 items-center gap-2 rounded-lg border border-[#d8d0c6] px-3 text-sm font-semibold transition hover:bg-cream-soft sm:inline-flex"
+            className="hidden h-10 items-center gap-2 rounded-lg border border-[#c8c4be] px-3 text-sm font-semibold transition hover:bg-cream-soft sm:inline-flex"
             onClick={onManage}
             type="button"
           >
@@ -65,10 +65,10 @@ export default function LatestReadingCard({ lesson, lessons = [], onManage, onOp
       </div>
 
       {!primaryLesson ? (
-        <div className="rounded-lg border border-dashed border-[#d8d0c6] bg-cream-soft p-5">
+        <div className="rounded-lg border border-dashed border-[#c8c4be] bg-cream-soft p-5">
           <p className="text-sm font-semibold text-ink-muted">Chưa có bài viết nào được xuất bản.</p>
           <button
-            className="mt-3 inline-flex h-10 items-center gap-2 rounded-lg border border-[#d8d0c6] bg-canvas px-4 text-sm font-semibold transition hover:bg-white dark:hover:bg-[#252320]"
+            className="mt-3 inline-flex h-10 items-center gap-2 rounded-lg border border-[#c8c4be] bg-canvas px-4 text-sm font-semibold transition hover:bg-white dark:hover:bg-[#252320]"
             onClick={onManage}
             type="button"
           >
@@ -147,7 +147,7 @@ export default function LatestReadingCard({ lesson, lessons = [], onManage, onOp
               </article>
             ))
           ) : (
-            <article className="rounded-lg border border-dashed border-[#d8d0c6] bg-cream-soft p-5 lg:col-span-2 lg:row-span-3">
+            <article className="rounded-lg border border-dashed border-[#c8c4be] bg-cream-soft p-5 lg:col-span-2 lg:row-span-3">
               <ReadingMeta lesson={primaryLesson} />
               <p className="mt-4 text-sm font-semibold leading-6 text-ink-muted">
                 Xuất bản thêm bài viết để hiển thị đầy đủ danh sách mới nhất.
@@ -157,7 +157,7 @@ export default function LatestReadingCard({ lesson, lessons = [], onManage, onOp
 
           {onManage ? (
             <button
-              className="inline-flex h-10 items-center justify-between gap-2 rounded-lg border border-[#d8d0c6] px-4 text-sm font-semibold transition hover:bg-cream-soft sm:hidden"
+              className="inline-flex h-10 items-center justify-between gap-2 rounded-lg border border-[#c8c4be] px-4 text-sm font-semibold transition hover:bg-cream-soft sm:hidden"
               onClick={onManage}
               type="button"
             >

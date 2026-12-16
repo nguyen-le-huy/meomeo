@@ -1,6 +1,6 @@
-# Meomeo
+# LangPro
 
-Meomeo is a comprehensive English learning platform that combines interactive YouTube video lessons, a Netflix-style movie player, daily vocabulary paths, and an Ebook reader. 
+LangPro is a comprehensive English learning platform that combines interactive YouTube video lessons, a Netflix-style movie player, daily vocabulary paths, and an Ebook reader. 
 
 The application is publicly accessible without student user accounts. Admin is the only authenticated role, managing content via inline controls directly within the public UI.
 

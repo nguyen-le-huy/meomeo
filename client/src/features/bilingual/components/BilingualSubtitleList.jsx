@@ -112,7 +112,7 @@ export default function BilingualSubtitleList({
   return (
     <div className="py-2">
       {canEdit ? (
-        <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-[#e6dfd8] bg-canvas px-5 py-2">
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-[#e5e3df] bg-canvas px-5 py-2">
           <label className="flex items-center gap-2 text-xs font-semibold text-ink-muted">
             <input
               checked={isAllSelected}

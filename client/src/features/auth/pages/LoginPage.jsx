@@ -50,15 +50,15 @@ export default function LoginPage() {
   return (
     <main className="min-h-screen bg-canvas px-4 py-6 sm:px-6 lg:px-10 lg:py-10">
       <div className="mx-auto flex max-w-[1180px] items-center justify-between">
-        <span aria-label="Meomeo" className="inline-flex items-center">
-          <img alt="Meomeo" className="h-10 w-10 object-contain transition duration-200 dark:brightness-0 dark:invert" src="https://res.cloudinary.com/dknin0hhf/image/upload/v1781682627/Black_Cat_Sticker_psynzk.gif" />
+        <span aria-label="LangPro" className="inline-flex items-center">
+          <span className="text-lg font-semibold tracking-tight text-coal">LangPro</span>
         </span>
         <div className="flex items-center gap-2">
           <ThemeToggle />
         </div>
       </div>
 
-      <section className="mx-auto mt-10 grid max-w-[1180px] overflow-hidden rounded-2xl border border-[#e6dfd8] bg-cream lg:min-h-[650px] lg:grid-cols-[1.05fr_0.95fr]">
+      <section className="mx-auto mt-10 grid max-w-[1180px] overflow-hidden rounded-xl border border-[#e5e3df] bg-cream lg:min-h-[650px] lg:grid-cols-[1.05fr_0.95fr]">
         <div className="relative hidden overflow-hidden bg-[#181715] p-12 text-canvas lg:flex lg:flex-col lg:justify-between">
           <div>
             <p className="eyebrow !text-[#a09d96]">Private workspace</p>
@@ -81,7 +81,7 @@ export default function LoginPage() {
                 <span className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-full bg-coral text-white">
                   <LockKeyhole size={20} />
                 </span>
-                <h2 className="font-display text-4xl font-normal tracking-tight">Đăng nhập admin</h2>
+                <h2 className="font-display text-4xl font-semibold tracking-tight">Đăng nhập admin</h2>
                 <p className="mt-3 text-sm leading-6 text-ink-muted">Đăng nhập tài khoản admin để truy cập và sử dụng web.</p>
               </div>
 

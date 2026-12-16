@@ -118,7 +118,7 @@ export default function TopicVideosPage() {
 
         {topic ? (
           <>
-            <div className="mb-6 scroll-mt-16 border-b border-[#e6dfd8] pb-4 md:scroll-mt-20" ref={listTopRef}>
+            <div className="mb-6 scroll-mt-16 border-b border-[#e5e3df] pb-4 md:scroll-mt-20" ref={listTopRef}>
               <p className="mb-1 text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">Chủ đề</p>
               <div className="flex min-w-0 flex-wrap items-center gap-2.5">
                 <h1 className="truncate text-2xl font-semibold text-coal sm:text-3xl">{topic.name}</h1>
@@ -155,7 +155,7 @@ export default function TopicVideosPage() {
             )}
 
             {topicVideos.length > pageSize ? (
-              <div className="mt-12 grid grid-cols-[1fr_auto_1fr] items-center gap-3 border-t border-[#e6dfd8] pt-5">
+              <div className="mt-12 grid grid-cols-[1fr_auto_1fr] items-center gap-3 border-t border-[#e5e3df] pt-5">
                 <Button className="justify-self-start" disabled={currentPage === 1} onClick={() => changePage(currentPage - 1)} size="sm" type="button" variant="outline"><ArrowLeft size={15} /><span><span className="hidden sm:inline">Trang </span>trước</span></Button>
                 <p className="text-center text-xs font-semibold text-ink-muted">Trang {currentPage} / {totalPages}</p>
                 <Button className="justify-self-end" disabled={currentPage === totalPages} onClick={() => changePage(currentPage + 1)} size="sm" type="button" variant="outline"><span><span className="hidden sm:inline">Trang </span>sau</span><ArrowRight size={15} /></Button>

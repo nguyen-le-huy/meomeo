@@ -237,7 +237,7 @@ export default function MoviePlayerPage() {
 
         {showResumePrompt && (
           <div className="absolute inset-0 z-40 flex items-center justify-center bg-black/60 backdrop-blur-sm animate-fade-in">
-            <div className="flex w-[85%] max-w-[320px] flex-col items-center gap-3 rounded-2xl border border-white/10 bg-zinc-950/95 p-5 text-center text-white shadow-2xl sm:max-w-sm sm:gap-4 sm:p-8">
+            <div className="flex w-[85%] max-w-[320px] flex-col items-center gap-3 rounded-xl border border-white/10 bg-zinc-950/95 p-5 text-center text-white shadow-2xl sm:max-w-sm sm:gap-4 sm:p-8">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 text-coral shadow-inner sm:h-14 sm:w-14">
                 <RotateCcw className="h-5 w-5 sm:h-6 sm:w-6" />
               </div>
@@ -248,14 +248,14 @@ export default function MoviePlayerPage() {
               <div className="mt-1 flex w-full gap-2 sm:mt-2 sm:gap-3">
                 <button 
                   onClick={handleIgnoreResume} 
-                  className="flex-1 rounded-xl bg-white/10 px-3 py-2.5 text-xs font-bold text-white transition hover:bg-white/20 hover:text-white sm:px-4 sm:py-3 sm:text-sm"
+                  className="flex-1 rounded-lg bg-white/10 px-3 py-2.5 text-xs font-bold text-white transition hover:bg-white/20 hover:text-white sm:px-4 sm:py-3 sm:text-sm"
                   type="button"
                 >
                   Bỏ qua
                 </button>
                 <button 
                   onClick={handleResume} 
-                  className="flex-1 flex items-center justify-center gap-1.5 rounded-xl bg-white px-3 py-2.5 text-xs font-bold text-black shadow-lg transition hover:bg-gray-200 sm:gap-2 sm:px-4 sm:py-3 sm:text-sm"
+                  className="flex-1 flex items-center justify-center gap-1.5 rounded-lg bg-white px-3 py-2.5 text-xs font-bold text-black shadow-lg transition hover:bg-gray-200 sm:gap-2 sm:px-4 sm:py-3 sm:text-sm"
                   type="button"
                 >
                   <Play fill="currentColor" size={14} className="sm:h-4 sm:w-4" /> Xem tiếp
@@ -274,7 +274,7 @@ export default function MoviePlayerPage() {
             <h1 className="truncate text-base font-semibold">{movie.title}</h1>
             <p className="mt-1 text-xs text-white/50">{movie.year} · {movie.age} · {segments.length} câu</p>
           </div>
-          <Captions className="shrink-0 text-[#e06f50]" size={20} />
+          <Captions className="shrink-0 text-[#7b6be0]" size={20} />
         </div>
         {isAdmin && detailQuery.data?.movie ? (
           <MoviePlayerAdminTools
@@ -301,7 +301,7 @@ export default function MoviePlayerPage() {
                     style={{ transform: `translateY(${virtualRow.start}px)` }}
                   >
                     <button
-                      className={`block min-h-11 w-full rounded-md px-3 py-2.5 text-left transition sm:py-3 ${isActive ? "bg-[#e06f50]/15 ring-1 ring-[#e06f50]/45" : "hover:bg-white/5 active:bg-white/[0.08]"}`}
+                      className={`block min-h-11 w-full rounded-md px-3 py-2.5 text-left transition sm:py-3 ${isActive ? "bg-[#7b6be0]/15 ring-1 ring-[#7b6be0]/45" : "hover:bg-white/5 active:bg-white/[0.08]"}`}
                       onClick={() => seek(segment.startTime)}
                       type="button"
                     >

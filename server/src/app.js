@@ -45,7 +45,7 @@ app.use(
 app.use(express.urlencoded({ extended: true, limit: "50mb" }));
 
 app.get("/api/health", (req, res) => {
-  return successResponse(res, "Success", { service: "meomeo-api", status: "ok" });
+  return successResponse(res, "Success", { service: "langpro-api", status: "ok" });
 });
 
 app.use("/api", apiRoutes);

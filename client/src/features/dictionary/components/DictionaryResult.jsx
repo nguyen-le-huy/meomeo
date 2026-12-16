@@ -43,11 +43,11 @@ export default function DictionaryResult({ className, compact = false, result, s
     <article
       className={cn(
         "space-y-5",
-        !compact && "rounded-xl border border-[#e6dfd8] bg-canvas p-5 shadow-[0_18px_50px_rgba(20,20,19,0.06)] sm:p-7",
+        !compact && "rounded-lg border border-[#e5e3df] bg-canvas p-5 shadow-[0_18px_50px_rgba(20,20,19,0.06)] sm:p-7",
         className,
       )}
     >
-      {showOverview ? <div className={cn("rounded-xl border border-[#e6dfd8] bg-cream-soft", compact ? "p-3" : "p-4 sm:p-5")}>
+      {showOverview ? <div className={cn("rounded-lg border border-[#e5e3df] bg-cream-soft", compact ? "p-3" : "p-4 sm:p-5")}>
         <div className="flex flex-wrap items-center gap-2">
           <span className="rounded-full bg-coral px-2.5 py-1 text-xs font-bold text-white">
             {inputTypeLabels[result.inputType] || result.inputType || "Tra từ"}
@@ -81,7 +81,7 @@ export default function DictionaryResult({ className, compact = false, result, s
       {showPrimary && result.translation ? <TextResultSection label="Bản dịch">{result.translation}</TextResultSection> : null}
 
       {result.contextualMeaning || result.explanation || result.nuance ? (
-        <section className="space-y-2 rounded-xl border border-[#e6dfd8] bg-cream-soft p-4">
+        <section className="space-y-2 rounded-lg border border-[#e5e3df] bg-cream-soft p-4">
           <h4 className="flex items-center gap-2 text-sm font-semibold text-coal">
             <Brain className="h-4 w-4 text-coral" />
             Giải thích

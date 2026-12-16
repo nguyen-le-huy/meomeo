@@ -110,14 +110,14 @@ export default function ManageMovieHeroDialog({ featuredMovie, movies, mutation 
               required
               type="file"
             />
-            {thumbnail ? <span className="mt-2 block truncate text-xs text-[#f3a38d]">{thumbnail.name}</span> : null}
+            {thumbnail ? <span className="mt-2 block truncate text-xs text-[#b9afef]">{thumbnail.name}</span> : null}
           </label>
 
           {selectedMovie && !selectedMovie.isPublished ? <Alert className="border-amber-300/20 bg-amber-300/10 text-amber-100" variant="warning">Phim đang là draft. Admin vẫn thấy hero này, người dùng chỉ thấy sau khi phim được publish.</Alert> : null}
           {error ? <Alert className="border-red-300/20 bg-red-300/10 text-red-100" variant="error">{error}</Alert> : null}
 
           <div className="flex justify-end">
-            <Button className="bg-[#e06f50] text-white hover:bg-[#c95f43]" disabled={!selectedId || !thumbnail || mutation.isPending} type="submit">
+            <Button className="bg-[#7b6be0] text-white hover:bg-[#4534b3]" disabled={!selectedId || !thumbnail || mutation.isPending} type="submit">
               {mutation.isPending ? <LoaderCircle className="animate-spin" size={16} /> : <Check size={16} />}
               {mutation.isPending ? "Đang cập nhật..." : "Đặt làm hero"}
             </Button>

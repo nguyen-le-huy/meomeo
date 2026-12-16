@@ -62,6 +62,7 @@ export default function AddVideoDialog({ createVideoMutation, onVideoCreated, to
   const fileInputRef = useRef(null);
   const thumbnailInputRef = useRef(null);
   const subtitleInputRef = useRef(null);
+  const transcriptFileInputRef = useRef(null);
   const uploadVideoMutation = useUploadVideo();
 
   const isAudioFile = Boolean(
@@ -119,6 +120,23 @@ export default function AddVideoDialog({ createVideoMutation, onVideoCreated, to
   function handleThumbnailSelect(file) {
     if (!file) return;
     setThumbnailFile(file);
+  }
+
+  async function handleTranscriptFileSelect(file) {
+    if (!file) return;
+    try {
+      const raw = (await file.text()).replace(/^\uFEFF/, "").replace(/\r/g, "");
+      const text = raw.replace(/^WEBVTT[^\n]*\n+/, "").replace(/(^|\n\n)(NOTE|STYLE)[^\n]*(\n[^\n]+)*/g, "$1");
+      const result = parseManualTranscript(text);
+      if (result.error) {
+        setTranscriptError(result.error);
+        return;
+      }
+      setTranscriptText(text.trim());
+      setTranscriptError("");
+    } catch {
+      setTranscriptError("Không đọc được file phụ đề.");
+    }
   }
 
   function handleSubtitleFileSelect(file) {
@@ -217,7 +235,7 @@ export default function AddVideoDialog({ createVideoMutation, onVideoCreated, to
       open={isOpen}
     >
       <DialogTrigger asChild>
-        <Button className="rounded-xl">
+        <Button className="rounded-lg">
           <Plus size={16} /> Thêm bài học
         </Button>
       </DialogTrigger>
@@ -230,7 +248,7 @@ export default function AddVideoDialog({ createVideoMutation, onVideoCreated, to
         </DialogHeader>
 
         {/* Tab switcher */}
-        <div className="grid min-w-0 max-w-full grid-cols-2 rounded-xl bg-cream-soft p-1 dark:bg-[#252320]">
+        <div className="grid min-w-0 max-w-full grid-cols-2 rounded-lg bg-cream-soft p-1 dark:bg-[#252320]">
           <button
             className={`flex min-w-0 items-center justify-center gap-2 rounded-lg py-2 text-xs font-black transition-all ${
               mode === "youtube"
@@ -279,7 +297,7 @@ export default function AddVideoDialog({ createVideoMutation, onVideoCreated, to
 
               {!mediaFile ? (
                 <div
-                  className="flex min-w-0 cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#d8e1ed] bg-canvas p-6 text-center transition hover:border-coral/50 hover:bg-cream-soft/30 dark:border-[#38342f] dark:bg-[#1f1e1b]"
+                  className="flex min-w-0 cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#d8e1ed] bg-canvas p-6 text-center transition hover:border-coral/50 hover:bg-cream-soft/30 dark:border-[#38342f] dark:bg-[#1f1e1b]"
                   onClick={() => fileInputRef.current?.click()}
                   onDragOver={(e) => e.preventDefault()}
                   onDrop={(e) => {
@@ -287,7 +305,7 @@ export default function AddVideoDialog({ createVideoMutation, onVideoCreated, to
                     handleMediaFileSelect(e.dataTransfer.files?.[0]);
                   }}
                 >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-coral/10 text-coral dark:bg-coral/20">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-coral/10 text-coral dark:bg-coral/20">
                     <UploadCloud size={26} />
                   </div>
                   <p className="mt-2 text-sm font-bold text-coal dark:text-[#faf9f5]">
@@ -298,10 +316,10 @@ export default function AddVideoDialog({ createVideoMutation, onVideoCreated, to
                   </p>
                 </div>
               ) : (
-                <div className="min-w-0 max-w-full overflow-hidden rounded-2xl border border-[#d8e1ed] bg-canvas p-3 dark:border-[#38342f] dark:bg-[#1f1e1b]">
+                <div className="min-w-0 max-w-full overflow-hidden rounded-xl border border-[#d8e1ed] bg-canvas p-3 dark:border-[#38342f] dark:bg-[#1f1e1b]">
                   <div className="flex min-w-0 items-center justify-between gap-3">
                     <div className="flex min-w-0 flex-1 items-center gap-3">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-coral/10 text-coral">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-coral/10 text-coral">
                         {isAudioFile ? <Headphones size={20} /> : <Film size={20} />}
                       </div>
                       <div className="min-w-0 flex-1">
@@ -340,7 +358,7 @@ export default function AddVideoDialog({ createVideoMutation, onVideoCreated, to
 
                   {mediaPreviewUrl ? (
                     isAudioFile ? (
-                      <div className="mt-3 min-w-0 max-w-full overflow-hidden rounded-xl bg-white p-3 shadow-inner dark:bg-[#181715]">
+                      <div className="mt-3 min-w-0 max-w-full overflow-hidden rounded-lg bg-white p-3 shadow-inner dark:bg-[#181715]">
                         <audio
                           className="w-full max-w-full min-w-0"
                           controls
@@ -349,7 +367,7 @@ export default function AddVideoDialog({ createVideoMutation, onVideoCreated, to
                         />
                       </div>
                     ) : (
-                      <div className="mt-3 aspect-video w-full max-w-full overflow-hidden rounded-xl bg-black">
+                      <div className="mt-3 aspect-video w-full max-w-full overflow-hidden rounded-lg bg-black">
                         <video
                           className="h-full w-full object-contain"
                           controls
@@ -365,7 +383,7 @@ export default function AddVideoDialog({ createVideoMutation, onVideoCreated, to
 
               {/* Custom Thumbnail for Audio (optional) */}
               {isAudioFile ? (
-                <div className="min-w-0 max-w-full overflow-hidden rounded-2xl border border-[#d8e1ed] bg-canvas p-3 dark:border-[#38342f] dark:bg-[#1f1e1b]">
+                <div className="min-w-0 max-w-full overflow-hidden rounded-xl border border-[#d8e1ed] bg-canvas p-3 dark:border-[#38342f] dark:bg-[#1f1e1b]">
                   <input
                     accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
                     className="hidden"
@@ -425,7 +443,7 @@ export default function AddVideoDialog({ createVideoMutation, onVideoCreated, to
               ) : null}
 
               {/* Subtitle upload option */}
-              <div className="min-w-0 max-w-full overflow-hidden rounded-2xl border border-[#d8e1ed] bg-canvas p-3 dark:border-[#38342f] dark:bg-[#1f1e1b]">
+              <div className="min-w-0 max-w-full overflow-hidden rounded-xl border border-[#d8e1ed] bg-canvas p-3 dark:border-[#38342f] dark:bg-[#1f1e1b]">
                 <div className="flex min-w-0 items-center justify-between gap-2">
                   <div className="flex min-w-0 flex-1 items-center gap-2">
                     <Captions className="shrink-0 text-coral" size={18} />
@@ -538,7 +556,7 @@ export default function AddVideoDialog({ createVideoMutation, onVideoCreated, to
             value={videoForm.description}
           />
 
-          <div className="min-w-0 max-w-full space-y-2 overflow-hidden rounded-2xl border border-[#d8e1ed] bg-canvas p-3 dark:border-[#38342f] dark:bg-[#1f1e1b]">
+          <div className="min-w-0 max-w-full space-y-2 overflow-hidden rounded-xl border border-[#d8e1ed] bg-canvas p-3 dark:border-[#38342f] dark:bg-[#1f1e1b]">
             <div className="min-w-0">
               <p className="text-sm font-black text-coal dark:text-[#faf9f5]">Transcript thủ công</p>
               <p className="mt-1 text-xs font-semibold text-ink-muted">
@@ -560,6 +578,24 @@ export default function AddVideoDialog({ createVideoMutation, onVideoCreated, to
             />
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-ink-muted">
               <span>{parseManualTranscript(transcriptText).segments.length || 0} segment thủ công</span>
+              <input
+                accept=".srt,.vtt,text/vtt"
+                className="hidden"
+                onChange={(e) => {
+                  handleTranscriptFileSelect(e.target.files?.[0]);
+                  e.target.value = "";
+                }}
+                ref={transcriptFileInputRef}
+                type="file"
+              />
+              <Button
+                onClick={() => transcriptFileInputRef.current?.click()}
+                size="sm"
+                type="button"
+                variant="outline"
+              >
+                Tải file .srt / .vtt
+              </Button>
               <Button
                 onClick={() => {
                   setTranscriptText("");
@@ -577,7 +613,7 @@ export default function AddVideoDialog({ createVideoMutation, onVideoCreated, to
 
           {/* Upload Progress Bar */}
           {uploadVideoMutation.isPending ? (
-            <div className="min-w-0 max-w-full space-y-1.5 overflow-hidden rounded-xl border border-coral/20 bg-coral/5 p-3">
+            <div className="min-w-0 max-w-full space-y-1.5 overflow-hidden rounded-lg border border-coral/20 bg-coral/5 p-3">
               <div className="flex items-center justify-between text-xs font-bold text-coral">
                 <span>Đang tải file {isAudioFile ? "audio" : "video"} lên máy chủ...</span>
                 <span>{uploadProgress}%</span>

@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import LearningModeSwitcher from "./LearningModeSwitcher.jsx";
 import { Badge } from "../../../components/ui/badge.jsx";
 import { Button } from "../../../components/ui/button.jsx";
 import { Card, CardContent } from "../../../components/ui/card.jsx";
@@ -541,11 +542,11 @@ export default function ShadowingPractice({
   return (
     <section className="h-full w-full max-w-full overflow-hidden bg-canvas pb-20 text-coal md:overflow-y-auto md:p-4 md:pb-4 xl:overflow-hidden xl:pb-4">
       <div className="mx-auto grid w-full max-w-[1500px] gap-4 xl:h-full xl:grid-cols-[minmax(0,1fr)_360px]">
-        <main className="min-w-0 overflow-hidden bg-white shadow-[0_18px_45px_rgba(20,20,19,0.07)] md:rounded-2xl md:border md:border-[#e6dfd8] md:p-4 dark:border-[#2e2b27] dark:bg-[#1f1e1b] xl:flex xl:h-full xl:min-h-0 xl:flex-col">
+        <main className="min-w-0 overflow-hidden bg-white shadow-[0_18px_45px_rgba(20,20,19,0.07)] md:rounded-xl md:border md:border-[#e5e3df] md:p-4 dark:border-[#2e2b27] dark:bg-[#1f1e1b] xl:flex xl:h-full xl:min-h-0 xl:flex-col">
           <div className="flex items-center gap-2 px-3 pt-2 pb-1 md:px-0 xl:gap-3 xl:pb-2 xl:pt-0 xl:shrink-0">
-            <div className="hidden h-1.5 w-28 rounded-full bg-coal sm:block xl:w-36" />
             <p className="min-w-0 flex-1 truncate text-xs font-black text-ink-body sm:text-sm">{video.title}</p>
             <Badge className="shrink-0 rounded-full bg-coral px-2 text-[11px] font-bold text-white sm:text-xs">{video.level || "A2"}</Badge>
+            <LearningModeSwitcher current="shadowing" videoId={video._id} />
             {isAdmin ? (
               <div className="flex items-center gap-1.5 shrink-0">
                 <Select
@@ -558,7 +559,7 @@ export default function ShadowingPractice({
                   }}
                   value={video.language || (video.transcriptLanguage === "zh" ? "zh-CN" : video.transcriptLanguage === "es" ? "es-ES" : "en-US")}
                 >
-                  <SelectTrigger className="h-7 w-auto min-w-[125px] rounded-full border-[#e6dfd8] bg-cream-soft px-2.5 text-xs font-bold text-ink-body shadow-none hover:bg-cream dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5]">
+                  <SelectTrigger className="h-7 w-auto min-w-[125px] rounded-full border-[#e5e3df] bg-cream-soft px-2.5 text-xs font-bold text-ink-body shadow-none hover:bg-cream dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5]">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -570,7 +571,7 @@ export default function ShadowingPractice({
                 {updateVideoMutation.isPending && <Spinner className="h-3.5 w-3.5 text-coral" />}
               </div>
             ) : (
-              <Badge className="shrink-0 rounded-full border border-[#e6dfd8] bg-cream-soft text-xs font-semibold text-ink-body dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5]">
+              <Badge className="shrink-0 rounded-full border border-[#e5e3df] bg-cream-soft text-xs font-semibold text-ink-body dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5]">
                 {video.language === "zh-CN" || video.transcriptLanguage === "zh"
                   ? "🇨🇳 Tiếng Trung"
                   : video.language === "es-ES" || video.transcriptLanguage === "es"
@@ -597,8 +598,8 @@ export default function ShadowingPractice({
 
           <div className="min-h-0 space-y-3 px-3 py-4 md:px-0 xl:flex xl:flex-1 xl:flex-col xl:overflow-y-auto xl:py-2">
             {/* Mode Switcher Tabs */}
-            <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[#e6dfd8] pb-3 dark:border-[#2e2b27]">
-              <div className="inline-flex rounded-xl bg-cream-soft p-1 dark:bg-[#252320]">
+            <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[#e5e3df] pb-3 dark:border-[#2e2b27]">
+              <div className="inline-flex rounded-lg bg-cream-soft p-1 dark:bg-[#252320]">
                 <button
                   className={cn(
                     "flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-black transition-all",
@@ -640,9 +641,9 @@ export default function ShadowingPractice({
 
                 <Button
                   className={cn(
-                    "gap-1.5 rounded-xl border text-xs font-bold",
+                    "gap-1.5 rounded-lg border text-xs font-bold",
                     isTranscriptVisible
-                      ? "border-[#e6dfd8] bg-white text-coal hover:bg-cream-soft dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5] dark:hover:bg-[#2c2925]"
+                      ? "border-[#e5e3df] bg-white text-coal hover:bg-cream-soft dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5] dark:hover:bg-[#2c2925]"
                       : "border-coral/40 bg-coral/10 text-coral hover:bg-coral/20",
                   )}
                   onClick={toggleTranscriptVisibility}
@@ -658,7 +659,7 @@ export default function ShadowingPractice({
 
             <div className="flex items-center justify-center gap-2">
               <Button
-                className="h-11 w-11 rounded-full border-[#e6dfd8] bg-white shadow-sm transition hover:bg-cream-soft dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5] dark:hover:bg-[#2c2925]"
+                className="h-11 w-11 rounded-full border-[#e5e3df] bg-white shadow-sm transition hover:bg-cream-soft dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5] dark:hover:bg-[#2c2925]"
                 disabled={currentIndex === 0 || !isYoutubeReady || locked}
                 onClick={() => onMoveAndPlay(-1)}
                 size="icon"
@@ -668,7 +669,7 @@ export default function ShadowingPractice({
                 <ChevronLeft size={18} />
               </Button>
               <Button
-                className="h-11 w-11 rounded-full border-[#e6dfd8] bg-white shadow-sm transition hover:bg-cream-soft dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5] dark:hover:bg-[#2c2925]"
+                className="h-11 w-11 rounded-full border-[#e5e3df] bg-white shadow-sm transition hover:bg-cream-soft dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5] dark:hover:bg-[#2c2925]"
                 disabled={!canUseSegment}
                 onClick={onReplayCurrentSegment}
                 size="icon"
@@ -678,7 +679,7 @@ export default function ShadowingPractice({
                 <RotateCcw size={18} />
               </Button>
               <Button
-                className="h-11 w-11 rounded-full border-[#e6dfd8] bg-white shadow-sm transition hover:bg-cream-soft dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5] dark:hover:bg-[#2c2925]"
+                className="h-11 w-11 rounded-full border-[#e5e3df] bg-white shadow-sm transition hover:bg-cream-soft dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5] dark:hover:bg-[#2c2925]"
                 disabled={!canUseSegment}
                 onClick={onToggleCurrentSegmentPlayback}
                 size="icon"
@@ -688,7 +689,7 @@ export default function ShadowingPractice({
                 {isPlayerPlaying ? <Pause size={18} /> : <Play size={18} />}
               </Button>
               <Button
-                className="h-11 w-11 rounded-full border-[#e6dfd8] bg-white shadow-sm transition hover:bg-cream-soft dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5] dark:hover:bg-[#2c2925]"
+                className="h-11 w-11 rounded-full border-[#e5e3df] bg-white shadow-sm transition hover:bg-cream-soft dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5] dark:hover:bg-[#2c2925]"
                 disabled={
                   !isYoutubeReady ||
                   locked ||
@@ -706,7 +707,7 @@ export default function ShadowingPractice({
             {!hasStarted ? (
               <div className="hidden justify-center xl:flex">
                 <Button
-                  className={cn("h-12 min-w-52 rounded-xl bg-coal text-base font-bold text-canvas shadow-[0_14px_30px_rgba(20,20,19,0.18)] hover:bg-coral-dark dark:bg-[#faf9f5] dark:text-[#181715]", actionButtonMotionClass)}
+                  className={cn("h-12 min-w-52 rounded-lg bg-coal text-base font-bold text-canvas shadow-[0_14px_30px_rgba(20,20,19,0.18)] hover:bg-coral-dark dark:bg-[#faf9f5] dark:text-[#181715]", actionButtonMotionClass)}
                   disabled={!canUseSegment}
                   onClick={onStartFirstSegment}
                   type="button"
@@ -719,7 +720,7 @@ export default function ShadowingPractice({
             {canDeleteProgress ? (
               <div className="flex justify-end">
                 <Button
-                  className="h-9 gap-2 rounded-xl border-red-200 bg-white text-xs font-black text-red-600 shadow-sm hover:bg-red-50 dark:border-red-900/50 dark:bg-[#252320] dark:text-red-400 dark:hover:bg-red-950/40"
+                  className="h-9 gap-2 rounded-lg border-red-200 bg-white text-xs font-black text-red-600 shadow-sm hover:bg-red-50 dark:border-red-900/50 dark:bg-[#252320] dark:text-red-400 dark:hover:bg-red-950/40"
                   disabled={deleteMutation.isPending}
                   onClick={() => deleteProgress()}
                   type="button"
@@ -779,7 +780,7 @@ export default function ShadowingPractice({
                 shadowingMode === "practice" || isCurrentSegmentPassed ? (
                   <>
                     <Button
-                      className={cn("h-12 min-w-44 rounded-xl border-[#e6dfd8] bg-white text-sm font-black uppercase text-ink-muted shadow-sm hover:bg-cream-soft dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5] dark:hover:bg-[#2c2925]", actionButtonMotionClass)}
+                      className={cn("h-12 min-w-44 rounded-lg border-[#e5e3df] bg-white text-sm font-black uppercase text-ink-muted shadow-sm hover:bg-cream-soft dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5] dark:hover:bg-[#2c2925]", actionButtonMotionClass)}
                       disabled={!canUseSegment || assessMutation.isPending || locked}
                       onClick={handleRetryAction}
                       type="button"
@@ -788,7 +789,7 @@ export default function ShadowingPractice({
                       <Mic size={16} /> Thử lại
                     </Button>
                     <Button
-                      className={cn("h-12 min-w-48 rounded-xl bg-coal text-sm font-bold text-canvas shadow-[0_14px_30px_rgba(20,20,19,0.18)] hover:bg-coral-dark dark:bg-[#faf9f5] dark:text-[#181715]", actionButtonMotionClass)}
+                      className={cn("h-12 min-w-48 rounded-lg bg-coal text-sm font-bold text-canvas shadow-[0_14px_30px_rgba(20,20,19,0.18)] hover:bg-coral-dark dark:bg-[#faf9f5] dark:text-[#181715]", actionButtonMotionClass)}
                       disabled={!isYoutubeReady || locked}
                       isLoading={submitMutation.isPending}
                       onClick={handleContinueAction}
@@ -800,7 +801,7 @@ export default function ShadowingPractice({
                   </>
                 ) : (
                   <Button
-                    className={cn("h-12 min-w-48 rounded-xl bg-coal text-sm font-bold text-canvas shadow-[0_14px_30px_rgba(20,20,19,0.18)] hover:bg-coral-dark dark:bg-[#faf9f5] dark:text-[#181715]", actionButtonMotionClass)}
+                    className={cn("h-12 min-w-48 rounded-lg bg-coal text-sm font-bold text-canvas shadow-[0_14px_30px_rgba(20,20,19,0.18)] hover:bg-coral-dark dark:bg-[#faf9f5] dark:text-[#181715]", actionButtonMotionClass)}
                     disabled={!canUseSegment || assessMutation.isPending || locked}
                     onClick={handleRetryAction}
                     type="button"
@@ -811,7 +812,7 @@ export default function ShadowingPractice({
               ) : (
                 <>
                   <Button
-                    className={cn("h-12 min-w-44 rounded-xl border-[#e6dfd8] bg-white text-sm font-black uppercase text-ink-muted shadow-sm hover:bg-cream-soft dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5] dark:hover:bg-[#2c2925]", actionButtonMotionClass)}
+                    className={cn("h-12 min-w-44 rounded-lg border-[#e5e3df] bg-white text-sm font-black uppercase text-ink-muted shadow-sm hover:bg-cream-soft dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5] dark:hover:bg-[#2c2925]", actionButtonMotionClass)}
                     disabled={!hasStarted}
                     onClick={onReplayCurrentSegment}
                     type="button"
@@ -821,7 +822,7 @@ export default function ShadowingPractice({
                   </Button>
                   <Button
                     className={cn(
-                      "h-12 min-w-48 rounded-xl bg-coal text-sm font-bold text-canvas shadow-[0_14px_30px_rgba(20,20,19,0.18)] hover:bg-coral-dark dark:bg-[#faf9f5] dark:text-[#181715]",
+                      "h-12 min-w-48 rounded-lg bg-coal text-sm font-bold text-canvas shadow-[0_14px_30px_rgba(20,20,19,0.18)] hover:bg-coral-dark dark:bg-[#faf9f5] dark:text-[#181715]",
                       actionButtonMotionClass,
                       isRecording && recordingButtonClass,
                     )}
@@ -839,7 +840,7 @@ export default function ShadowingPractice({
           </div>
         </main>
 
-        <aside className="hidden min-h-0 flex-col rounded-2xl border border-[#e6dfd8] bg-white p-4 shadow-[0_18px_45px_rgba(20,20,19,0.07)] dark:border-[#2e2b27] dark:bg-[#1f1e1b] xl:flex xl:h-full xl:max-h-full">
+        <aside className="hidden min-h-0 flex-col rounded-xl border border-[#e5e3df] bg-white p-4 shadow-[0_18px_45px_rgba(20,20,19,0.07)] dark:border-[#2e2b27] dark:bg-[#1f1e1b] xl:flex xl:h-full xl:max-h-full">
           <div className="mb-3 flex items-center justify-between gap-3">
             <div>
               <h2 className="eyebrow">{shadowingMode === "exam" ? "Bài thi Shadowing" : "Bản chép & Luyện tập"}</h2>
@@ -885,14 +886,14 @@ export default function ShadowingPractice({
                 );
               })
             ) : (
-              <Card className="rounded-2xl border-dashed border-[#e6dfd8] bg-cream-soft dark:border-[#2e2b27] dark:bg-[#252320]">
+              <Card className="rounded-xl border-dashed border-[#e5e3df] bg-cream-soft dark:border-[#2e2b27] dark:bg-[#252320]">
                 <CardContent className="p-4 text-sm font-bold text-ink-muted">Chưa có bản chép cho video này.</CardContent>
               </Card>
             )}
           </div>
 
           {allCompleted && !locked && shadowingMode === "exam" ? (
-            <div className="mt-4 border-t border-[#e6dfd8] pt-4 dark:border-[#2e2b27]">
+            <div className="mt-4 border-t border-[#e5e3df] pt-4 dark:border-[#2e2b27]">
               <div className="flex items-center justify-between text-sm font-semibold text-ink-muted">
                 <span>Điểm TB bài thi</span>
                 <span className="text-lg font-black text-coal dark:text-[#faf9f5]">
@@ -919,7 +920,7 @@ export default function ShadowingPractice({
           ) : null}
 
           {locked ? (
-            <div className="mt-4 border-t border-[#e6dfd8] pt-4 dark:border-[#2e2b27]">
+            <div className="mt-4 border-t border-[#e5e3df] pt-4 dark:border-[#2e2b27]">
               <div className="flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm font-semibold text-emerald-800 dark:border-emerald-800/80 dark:bg-emerald-950/60 dark:text-emerald-300">
                 <CheckCircle2 size={16} />
                 Đã nộp — TB {effectiveSession?.averageScore || 0}đ
@@ -928,13 +929,13 @@ export default function ShadowingPractice({
           ) : null}
 
           {isAdmin ? (
-            <div className="mt-4 border-t border-[#e6dfd8] pt-4 dark:border-[#2e2b27]">
+            <div className="mt-4 border-t border-[#e5e3df] pt-4 dark:border-[#2e2b27]">
               <h3 className="text-xs font-black uppercase tracking-[0.12em] text-ink-muted">
                 Admin ({sessionsLoading ? "..." : (allSessions?.length || 0)})
               </h3>
               <div className="mt-3 max-h-48 space-y-2 overflow-y-auto">
                 {(allSessions || []).map((s) => (
-                  <div className="rounded-lg border border-[#e6dfd8] bg-cream-soft p-2 text-xs dark:border-[#2e2b27] dark:bg-[#252320]" key={s._id}>
+                  <div className="rounded-lg border border-[#e5e3df] bg-cream-soft p-2 text-xs dark:border-[#2e2b27] dark:bg-[#252320]" key={s._id}>
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-mono text-ink-muted">{s.sessionId.slice(0, 12)}…</span>
                       <div className="flex items-center gap-2">
@@ -967,11 +968,11 @@ export default function ShadowingPractice({
         </aside>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-[#e6dfd8] bg-white/95 p-3 shadow-[0_-18px_36px_rgba(20,20,19,0.10)] backdrop-blur dark:border-[#2e2b27] dark:bg-[#181715]/95 xl:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-[#e5e3df] bg-white/95 p-3 shadow-[0_-18px_36px_rgba(20,20,19,0.10)] backdrop-blur dark:border-[#2e2b27] dark:bg-[#181715]/95 xl:hidden">
         {hasStarted && showResultActions && (shadowingMode === "practice" || isCurrentSegmentPassed) ? (
           <div className="grid grid-cols-[0.85fr_1fr] gap-2">
             <Button
-              className={cn("h-14 rounded-2xl border-[#e6dfd8] bg-white text-base font-black text-ink-muted shadow-sm dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5]", actionButtonMotionClass)}
+              className={cn("h-14 rounded-xl border-[#e5e3df] bg-white text-base font-black text-ink-muted shadow-sm dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5]", actionButtonMotionClass)}
               disabled={!activeSegment || !isYoutubeReady || assessMutation.isPending || locked}
               onClick={handleRetryAction}
               type="button"
@@ -980,7 +981,7 @@ export default function ShadowingPractice({
               <Mic size={17} /> Thử lại
             </Button>
             <Button
-              className={cn("h-14 rounded-2xl bg-coal text-base font-bold text-canvas shadow-lg hover:bg-coral-dark dark:bg-[#faf9f5] dark:text-[#181715]", actionButtonMotionClass)}
+              className={cn("h-14 rounded-xl bg-coal text-base font-bold text-canvas shadow-lg hover:bg-coral-dark dark:bg-[#faf9f5] dark:text-[#181715]", actionButtonMotionClass)}
               disabled={!activeSegment || !isYoutubeReady || locked}
               isLoading={submitMutation.isPending}
               onClick={handleContinueAction}
@@ -993,7 +994,7 @@ export default function ShadowingPractice({
         ) : (
           <Button
             className={cn(
-              "h-14 w-full rounded-2xl bg-coal text-base font-bold text-canvas shadow-lg hover:bg-coral-dark dark:bg-[#faf9f5] dark:text-[#181715]",
+              "h-14 w-full rounded-xl bg-coal text-base font-bold text-canvas shadow-lg hover:bg-coral-dark dark:bg-[#faf9f5] dark:text-[#181715]",
               actionButtonMotionClass,
               isRecording && recordingButtonClass,
             )}
@@ -1035,11 +1036,11 @@ function ExamSummaryCard({
   const grade = getExamGrade(avgPronunciation);
 
   return (
-    <Card className="overflow-hidden rounded-2xl border-2 border-coral/30 bg-gradient-to-b from-white via-white to-coral/5 shadow-[0_20px_50px_rgba(204,120,92,0.14)] dark:from-[#1f1e1b] dark:to-coral/10">
+    <Card className="overflow-hidden rounded-xl border-2 border-coral/30 bg-gradient-to-b from-white via-white to-coral/5 shadow-[0_20px_50px_rgba(204,120,92,0.14)] dark:from-[#1f1e1b] dark:to-coral/10">
       <CardContent className="p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e6dfd8] pb-4 dark:border-[#2e2b27]">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e5e3df] pb-4 dark:border-[#2e2b27]">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-coral/10 text-coral">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-coral/10 text-coral">
               <Trophy size={22} />
             </div>
             <div>
@@ -1057,25 +1058,25 @@ function ExamSummaryCard({
         </div>
 
         <div className="my-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <div className="rounded-xl border border-[#e6dfd8] bg-cream-soft/50 p-3 text-center dark:border-[#2e2b27] dark:bg-[#252320]">
+          <div className="rounded-lg border border-[#e5e3df] bg-cream-soft/50 p-3 text-center dark:border-[#2e2b27] dark:bg-[#252320]">
             <span className="text-[11px] font-black uppercase text-ink-muted">Điểm tổng</span>
             <p className={cn("mt-1 text-2xl font-black", grade.colorClass)}>
               {avgPronunciation}
             </p>
           </div>
-          <div className="rounded-xl border border-[#e6dfd8] bg-cream-soft/50 p-3 text-center dark:border-[#2e2b27] dark:bg-[#252320]">
+          <div className="rounded-lg border border-[#e5e3df] bg-cream-soft/50 p-3 text-center dark:border-[#2e2b27] dark:bg-[#252320]">
             <span className="text-[11px] font-black uppercase text-ink-muted">Độ chuẩn xác</span>
             <p className="mt-1 text-2xl font-black text-coal dark:text-[#faf9f5]">
               {avgAccuracy}
             </p>
           </div>
-          <div className="rounded-xl border border-[#e6dfd8] bg-cream-soft/50 p-3 text-center dark:border-[#2e2b27] dark:bg-[#252320]">
+          <div className="rounded-lg border border-[#e5e3df] bg-cream-soft/50 p-3 text-center dark:border-[#2e2b27] dark:bg-[#252320]">
             <span className="text-[11px] font-black uppercase text-ink-muted">Độ lưu loát</span>
             <p className="mt-1 text-2xl font-black text-coal dark:text-[#faf9f5]">
               {avgFluency}
             </p>
           </div>
-          <div className="rounded-xl border border-[#e6dfd8] bg-cream-soft/50 p-3 text-center dark:border-[#2e2b27] dark:bg-[#252320]">
+          <div className="rounded-lg border border-[#e5e3df] bg-cream-soft/50 p-3 text-center dark:border-[#2e2b27] dark:bg-[#252320]">
             <span className="text-[11px] font-black uppercase text-ink-muted">Độ trọn vẹn</span>
             <p className="mt-1 text-2xl font-black text-coal dark:text-[#faf9f5]">
               {avgCompleteness}
@@ -1083,13 +1084,13 @@ function ExamSummaryCard({
           </div>
         </div>
 
-        <p className="mb-5 rounded-xl bg-cream-soft/60 p-3 text-center text-xs font-semibold text-ink-body dark:bg-[#252320] dark:text-[#dfdcd6]">
+        <p className="mb-5 rounded-lg bg-cream-soft/60 p-3 text-center text-xs font-semibold text-ink-body dark:bg-[#252320] dark:text-[#dfdcd6]">
           {grade.message}
         </p>
 
         <div className="flex flex-wrap items-center justify-end gap-2.5">
           <Button
-            className="rounded-xl text-xs font-bold"
+            className="rounded-lg text-xs font-bold"
             onClick={onSwitchToPractice}
             type="button"
             variant="ghost"
@@ -1100,7 +1101,7 @@ function ExamSummaryCard({
           {!isLocked ? (
             <>
               <Button
-                className="rounded-xl border-[#e6dfd8] text-xs font-bold dark:border-[#2e2b27]"
+                className="rounded-lg border-[#e5e3df] text-xs font-bold dark:border-[#2e2b27]"
                 onClick={onRetakeExam}
                 type="button"
                 variant="outline"
@@ -1108,7 +1109,7 @@ function ExamSummaryCard({
                 <RotateCcw size={14} /> Thi lại từ đầu
               </Button>
               <Button
-                className="gap-1.5 rounded-xl bg-coral text-xs font-black text-white hover:bg-coral-dark"
+                className="gap-1.5 rounded-lg bg-coral text-xs font-black text-white hover:bg-coral-dark"
                 isLoading={isSubmitting}
                 onClick={onSubmitExam}
                 type="button"
@@ -1151,7 +1152,7 @@ function CurrentTurnCard({
 }) {
   if (!segment) {
     return (
-      <Card className="rounded-2xl border-dashed border-[#e6dfd8] bg-white shadow-[0_14px_32px_rgba(204,120,92,0.06)] dark:border-[#2e2b27] dark:bg-[#1f1e1b]">
+      <Card className="rounded-xl border-dashed border-[#e5e3df] bg-white shadow-[0_14px_32px_rgba(204,120,92,0.06)] dark:border-[#2e2b27] dark:bg-[#1f1e1b]">
         <CardContent className="p-5 text-sm font-bold text-ink-muted">Chưa có transcript để luyện shadowing.</CardContent>
       </Card>
     );
@@ -1161,7 +1162,7 @@ function CurrentTurnCard({
   const showAttempted = bestScore !== undefined && !isLocked;
 
   return (
-    <Card className="rounded-2xl border border-coral/55 bg-white shadow-[0_18px_42px_rgba(204,120,92,0.12)] dark:border-coral/40 dark:bg-[#1f1e1b]">
+    <Card className="rounded-xl border border-coral/55 bg-white shadow-[0_18px_42px_rgba(204,120,92,0.12)] dark:border-coral/40 dark:bg-[#1f1e1b]">
       <CardContent className="space-y-4 p-5">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
@@ -1211,7 +1212,7 @@ function CurrentTurnCard({
             <TranslationLine text={segment.translationText} />
           </div>
         ) : (
-          <p className="rounded-2xl border border-dashed border-[#e6dfd8] bg-cream-soft/70 px-3 py-4 text-center text-sm font-bold text-ink-muted dark:border-[#2e2b27] dark:bg-[#252320]/70 dark:text-[#a09d96]">
+          <p className="rounded-xl border border-dashed border-[#e5e3df] bg-cream-soft/70 px-3 py-4 text-center text-sm font-bold text-ink-muted dark:border-[#2e2b27] dark:bg-[#252320]/70 dark:text-[#a09d96]">
             Transcript đang ẩn
           </p>
         )}
@@ -1228,8 +1229,8 @@ function TranscriptCard({ bestScore, index, isActive, isLocked, isSelectable, is
   return (
     <Card
       className={cn(
-        "rounded-2xl border bg-white shadow-sm transition hover:bg-cream-soft/50 dark:border-[#2e2b27] dark:bg-[#252320] dark:hover:bg-[#2c2925]",
-        isActive ? "border-coral bg-coral/5 shadow-[0_10px_24px_rgba(204,120,92,0.10)] dark:border-coral dark:bg-coral/10" : "border-[#e6dfd8]",
+        "rounded-xl border bg-white shadow-sm transition hover:bg-cream-soft/50 dark:border-[#2e2b27] dark:bg-[#252320] dark:hover:bg-[#2c2925]",
+        isActive ? "border-coral bg-coral/5 shadow-[0_10px_24px_rgba(204,120,92,0.10)] dark:border-coral dark:bg-coral/10" : "border-[#e5e3df]",
         !isSelectable && "opacity-60 cursor-not-allowed",
       )}
     >
@@ -1243,7 +1244,7 @@ function TranscriptCard({ bestScore, index, isActive, isLocked, isSelectable, is
         >
           <div className="w-full space-y-2">
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex h-7 min-w-7 items-center justify-center rounded-lg border border-[#e6dfd8] bg-cream-soft px-2 text-xs font-black text-ink-body dark:border-[#2e2b27] dark:bg-[#181715] dark:text-[#faf9f5]">
+              <span className="inline-flex h-7 min-w-7 items-center justify-center rounded-lg border border-[#e5e3df] bg-cream-soft px-2 text-xs font-black text-ink-body dark:border-[#2e2b27] dark:bg-[#181715] dark:text-[#faf9f5]">
                 #{item.index || index + 1}
               </span>
               <div className="flex items-center gap-2">
@@ -1264,7 +1265,7 @@ function TranscriptCard({ bestScore, index, isActive, isLocked, isSelectable, is
                 <TranslationLine text={item.translationText} />
               </>
             ) : (
-              <p className="rounded-xl border border-dashed border-[#e6dfd8] bg-cream-soft/70 px-3 py-2 text-center text-xs font-bold text-ink-muted dark:border-[#2e2b27] dark:bg-[#1f1e1b] dark:text-[#a09d96]">
+              <p className="rounded-lg border border-dashed border-[#e5e3df] bg-cream-soft/70 px-3 py-2 text-center text-xs font-bold text-ink-muted dark:border-[#2e2b27] dark:bg-[#1f1e1b] dark:text-[#a09d96]">
                 Transcript đang ẩn
               </p>
             )}
@@ -1287,7 +1288,7 @@ function MobileTranscriptFeed({ currentIndex, isTranscriptVisible, language = "e
 
         return (
         <Card
-          className={cn("rounded-2xl border border-[#e6dfd8] bg-white shadow-sm dark:border-[#2e2b27] dark:bg-[#252320]", isSelectable ? "opacity-75" : "opacity-45")}
+          className={cn("rounded-xl border border-[#e5e3df] bg-white shadow-sm dark:border-[#2e2b27] dark:bg-[#252320]", isSelectable ? "opacity-75" : "opacity-45")}
           key={item._id}
         >
           <CardContent className="space-y-2 p-3">
@@ -1316,7 +1317,7 @@ function MobileTranscriptFeed({ currentIndex, isTranscriptVisible, language = "e
                 <TranslationLine isMuted={index !== currentIndex} text={item.translationText} />
               </div>
             ) : (
-              <p className="rounded-xl border border-dashed border-[#e6dfd8] bg-cream-soft px-3 py-4 text-center text-sm font-bold text-[#a3acba] dark:border-[#2e2b27] dark:bg-[#1f1e1b] dark:text-[#a09d96]">
+              <p className="rounded-lg border border-dashed border-[#e5e3df] bg-cream-soft px-3 py-4 text-center text-sm font-bold text-[#a3acba] dark:border-[#2e2b27] dark:bg-[#1f1e1b] dark:text-[#a09d96]">
                 Transcript đang ẩn
               </p>
             )}

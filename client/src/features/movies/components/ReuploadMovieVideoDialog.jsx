@@ -86,24 +86,24 @@ export default function ReuploadMovieVideoDialog({ movie, onOpenChange, open, on
       <DialogContent className="max-h-[92dvh] overflow-y-auto border-white/10 bg-[#171717] text-white sm:max-w-lg [&>button]:text-white">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 font-sans text-xl font-semibold">
-            <UploadCloud className="text-[#e06f50]" size={22} /> Upload lại video phim
+            <UploadCloud className="text-[#7b6be0]" size={22} /> Upload lại video phim
           </DialogTitle>
           <DialogDescription className="text-white/60">
             Thay thế file video nguồn cho phim <strong className="text-white">{movie.title}</strong> bằng file chất lượng cao hơn.
           </DialogDescription>
         </DialogHeader>
 
-        <div className="space-y-3 rounded-lg border border-[#e06f50]/30 bg-[#e06f50]/10 p-3 text-xs text-[#ffd8c9]">
+        <div className="space-y-3 rounded-lg border border-[#7b6be0]/30 bg-[#7b6be0]/10 p-3 text-xs text-[#ffd8c9]">
           <div className="flex items-start gap-2">
-            <CheckCircle2 className="mt-0.5 shrink-0 text-[#e06f50]" size={15} />
+            <CheckCircle2 className="mt-0.5 shrink-0 text-[#7b6be0]" size={15} />
             <span><strong>Giữ nguyên phụ đề:</strong> Tất cả câu tiếng Anh & Vietsub đã dịch/import được bảo toàn 100%.</span>
           </div>
           <div className="flex items-start gap-2">
-            <CheckCircle2 className="mt-0.5 shrink-0 text-[#e06f50]" size={15} />
+            <CheckCircle2 className="mt-0.5 shrink-0 text-[#7b6be0]" size={15} />
             <span><strong>Giữ nguyên tiến trình:</strong> Lịch sử học, vị trí xem dở của người dùng không bị ảnh hưởng.</span>
           </div>
           <div className="flex items-start gap-2">
-            <CheckCircle2 className="mt-0.5 shrink-0 text-[#e06f50]" size={15} />
+            <CheckCircle2 className="mt-0.5 shrink-0 text-[#7b6be0]" size={15} />
             <span><strong>Tự động dọn dẹp:</strong> Video cũ trên Bunny Stream sẽ tự động được xóa sau khi video mới encode xong.</span>
           </div>
         </div>
@@ -139,7 +139,7 @@ export default function ReuploadMovieVideoDialog({ movie, onOpenChange, open, on
             <label className="mt-1 flex cursor-pointer items-start gap-2.5 rounded-md p-2 text-sm hover:bg-white/5">
               <input
                 checked={subtitleSource === "external"}
-                className="mt-1 accent-[#e06f50]"
+                className="mt-1 accent-[#7b6be0]"
                 disabled={isUploading}
                 name="reuploadSubtitleSource"
                 onChange={() => setSubtitleSource("external")}
@@ -159,7 +159,7 @@ export default function ReuploadMovieVideoDialog({ movie, onOpenChange, open, on
             >
               <input
                 checked={subtitleSource === "embedded"}
-                className="mt-1 accent-[#e06f50]"
+                className="mt-1 accent-[#7b6be0]"
                 disabled={isUploading || !isMkv}
                 name="reuploadSubtitleSource"
                 onChange={() => setSubtitleSource("embedded")}
@@ -178,14 +178,14 @@ export default function ReuploadMovieVideoDialog({ movie, onOpenChange, open, on
             <div className="space-y-1.5 rounded-lg bg-black/40 p-3">
               <div className="flex justify-between text-xs font-medium text-white/80">
                 <span className="flex items-center gap-1.5">
-                  <RefreshCw className="animate-spin text-[#e06f50]" size={14} />
+                  <RefreshCw className="animate-spin text-[#7b6be0]" size={14} />
                   {progress < 100 ? "Đang upload video..." : "Hoàn tất upload, đang chờ xử lý..."}
                 </span>
                 <span>{formatBytes(bytesUploaded)} / {formatBytes(file?.size)} ({progress}%)</span>
               </div>
               <div className="h-2 overflow-hidden rounded-full bg-white/15">
                 <div
-                  className="h-full bg-[#e06f50] transition-all duration-300"
+                  className="h-full bg-[#7b6be0] transition-all duration-300"
                   style={{ width: `${progress}%` }}
                 />
               </div>
@@ -205,7 +205,7 @@ export default function ReuploadMovieVideoDialog({ movie, onOpenChange, open, on
               Hủy
             </Button>
             <Button
-              className="bg-[#e06f50] text-white hover:bg-[#c95f43]"
+              className="bg-[#7b6be0] text-white hover:bg-[#4534b3]"
               disabled={isUploading || !file}
               type="submit"
             >

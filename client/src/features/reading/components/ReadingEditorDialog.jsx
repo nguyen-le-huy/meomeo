@@ -1,4 +1,4 @@
-import { Edit3, FilePlus2, Heading2, ImagePlus, Languages, ListPlus, Plus, Quote, RemoveFormatting, Sparkles, Trash2 } from "lucide-react";
+import { Edit3, FilePlus2, Heading2, ImagePlus, Languages, ListPlus, Plus, Quote, RemoveFormatting, Sparkles, Trash2, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { cn } from "../../../utils/cn.js";
 import { Alert } from "../../../components/ui/alert.jsx";
@@ -38,10 +38,10 @@ const emptyForm = {
   level: "TOEIC A2",
   publishedAt: new Date().toISOString().slice(0, 10),
   imageUrl: "",
-  imageCredit: "Meomeo Library",
+  imageCredit: "LangPro Library",
   imageCaption: "",
   secondaryImageUrl: "",
-  secondaryImageCredit: "Meomeo Library",
+  secondaryImageCredit: "LangPro Library",
   secondaryImageCaption: "",
   paragraphsText: "",
   bodyHtml: "",
@@ -95,10 +95,10 @@ function toForm(reading) {
     level: reading.level || "TOEIC A2",
     publishedAt: reading.publishedAt ? new Date(reading.publishedAt).toISOString().slice(0, 10) : new Date().toISOString().slice(0, 10),
     imageUrl: reading.imageUrl || "",
-    imageCredit: reading.imageCredit || "Meomeo Library",
+    imageCredit: reading.imageCredit || "LangPro Library",
     imageCaption: reading.imageCaption || "",
     secondaryImageUrl: reading.secondaryImageUrl || "",
-    secondaryImageCredit: reading.secondaryImageCredit || "Meomeo Library",
+    secondaryImageCredit: reading.secondaryImageCredit || "LangPro Library",
     secondaryImageCaption: reading.secondaryImageCaption || "",
     paragraphsText: (reading.paragraphs || []).join("\n\n"),
     bodyHtml: reading.bodyHtml || "",
@@ -593,7 +593,7 @@ export default function ReadingEditorDialog({
         open={open}
       >
         <DialogContent
-          className="bottom-2 left-2 right-2 top-2 max-h-none w-auto max-w-none translate-x-0 translate-y-0 gap-0 overflow-y-auto overflow-x-hidden rounded-xl p-0 sm:bottom-4 sm:left-4 sm:right-4 sm:top-4"
+          className="bottom-2 left-2 right-2 top-2 max-h-none w-auto max-w-none translate-x-0 translate-y-0 gap-0 overflow-y-auto overflow-x-hidden rounded-lg p-0 sm:bottom-4 sm:left-4 sm:right-4 sm:top-4"
           onEscapeKeyDown={(event) => {
             if (diffModalOpen || translationModalOpen) event.preventDefault();
           }}
@@ -603,10 +603,24 @@ export default function ReadingEditorDialog({
           onPointerDownOutside={(event) => {
             event.preventDefault();
           }}
+          showCloseButton={false}
         >
-        <DialogHeader className="sticky top-0 z-20 border-b border-[#e6dfd8] bg-canvas px-5 py-4 pr-12">
-          <DialogTitle>{isEditing ? "Chỉnh sửa bài viết" : "Viết bài mới"}</DialogTitle>
-          <DialogDescription>Soạn nội dung blog, thiết lập thông tin xuất bản và tạo câu hỏi đọc hiểu trong cùng một nơi.</DialogDescription>
+        <DialogHeader className="sticky top-0 z-20 flex-row items-start justify-between gap-4 space-y-0 border-b border-[#e5e3df] bg-canvas px-5 py-4 dark:border-[#2e2b27]">
+          <div className="space-y-1.5">
+            <DialogTitle>{isEditing ? "Chỉnh sửa bài viết" : "Viết bài mới"}</DialogTitle>
+            <DialogDescription>Soạn nội dung blog, thiết lập thông tin xuất bản và tạo câu hỏi đọc hiểu trong cùng một nơi.</DialogDescription>
+          </div>
+          <Button
+            aria-label="Đóng"
+            className="shrink-0"
+            onClick={() => onClose?.()}
+            size="icon"
+            title="Đóng"
+            type="button"
+            variant="outline"
+          >
+            <X size={18} />
+          </Button>
         </DialogHeader>
 
         <form className="mx-auto w-full max-w-[1320px] space-y-6 p-4 sm:p-5" onSubmit={submitReading}>
@@ -624,8 +638,8 @@ export default function ReadingEditorDialog({
             </Alert>
           ) : null}
 
-          <section className="overflow-hidden rounded-xl border border-[#d8d0c6] bg-[#fbfaf6] shadow-[0_18px_60px_rgba(20,20,19,0.06)] dark:bg-[#1a1917]">
-            <div className="border-b border-[#e6dfd8] bg-canvas px-5 py-4">
+          <section className="overflow-hidden rounded-lg border border-[#c8c4be] bg-[#fbfaf6] shadow-[0_18px_60px_rgba(20,20,19,0.06)] dark:bg-[#1a1917]">
+            <div className="border-b border-[#e5e3df] bg-canvas px-5 py-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-4">
                   <div>
@@ -634,7 +648,7 @@ export default function ReadingEditorDialog({
                   </div>
 
                   {/* Language Version Switcher */}
-                  <div className="flex items-center rounded-xl border border-[#d8d0c6] bg-cream-soft p-1 dark:border-[#38342f] dark:bg-[#181715]">
+                  <div className="flex items-center rounded-lg border border-[#c8c4be] bg-cream-soft p-1 dark:border-[#38342f] dark:bg-[#181715]">
                     <button
                       className={cn(
                         "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition",
@@ -677,7 +691,7 @@ export default function ReadingEditorDialog({
 
             <div className="grid min-w-0 gap-0 xl:grid-cols-[minmax(0,1fr)_340px]">
               <div className="min-w-0 space-y-4 p-4 sm:p-5">
-                <div className="rounded-lg border border-[#e6dfd8] bg-canvas p-4 shadow-sm">
+                <div className="rounded-lg border border-[#e5e3df] bg-canvas p-4 shadow-sm">
                   <div className="mb-3 flex items-center justify-between gap-3">
                     <p className="text-xs font-black uppercase tracking-[0.12em] text-ink-muted">
                       Thông tin xuất bản · {activeLangTab === "en" ? "🇺🇸 Bản gốc (EN)" : "🇻🇳 Bản dịch (VI)"}
@@ -692,20 +706,20 @@ export default function ReadingEditorDialog({
                     )}
                     <Input onChange={(event) => updateField("slug", event.target.value)} placeholder="duong-dan-bai-viet" value={form.slug} />
                     <Input onChange={(event) => updateField("level", event.target.value)} placeholder="IELTS / TOEIC A2" value={form.level} />
-                    <div className="flex h-10 items-center rounded-lg border border-[#d8d0c6] bg-cream-soft px-3.5 text-sm font-semibold text-ink-muted">
+                    <div className="flex h-10 items-center rounded-lg border border-[#c8c4be] bg-cream-soft px-3.5 text-sm font-semibold text-ink-muted">
                       {readingStats.minutes} phút đọc, tự tính theo số từ
                     </div>
                     <Input onChange={(event) => updateField("author", event.target.value)} placeholder="Tên tác giả" value={form.author} />
                     <Input onChange={(event) => updateField("authorRole", event.target.value)} placeholder="Vai trò tác giả" value={form.authorRole} />
                     <Input onChange={(event) => updateField("publishedAt", event.target.value)} type="date" value={form.publishedAt} />
-                    <label className="flex items-center gap-2 rounded-lg border border-[#d8d0c6] px-3 text-sm font-semibold">
+                    <label className="flex items-center gap-2 rounded-lg border border-[#c8c4be] px-3 text-sm font-semibold">
                       <input checked={form.isPublished} onChange={(event) => updateField("isPublished", event.target.checked)} type="checkbox" />
                       Xuất bản bài viết
                     </label>
                   </div>
                 </div>
 
-                <div className="rounded-lg border border-[#e6dfd8] bg-canvas p-4 shadow-sm">
+                <div className="rounded-lg border border-[#e5e3df] bg-canvas p-4 shadow-sm">
                   <div className="mb-3 flex items-center justify-between gap-3">
                     <p className="text-xs font-black uppercase tracking-[0.12em] text-ink-muted">
                       Mô tả ngắn · {activeLangTab === "en" ? "🇺🇸 Bản gốc (EN)" : "🇻🇳 Bản dịch (VI)"}
@@ -723,7 +737,7 @@ export default function ReadingEditorDialog({
                   )}
                 </div>
 
-                <div className="rounded-lg border border-[#e6dfd8] bg-canvas p-4 shadow-sm">
+                <div className="rounded-lg border border-[#e5e3df] bg-canvas p-4 shadow-sm">
                   <p className="mb-3 text-xs font-black uppercase tracking-[0.12em] text-ink-muted">Hình ảnh</p>
                   <div className="grid gap-3 md:grid-cols-2">
                     <Input onChange={(event) => updateField("imageUrl", event.target.value)} placeholder="URL ảnh đại diện" required value={form.imageUrl} />
@@ -735,10 +749,10 @@ export default function ReadingEditorDialog({
                   <Textarea className="mt-3" onChange={(event) => updateField("secondaryImageCaption", event.target.value)} placeholder="Chú thích ảnh phụ" value={form.secondaryImageCaption} />
                 </div>
 
-                <div className="flex h-[620px] min-w-0 flex-col overflow-hidden rounded-xl border border-[#ded8ce] bg-[#fffdf8] shadow-[0_18px_60px_rgba(20,20,19,0.08)] dark:border-[#2e2b27] dark:bg-[#1f1e1b] sm:h-[680px] xl:h-[calc(100vh-14rem)] xl:min-h-[560px]">
+                <div className="flex h-[620px] min-w-0 flex-col overflow-hidden rounded-lg border border-[#ded8ce] bg-[#fffdf8] shadow-[0_18px_60px_rgba(20,20,19,0.08)] dark:border-[#2e2b27] dark:bg-[#1f1e1b] sm:h-[680px] xl:h-[calc(100vh-14rem)] xl:min-h-[560px]">
                   <div className="z-10 flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[#eee8df] bg-[#fffdf8]/95 px-4 py-3 backdrop-blur dark:border-[#2e2b27] dark:bg-[#1f1e1b]/95">
                     <div className="flex min-w-0 items-center gap-2">
-                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#d8d0c6] text-lg font-light text-ink-muted">+</span>
+                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#c8c4be] text-lg font-light text-ink-muted">+</span>
                       <span className="truncate text-xs font-black uppercase tracking-[0.14em] text-ink-muted">
                         {activeLangTab === "en" ? "Nội dung bài viết (Bản gốc EN)" : "Nội dung bài viết (Bản dịch VI)"}
                       </span>
@@ -759,7 +773,7 @@ export default function ReadingEditorDialog({
                       </Button>
                       <select
                         aria-label="AI Provider"
-                        className="h-8 rounded-md border border-[#d8d0c6] bg-canvas px-2 text-xs font-bold text-coal outline-none transition hover:bg-cream-soft focus:border-coral dark:border-[#2e2b27] dark:bg-[#1a1917] dark:text-[#faf9f5]"
+                        className="h-8 rounded-md border border-[#c8c4be] bg-canvas px-2 text-xs font-bold text-coal outline-none transition hover:bg-cream-soft focus:border-coral dark:border-[#2e2b27] dark:bg-[#1a1917] dark:text-[#faf9f5]"
                         onChange={(e) => setAiProvider(e.target.value)}
                         value={aiProvider}
                       >
@@ -792,7 +806,7 @@ export default function ReadingEditorDialog({
                       </Button>
                       <select
                         aria-label="Cỡ chữ"
-                        className="h-9 rounded-lg border border-transparent bg-transparent px-2 text-sm font-bold text-coal outline-none transition hover:bg-cream-soft focus:border-[#d8d0c6] focus:bg-white dark:focus:bg-[#252320]"
+                        className="h-9 rounded-lg border border-transparent bg-transparent px-2 text-sm font-bold text-coal outline-none transition hover:bg-cream-soft focus:border-[#c8c4be] focus:bg-white dark:focus:bg-[#252320]"
                         defaultValue=""
                         onChange={(event) => {
                           applyFontSizeToSelection(event.target.value);
@@ -836,7 +850,7 @@ export default function ReadingEditorDialog({
                       </div>
 
                       {activeLangTab === "vi" && !translatedEditorBody.trim() && (
-                        <div className="mb-6 rounded-xl border border-dashed border-coral/40 bg-coral/5 p-5 text-center">
+                        <div className="mb-6 rounded-lg border border-dashed border-coral/40 bg-coral/5 p-5 text-center">
                           <p className="text-sm font-bold text-coral">Chưa có nội dung bản dịch tiếng Việt</p>
                           <p className="mt-1 text-xs text-ink-muted">
                             Bạn có thể tự gõ nội dung tiếng Việt bên dưới hoặc bấm nút bên dưới để dịch tự động từ bản gốc tiếng Anh.
@@ -904,7 +918,7 @@ export default function ReadingEditorDialog({
                 </div>
               </div>
 
-              <aside className="hidden border-t border-[#e6dfd8] bg-canvas p-4 xl:block xl:border-l xl:border-t-0">
+              <aside className="hidden border-t border-[#e5e3df] bg-canvas p-4 xl:block xl:border-l xl:border-t-0">
                 <div className="sticky top-4 space-y-4">
                   <div>
                     <div className="flex items-center justify-between">
@@ -926,25 +940,25 @@ export default function ReadingEditorDialog({
                     </p>
                   </div>
                   {form.imageUrl ? (
-                    <figure className="overflow-hidden rounded-xl border border-[#e6dfd8]">
+                    <figure className="overflow-hidden rounded-lg border border-[#e5e3df]">
                       <img alt="" className="aspect-[16/10] w-full object-cover" src={form.imageUrl} />
                       <figcaption className="bg-cream-soft px-3 py-2 text-xs font-semibold text-ink-muted">{form.imageCaption || form.imageCredit}</figcaption>
                     </figure>
                   ) : (
-                    <div className="flex aspect-[16/10] items-center justify-center rounded-xl border border-dashed border-[#d8d0c6] bg-cream-soft text-sm font-bold text-ink-muted">
+                    <div className="flex aspect-[16/10] items-center justify-center rounded-lg border border-dashed border-[#c8c4be] bg-cream-soft text-sm font-bold text-ink-muted">
                       Xem trước ảnh đại diện
                     </div>
                   )}
                   <div className="grid grid-cols-3 gap-2 text-center">
-                    <div className="rounded-xl bg-cream-soft p-3">
+                    <div className="rounded-lg bg-cream-soft p-3">
                       <p className="text-lg font-black">{readingStats.wordCount}</p>
                       <p className="text-[11px] font-bold uppercase text-ink-muted">Từ</p>
                     </div>
-                    <div className="rounded-xl bg-cream-soft p-3">
+                    <div className="rounded-lg bg-cream-soft p-3">
                       <p className="text-lg font-black">{readingStats.paragraphs.length}</p>
                       <p className="text-[11px] font-bold uppercase text-ink-muted">Đoạn</p>
                     </div>
-                    <div className="rounded-xl bg-cream-soft p-3">
+                    <div className="rounded-lg bg-cream-soft p-3">
                       <p className="text-lg font-black">{readingStats.minutes}</p>
                       <p className="text-[11px] font-bold uppercase text-ink-muted">Phút</p>
                     </div>
@@ -954,8 +968,8 @@ export default function ReadingEditorDialog({
             </div>
           </section>
 
-          <section className="rounded-xl border border-[#d8d0c6] bg-canvas p-4 shadow-[0_12px_36px_rgba(20,20,19,0.05)] sm:p-5">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e6dfd8] pb-4">
+          <section className="rounded-lg border border-[#c8c4be] bg-canvas p-4 shadow-[0_12px_36px_rgba(20,20,19,0.05)] sm:p-5">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e5e3df] pb-4">
               <div>
                 <h3 className="text-sm font-black uppercase tracking-[0.12em] text-ink-muted">Câu hỏi đọc hiểu</h3>
                 <p className="mt-1 text-sm font-medium text-ink-muted">Tạo câu hỏi đọc hiểu riêng, mỗi đáp án một dòng và chọn đáp án đúng bằng số thứ tự.</p>
@@ -975,7 +989,7 @@ export default function ReadingEditorDialog({
 
             <div className="mt-5 grid gap-4">
               {!questions.length ? (
-                <div className="rounded-lg border border-dashed border-[#d8d0c6] bg-[#fbfaf6] px-4 py-8 text-center dark:bg-[#1a1917]">
+                <div className="rounded-lg border border-dashed border-[#c8c4be] bg-[#fbfaf6] px-4 py-8 text-center dark:bg-[#1a1917]">
                   <p className="text-sm font-bold text-coal">Chưa có câu hỏi nào</p>
                   <p className="mt-1 text-sm font-medium text-ink-muted">Blog sẽ mặc định không hiển thị phần câu hỏi đọc hiểu.</p>
                 </div>
@@ -983,7 +997,7 @@ export default function ReadingEditorDialog({
               {questions.map((question, index) => {
                 const choiceCount = question.choicesText.split("\n").filter((choice) => choice.trim()).length || 1;
                 return (
-                  <div className="rounded-lg border border-[#e6dfd8] bg-[#fbfaf6] p-4 shadow-sm dark:bg-[#1a1917]" key={index}>
+                  <div className="rounded-lg border border-[#e5e3df] bg-[#fbfaf6] p-4 shadow-sm dark:bg-[#1a1917]" key={index}>
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex items-center gap-3">
                         <span className="inline-flex h-8 min-w-8 items-center justify-center rounded-full bg-coal px-2 text-xs font-black text-white dark:bg-[#faf9f5] dark:text-[#181715]">

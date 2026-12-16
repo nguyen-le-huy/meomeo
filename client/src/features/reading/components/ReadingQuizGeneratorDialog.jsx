@@ -90,7 +90,7 @@ export default function ReadingQuizGeneratorDialog({ contentText, defaultLevel, 
                   className={`flex-1 rounded-lg border px-3 py-1.5 text-sm font-semibold transition ${
                     provider === value
                       ? "border-coral bg-coral text-white"
-                      : "border-[#d8d0c6] bg-canvas text-coal hover:bg-cream-soft dark:border-[#2e2b27] dark:bg-[#1a1917] dark:text-[#faf9f5]"
+                      : "border-[#c8c4be] bg-canvas text-coal hover:bg-cream-soft dark:border-[#2e2b27] dark:bg-[#1a1917] dark:text-[#faf9f5]"
                   }`}
                   key={value}
                   onClick={() => setProvider(value)}
@@ -111,7 +111,7 @@ export default function ReadingQuizGeneratorDialog({ contentText, defaultLevel, 
                   className={`rounded-lg border px-4 py-1.5 text-sm font-semibold transition ${
                     !useCustom && count === n
                       ? "border-coral bg-coral text-white"
-                      : "border-[#d8d0c6] bg-canvas text-coal hover:bg-cream-soft"
+                      : "border-[#c8c4be] bg-canvas text-coal hover:bg-cream-soft"
                   }`}
                   key={n}
                   onClick={() => { setCount(n); setUseCustom(false); }}
@@ -124,7 +124,7 @@ export default function ReadingQuizGeneratorDialog({ contentText, defaultLevel, 
                 className={`rounded-lg border px-4 py-1.5 text-sm font-semibold transition ${
                   useCustom
                     ? "border-coral bg-coral text-white"
-                    : "border-[#d8d0c6] bg-canvas text-coal hover:bg-cream-soft"
+                    : "border-[#c8c4be] bg-canvas text-coal hover:bg-cream-soft"
                 }`}
                 onClick={() => setUseCustom(true)}
                 type="button"
@@ -134,7 +134,7 @@ export default function ReadingQuizGeneratorDialog({ contentText, defaultLevel, 
             </div>
             {useCustom && (
               <input
-                className="mt-2 h-9 w-full rounded-lg border border-[#d8d0c6] bg-canvas px-3 text-sm font-semibold text-coal outline-none focus:border-coral"
+                className="mt-2 h-9 w-full rounded-lg border border-[#c8c4be] bg-canvas px-3 text-sm font-semibold text-coal outline-none focus:border-coral"
                 max={10}
                 min={1}
                 onChange={(e) => setCustomCount(e.target.value)}
@@ -149,7 +149,7 @@ export default function ReadingQuizGeneratorDialog({ contentText, defaultLevel, 
           <div>
             <p className="mb-2 text-xs font-black uppercase tracking-[0.12em] text-ink-muted">Cấp độ</p>
             <select
-              className="h-10 w-full rounded-lg border border-[#d8d0c6] bg-canvas px-3 text-sm font-semibold text-coal outline-none focus:border-coral dark:border-[#2e2b27] dark:bg-[#1a1917] dark:text-[#faf9f5]"
+              className="h-10 w-full rounded-lg border border-[#c8c4be] bg-canvas px-3 text-sm font-semibold text-coal outline-none focus:border-coral dark:border-[#2e2b27] dark:bg-[#1a1917] dark:text-[#faf9f5]"
               onChange={(e) => setLevel(e.target.value)}
               value={level}
             >
