@@ -18,6 +18,9 @@ import {
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import LearningModeSwitcher from "./LearningModeSwitcher.jsx";
+import { ExplainSentenceButton } from "../../ai-agent/components/SegmentExplainDialog.jsx";
+import ShadowingAiCoachPanel from "../../ai-agent/components/ShadowingAiCoachPanel.jsx";
+import VideoRoleplayDialog from "../../ai-agent/components/VideoRoleplayDialog.jsx";
 import { Badge } from "../../../components/ui/badge.jsx";
 import { Button } from "../../../components/ui/button.jsx";
 import { Card, CardContent } from "../../../components/ui/card.jsx";
@@ -547,6 +550,7 @@ export default function ShadowingPractice({
             <p className="min-w-0 flex-1 truncate text-xs font-black text-ink-body sm:text-sm">{video.title}</p>
             <Badge className="shrink-0 rounded-full bg-coral px-2 text-[11px] font-bold text-white sm:text-xs">{video.level || "A2"}</Badge>
             <LearningModeSwitcher current="shadowing" videoId={video._id} />
+            <VideoRoleplayDialog compact videoId={video._id} videoTitle={video.title} />
             {isAdmin ? (
               <div className="flex items-center gap-1.5 shrink-0">
                 <Select
@@ -1174,6 +1178,7 @@ function CurrentTurnCard({
             </span>
           </div>
           <div className="flex items-center gap-2">
+            {isTranscriptVisible ? <ExplainSentenceButton compact segment={segment} /> : null}
             {isLocked ? (
               <Badge className="rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">Đã nộp</Badge>
             ) : latestScore !== undefined ? (
@@ -1210,6 +1215,7 @@ function CurrentTurnCard({
           <div className="space-y-2">
             <WordLine assessmentWords={assessmentResult?.words} language={language} text={segment.text} />
             <TranslationLine text={segment.translationText} />
+            <ShadowingAiCoachPanel assessmentResult={assessmentResult} segment={segment} />
           </div>
         ) : (
           <p className="rounded-xl border border-dashed border-[#e5e3df] bg-cream-soft/70 px-3 py-4 text-center text-sm font-bold text-ink-muted dark:border-[#2e2b27] dark:bg-[#252320]/70 dark:text-[#a09d96]">

@@ -7,8 +7,11 @@ import {
 } from "../constants/videoLearning.constants.js";
 import DictationResult from "./DictationResult.jsx";
 import InlineDictationInputs from "./InlineDictationInputs.jsx";
+import { ExplainSentenceButton } from "../../ai-agent/components/SegmentExplainDialog.jsx";
+import DictationAiCoachPanel from "../../ai-agent/components/DictationAiCoachPanel.jsx";
 
 export default function DictationPractice({
+  answer = "",
   checkMutation,
   correctPraise,
   currentIndex,
@@ -66,6 +69,7 @@ export default function DictationPractice({
             </button>
           ))}
         </div>
+        <ExplainSentenceButton segment={segment} />
       </div>
 
       <div className="hidden items-center justify-between rounded-xl border border-[#e5e3df] bg-white px-4 py-3 shadow-[0_12px_30px_rgba(20,20,19,0.05)] dark:border-[#2e2b27] dark:bg-[#1f1e1b] xl:flex">
@@ -102,6 +106,13 @@ export default function DictationPractice({
             revealedWordIndexes={revealedWordIndexes}
             text={segment.text}
           />
+          <div className="mt-3">
+            <DictationAiCoachPanel
+              revealedWordIndexes={revealedWordIndexes}
+              segment={segment}
+              userAnswer={answer}
+            />
+          </div>
         </div>
       ) : null}
 
@@ -131,6 +142,13 @@ export default function DictationPractice({
             variant="plain"
           />
           <p className="mt-2 text-sm text-ink-muted">Các từ được tiết lộ sẽ bị tính là lỗi và ảnh hưởng đến điểm số của bạn.</p>
+          <div className="mt-3">
+            <DictationAiCoachPanel
+              revealedWordIndexes={revealedWordIndexes}
+              segment={segment}
+              userAnswer={answer}
+            />
+          </div>
         </div>
       ) : null}
 

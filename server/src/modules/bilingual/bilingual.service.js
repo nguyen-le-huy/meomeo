@@ -160,6 +160,7 @@ export async function getBilingualVideoData(videoId, options = {}) {
     translationLanguage: s.translationLanguage,
     translationStatus: s.translationStatus,
     isPublished: s.isPublished,
+    aiExplanation: s.aiExplanation || null,
   }));
 
   return {
@@ -193,6 +194,7 @@ export async function getBilingualVideoData(videoId, options = {}) {
       bilingualModel: video.bilingualModel,
       bilingualProgress: video.bilingualProgress || 0,
       bilingualTranslatedCount: video.bilingualTranslatedCount || 0,
+      aiTakeaways: video.aiTakeaways || null,
       bilingualTotalCount: video.bilingualTotalCount || 0,
       bilingualGeneratedAt: video.bilingualGeneratedAt,
     },

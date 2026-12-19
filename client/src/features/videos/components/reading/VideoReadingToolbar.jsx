@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { Button } from "../../../../components/ui/button.jsx";
 import { cn } from "../../../../utils/cn.js";
+import VideoRoleplayDialog from "../../../ai-agent/components/VideoRoleplayDialog.jsx";
 
 export default function VideoReadingToolbar({
   autoScroll,
@@ -258,6 +259,9 @@ export default function VideoReadingToolbar({
               </div>
             ) : null}
           </div>
+
+          {/* AI Roleplay discussion */}
+          <VideoRoleplayDialog compact videoId={videoId} videoTitle={videoTitle} />
 
           {/* Copy all button */}
           <Button

@@ -10,6 +10,7 @@ import DictionaryPopover from "../../features/dictionary/components/DictionaryPo
 const navItems = [
   { label: "Trang chủ", to: "/" },
   { label: "Học qua YouTube", to: "/youtube" },
+  { label: "Phòng thi Speaking", to: "/speaking-exam" },
   { label: "Blog", to: "/reading" },
   { label: "Từ điển", to: "/dictionary" },
   { label: "Từ đã tra", to: "/dictionary/history" },
@@ -30,7 +31,6 @@ function HeaderNavLink({ item, onClick }) {
     (location.pathname.startsWith("/reading") ||
       location.pathname.startsWith("/blog") ||
       location.pathname.startsWith("/admin/readings"));
-  const isVocabularyActive = item.to === "/vocabulary" && location.pathname.startsWith("/vocabulary");
   const isYoutubeActive =
     item.to === "/youtube" &&
     (location.pathname.startsWith("/youtube") ||
@@ -42,7 +42,7 @@ function HeaderNavLink({ item, onClick }) {
       className={({ isActive }) =>
         [
           "rounded-md px-3 py-2 text-sm font-medium transition",
-          isActive || isReadingActive || isVocabularyActive || isYoutubeActive
+          isActive || isReadingActive || isYoutubeActive
             ? "bg-cream text-coal"
             : "text-ink-muted hover:bg-cream-soft hover:text-coal",
         ].join(" ")

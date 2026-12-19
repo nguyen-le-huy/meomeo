@@ -1,6 +1,7 @@
 import { memo, useRef } from "react";
 import { Edit3, Play, Volume2 } from "lucide-react";
 import { cn } from "../../../../utils/cn.js";
+import { ExplainSentenceButton } from "../../../ai-agent/components/SegmentExplainDialog.jsx";
 
 const sizeStyles = {
   sm: {
@@ -89,6 +90,7 @@ const VideoReadingLine = memo(function VideoReadingLine({
 
       {/* Action buttons on hover */}
       <div className="ml-2 flex shrink-0 items-center gap-1 self-start pt-1 opacity-0 transition-opacity group-hover:opacity-100">
+        <ExplainSentenceButton compact label="" segment={segment} />
         <button
           aria-label="Nghe câu này"
           className="flex h-7 w-7 items-center justify-center rounded-md bg-white/90 text-coal shadow-xs hover:bg-cream hover:text-coral dark:bg-[#252320] dark:text-[#faf9f5] dark:hover:bg-[#2c2925] dark:hover:text-coral"

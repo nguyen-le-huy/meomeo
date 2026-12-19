@@ -25,6 +25,32 @@ const transcriptSegmentSchema = new mongoose.Schema(
     },
     translationError: { type: String, default: "" },
     translatedAt: { type: Date },
+    aiExplanation: {
+      type: new mongoose.Schema(
+        {
+          translationVi: { type: String, default: "" },
+          grammarNote: { type: String, default: "" },
+          nuance: { type: String, default: "" },
+          keyExpressions: {
+            type: [
+              new mongoose.Schema(
+                {
+                  phrase: { type: String, default: "" },
+                  meaningVi: { type: String, default: "" },
+                  example: { type: String, default: "" },
+                },
+                { _id: false },
+              ),
+            ],
+            default: [],
+          },
+          provider: { type: String, default: "" },
+          cachedAt: { type: Date },
+        },
+        { _id: false },
+      ),
+      default: null,
+    },
   },
   { timestamps: true },
 );

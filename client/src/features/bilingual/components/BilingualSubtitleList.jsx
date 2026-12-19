@@ -4,6 +4,7 @@ import { Button } from "../../../components/ui/button.jsx";
 import { Textarea } from "../../../components/ui/textarea.jsx";
 import { Spinner } from "../../../components/ui/spinner.jsx";
 import { cn } from "../../../utils/cn.js";
+import { ExplainSentenceButton } from "../../ai-agent/components/SegmentExplainDialog.jsx";
 
 function formatTime(seconds) {
   const m = Math.floor(seconds / 60);
@@ -255,6 +256,10 @@ export default function BilingualSubtitleList({
                 {formatTime(segment.startTime)}
               </span>
             </button>
+
+            <div className="mr-2 mt-3 flex shrink-0 items-center gap-1 opacity-75 group-hover:opacity-100">
+              <ExplainSentenceButton compact label="" segment={segment} />
+            </div>
 
             {canEdit ? (
               <div className="mr-3 mt-2 flex shrink-0 items-center gap-1 opacity-70 group-hover:opacity-100">

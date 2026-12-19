@@ -109,6 +109,33 @@ const videoLessonSchema = new mongoose.Schema(
     bilingualTotalCount: { type: Number, default: 0, min: 0 },
     bilingualError: { type: String, default: "" },
     bilingualGeneratedAt: { type: Date },
+    aiTakeaways: {
+      type: new mongoose.Schema(
+        {
+          summaryVi: { type: String, default: "" },
+          suggestedLevel: { type: String, default: "" },
+          estimatedWpm: { type: Number, default: 0 },
+          keyPoints: { type: [String], default: [] },
+          vocabulary: {
+            type: [
+              new mongoose.Schema(
+                {
+                  term: { type: String, default: "" },
+                  partOfSpeech: { type: String, default: "" },
+                  meaningVi: { type: String, default: "" },
+                  contextSentence: { type: String, default: "" },
+                },
+                { _id: false },
+              ),
+            ],
+            default: [],
+          },
+          generatedAt: { type: Date },
+        },
+        { _id: false },
+      ),
+      default: null,
+    },
     bunnyCaptionSyncStatus: {
       type: String,
       enum: ["pending", "processing", "synced", "failed"],

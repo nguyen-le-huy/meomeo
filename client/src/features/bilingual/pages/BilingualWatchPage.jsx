@@ -20,7 +20,8 @@ import {
   useUpdateBilingualSegment,
 } from "../hooks/useBilingualWatch.js";
 import LearningModeSwitcher from "../../videos/components/LearningModeSwitcher.jsx";
-import "../../movies/styles/netflix-chill.css";
+import VideoRoleplayDialog from "../../ai-agent/components/VideoRoleplayDialog.jsx";
+import "../styles/netflix-chill.css";
 
 export default function BilingualWatchPage() {
   const { id } = useParams();
@@ -161,6 +162,12 @@ export default function BilingualWatchPage() {
               </div>
               <div className="flex items-center gap-2">
                 <LearningModeSwitcher current="bilingual" videoId={id} className="h-8 min-w-[150px] rounded-lg border-white/15 bg-white/10 text-white hover:bg-white/20 [&_svg]:text-white/70" contentClassName="z-[60]" />
+                <VideoRoleplayDialog
+                  compact
+                  triggerClassName="border-white/15 bg-white/10 text-white hover:bg-white/20"
+                  videoId={id}
+                  videoTitle={video.title}
+                />
                 <div className="hidden shrink-0 items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-3 py-1.5 text-xs font-medium text-white/65 sm:flex">
                   <Captions className="h-3.5 w-3.5 text-coral" />
                   {segments.length} đoạn
@@ -287,6 +294,12 @@ export default function BilingualWatchPage() {
               </div>
               <div className="flex items-center gap-2">
                 <LearningModeSwitcher current="bilingual" videoId={id} className="h-8 min-w-[150px] rounded-lg border-white/15 bg-white/10 text-white hover:bg-white/20 [&_svg]:text-white/70" contentClassName="z-[60]" />
+                <VideoRoleplayDialog
+                  compact
+                  triggerClassName="border-white/15 bg-white/10 text-white hover:bg-white/20"
+                  videoId={id}
+                  videoTitle={video.title}
+                />
                 <div className="hidden shrink-0 items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-3 py-1.5 text-xs font-medium text-white/65 sm:flex">
                   <Captions className="h-3.5 w-3.5 text-coral" />
                   {segments.length} đoạn

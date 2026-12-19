@@ -7,6 +7,8 @@ import { formatDuration } from "../utils/dictationText.js";
 import { useUpdateVideo } from "../hooks/useVideoLearning.js";
 import LearningModeSwitcher from "./LearningModeSwitcher.jsx";
 import SegmentYoutubePlayer from "./SegmentYoutubePlayer.jsx";
+import VideoRoleplayDialog from "../../ai-agent/components/VideoRoleplayDialog.jsx";
+import AdminVideoAiTools from "../../ai-agent/components/AdminVideoAiTools.jsx";
 
 export default function VideoColumn({
   analyzeMutation,
@@ -23,8 +25,11 @@ export default function VideoColumn({
   const updateVideoMutation = useUpdateVideo();
   return (
     <section className="min-w-0 max-w-full overflow-hidden bg-white shadow-[0_18px_45px_rgba(20,20,19,0.07)] md:rounded-xl md:border md:border-[#e5e3df] md:p-4 dark:border-[#2e2b27] dark:bg-[#1f1e1b] xl:flex xl:h-full xl:min-h-0 xl:flex-col">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 px-3 pt-3 md:px-0 md:pt-0">
-        <LearningModeSwitcher current="dictation" videoId={video._id} />
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 px-3 pt-3 md:px-0 md:pt-0">
+        <div className="flex flex-wrap items-center gap-2">
+          <LearningModeSwitcher current="dictation" videoId={video._id} />
+          <VideoRoleplayDialog compact videoId={video._id} videoTitle={video.title} />
+        </div>
         {video.duration ? (
           <Badge className="rounded-full bg-cream-soft px-3 py-1 text-coal dark:border dark:border-[#2e2b27] dark:bg-[#252320] dark:text-[#faf9f5]">{formatDuration(video.duration)}</Badge>
         ) : null}
@@ -105,22 +110,25 @@ export default function VideoColumn({
             )}
           </div>
           {isAdmin ? (
-            <Button
-              className="mt-3 rounded-lg border-[#c8c4be] bg-white shadow-sm hover:bg-cream-soft"
-              disabled={analyzeMutation.isPending}
-              onClick={() => {
-                if (video.bilingualStatus === "completed") {
-                  const ok = window.confirm("Phân tích lại transcript sẽ xóa Vietsub hiện có. Bạn có muốn tiếp tục?");
-                  if (!ok) return;
-                }
-                analyzeMutation.mutate();
-              }}
-              type="button"
-              variant="outline"
-            >
-              {analyzeMutation.isPending ? <Spinner size="sm" /> : <RefreshCw size={16} />}
-              {analyzeMutation.isPending ? "Đang phân tích..." : "Phân tích transcript"}
-            </Button>
+            <div className="mt-3 space-y-2">
+              <Button
+                className="rounded-lg border-[#c8c4be] bg-white shadow-sm hover:bg-cream-soft"
+                disabled={analyzeMutation.isPending}
+                onClick={() => {
+                  if (video.bilingualStatus === "completed") {
+                    const ok = window.confirm("Phân tích lại transcript sẽ xóa Vietsub hiện có. Bạn có muốn tiếp tục?");
+                    if (!ok) return;
+                  }
+                  analyzeMutation.mutate();
+                }}
+                type="button"
+                variant="outline"
+              >
+                {analyzeMutation.isPending ? <Spinner size="sm" /> : <RefreshCw size={16} />}
+                {analyzeMutation.isPending ? "Đang phân tích..." : "Phân tích transcript"}
+              </Button>
+              <AdminVideoAiTools hasSegments={Boolean(segment)} videoId={video._id} />
+            </div>
           ) : null}
           {video.transcriptStatus === "failed" && video.transcriptError ? (
             <p className="mt-3 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm font-bold text-red-700">

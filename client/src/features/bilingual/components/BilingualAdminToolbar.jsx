@@ -5,6 +5,7 @@ import { Alert } from "../../../components/ui/alert.jsx";
 import { Spinner } from "../../../components/ui/spinner.jsx";
 import ManualVietsubDialog from "./ManualVietsubDialog.jsx";
 import TranscriptImportTools from "./TranscriptImportTools.jsx";
+import AdminVideoAiTools from "../../ai-agent/components/AdminVideoAiTools.jsx";
 
 export default function BilingualAdminToolbar({
   analyzeTranscriptMutation,
@@ -130,6 +131,10 @@ export default function BilingualAdminToolbar({
 
         {transcriptStatus === "completed" && segments?.length > 0 ? (
           <ManualVietsubDialog segments={segments} onDone={onVietsubDone} />
+        ) : null}
+
+        {transcriptStatus === "completed" && segments?.length > 0 ? (
+          <AdminVideoAiTools hasSegments={Boolean(segments?.length)} videoId={videoId} />
         ) : null}
       </div>
 

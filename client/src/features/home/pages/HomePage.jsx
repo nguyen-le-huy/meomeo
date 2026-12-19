@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { ArrowUpRight, BookOpen, Captions, Headphones, Languages, Mic } from "lucide-react";
+import { ArrowUpRight, BookOpen, Captions, Headphones, Mic } from "lucide-react";
 import VideoLibraryContent from "../../videos/components/VideoLibraryContent.jsx";
 
 const lessonCategories = [
@@ -13,20 +13,20 @@ const lessonCategories = [
     badgeClassName: "bg-white/70 text-notion-peach-ink dark:bg-white/10 dark:text-[#f8d4c4]",
   },
   {
+    title: "Phòng thi Speaking",
+    description: "Vấn đáp AI trực tiếp & đối chiếu giọng C1",
+    to: "/speaking-exam",
+    icon: Mic,
+    className: "bg-notion-lavender text-notion-charcoal dark:bg-[#251c3a] dark:text-[#dfd6f7]",
+    badgeClassName: "bg-white/70 text-notion-lavender-ink dark:bg-white/10 dark:text-[#dfd6f7]",
+  },
+  {
     title: "Blog",
     description: "Đọc bài viết và luyện đọc hiểu",
     to: "/reading",
     icon: BookOpen,
     className: "bg-notion-sky text-notion-charcoal dark:bg-[#15283a] dark:text-[#cfe2ff]",
     badgeClassName: "bg-white/70 text-notion-sky-ink dark:bg-white/10 dark:text-[#cfe2ff]",
-  },
-  {
-    title: "Từ vựng mỗi ngày",
-    description: "Mở rộng vốn từ ngữ cảnh",
-    to: "/vocabulary",
-    icon: Languages,
-    className: "bg-notion-mint text-notion-charcoal dark:bg-[#14301c] dark:text-[#c4efe7]",
-    badgeClassName: "bg-white/70 text-notion-mint-ink dark:bg-white/10 dark:text-[#c4efe7]",
   },
   {
     title: "Từ đã tra",
@@ -81,17 +81,17 @@ export default function HomePage() {
             </button>
             <button
               className="rounded-lg border border-[#c8c4be] bg-transparent px-[18px] py-2.5 text-sm font-medium text-coal hover:bg-cream-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-notion-primary/40 dark:border-[#4a463f]"
-              onClick={() => navigate("/vocabulary")}
+              onClick={() => navigate("/speaking-exam")}
               type="button"
             >
-              Từ vựng mỗi ngày
+              Phòng thi Speaking AI
             </button>
           </div>
         </div>
 
         <div className="border-b border-hairline py-12 sm:py-16">
           <h2 className="mb-6 text-2xl font-semibold tracking-[-0.5px] sm:text-4xl">Chọn loại bài học</h2>
-          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {lessonCategories.map((category) => {
               const Icon = category.icon;
               return (

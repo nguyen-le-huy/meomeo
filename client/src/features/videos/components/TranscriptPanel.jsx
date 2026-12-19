@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Button } from "../../../components/ui/button.jsx";
 import { Spinner } from "../../../components/ui/spinner.jsx";
 import { getMaskedWords } from "../utils/dictationText.js";
+import { ExplainSentenceButton } from "../../ai-agent/components/SegmentExplainDialog.jsx";
 
 export default function TranscriptPanel({
   currentIndex,
@@ -161,25 +162,28 @@ export default function TranscriptPanel({
                     #{item.index}
                   </button>
                 </div>
-                {isAdmin ? (
-                  <div className="flex items-center gap-2 text-coal/70">
-                    <button
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg hover:bg-coal/5"
-                      onClick={() => onEdit(item._id)}
-                      type="button"
-                    >
-                      <NotebookPen size={16} />
-                    </button>
-                    <button
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg hover:bg-coal/5 disabled:cursor-not-allowed disabled:opacity-50"
-                      disabled={isDeleting}
-                      onClick={() => deleteSegments([item._id])}
-                      type="button"
-                    >
-                      <Trash2 size={16} />
-                    </button>
-                  </div>
-                ) : null}
+                <div className="flex items-center gap-1.5">
+                  {!hideTranscript ? <ExplainSentenceButton compact label="" segment={item} /> : null}
+                  {isAdmin ? (
+                    <div className="flex items-center gap-1 text-coal/70">
+                      <button
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg hover:bg-coal/5"
+                        onClick={() => onEdit(item._id)}
+                        type="button"
+                      >
+                        <NotebookPen size={16} />
+                      </button>
+                      <button
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg hover:bg-coal/5 disabled:cursor-not-allowed disabled:opacity-50"
+                        disabled={isDeleting}
+                        onClick={() => deleteSegments([item._id])}
+                        type="button"
+                      >
+                        <Trash2 size={16} />
+                      </button>
+                    </div>
+                  ) : null}
+                </div>
               </div>
               {editingSegmentId === item._id ? (
                 <TranscriptEditForm

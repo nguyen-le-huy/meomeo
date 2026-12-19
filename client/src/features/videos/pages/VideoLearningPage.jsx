@@ -318,6 +318,7 @@ export default function VideoLearningPage() {
 
         <section className="min-w-0 max-w-full overflow-hidden bg-white p-3 shadow-[0_18px_45px_rgba(20,20,19,0.07)] md:rounded-xl md:border md:border-[#e5e3df] md:p-4 dark:border-[#2e2b27] dark:bg-[#1f1e1b] xl:h-full xl:min-h-0">
           <DictationPractice
+            answer={answer}
             checkMutation={checkMutation}
             correctPraise={correctPraise}
             currentIndex={currentIndex}

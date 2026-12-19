@@ -29,6 +29,8 @@ import {
 import { formatDuration } from "../utils/videoLibrary.js";
 import { cn } from "../../../utils/cn.js";
 import { exportReadingPdf } from "../utils/readingPdf.js";
+import AdminVideoAiTools from "../../ai-agent/components/AdminVideoAiTools.jsx";
+import VideoTakeawaysCard from "../../ai-agent/components/VideoTakeawaysCard.jsx";
 
 function groupSegmentsIntoStanzas(segments) {
   if (!segments || !segments.length) return [];
@@ -380,7 +382,18 @@ export default function VideoReadingPage() {
               </Button>
             </div>
           </div>
+
+          {isAdmin ? (
+            <AdminVideoAiTools
+              className="mt-4"
+              hasSegments={Boolean(segments.length)}
+              videoId={video._id}
+            />
+          ) : null}
         </header>
+
+        {/* AI Takeaways & Key Vocabulary Banner */}
+        <VideoTakeawaysCard aiTakeaways={video.aiTakeaways} />
 
         {/* Translation Alert if missing */}
         {!hasTranslations ? (

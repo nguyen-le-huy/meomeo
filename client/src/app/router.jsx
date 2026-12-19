@@ -14,10 +14,7 @@ import ReadingLibraryPage from "../features/reading/pages/ReadingLibraryPage.jsx
 import ReadingPracticePage from "../features/reading/pages/ReadingPracticePage.jsx";
 import DictionaryHistoryPage from "../features/dictionary/pages/DictionaryHistoryPage.jsx";
 import DictionaryPage from "../features/dictionary/pages/DictionaryPage.jsx";
-import VocabularyDailyPage from "../features/vocabulary/pages/VocabularyDailyPage.jsx";
-import VocabularyDayPathPage from "../features/vocabulary/pages/VocabularyDayPathPage.jsx";
-import VocabularyLessonPage from "../features/vocabulary/pages/VocabularyLessonPage.jsx";
-import AdminVocabularyPage from "../features/vocabulary/pages/AdminVocabularyPage.jsx";
+import SpeakingExamPage from "../features/ai-agent/pages/SpeakingExamPage.jsx";
 
 function RouteShell() {
   return (
@@ -50,18 +47,15 @@ export const router = createBrowserRouter([
               { path: "netflix/*", element: <Navigate to="/" replace /> },
               { path: "movies", element: <Navigate to="/" replace /> },
               { path: "movies/*", element: <Navigate to="/" replace /> },
-              { path: "vocabulary", element: <VocabularyDailyPage /> },
-              { path: "vocabulary/:dayId", element: <VocabularyDayPathPage /> },
-              { path: "vocabulary/:dayId/:lessonId", element: <VocabularyLessonPage /> },
               { path: "dictionary", element: <DictionaryPage /> },
               { path: "dictionary/history", element: <DictionaryHistoryPage /> },
+              { path: "speaking-exam", element: <SpeakingExamPage /> },
               { path: "topics/:slug", element: <TopicVideosPage /> },
               { path: "videos/:id", element: <VideoLearningPage /> },
               { path: "videos/:id/dictation", element: <VideoLearningPage /> },
               { path: "videos/:id/bilingual", element: <BilingualWatchPage /> },
               { path: "videos/:id/reading", element: <VideoReadingPage /> },
               { path: "admin/readings", element: <AdminReadingsPage /> },
-              { path: "admin/vocabulary", element: <AdminVocabularyPage /> },
               { path: "admin", element: <Navigate to="/" replace /> },
               { path: "admin/*", element: <Navigate to="/" replace /> },
             ],
