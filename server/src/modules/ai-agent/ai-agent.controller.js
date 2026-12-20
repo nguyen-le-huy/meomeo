@@ -5,11 +5,13 @@ import {
   coachDictation,
   coachShadowing,
   convertVideoToBlog,
+  curatePendingVideos,
   curateVideoLesson,
   explainSegment,
   generateDictionaryReview,
   runVideoRoleplay,
 } from "./ai-agent.service.js";
+import { coachDictationProgress, getVirtualTeacherReport } from "./ai-agent.progress.service.js";
 import {
   evaluateSpeakingExam,
   processSpeakingExamTurn,
@@ -48,9 +50,24 @@ export const curateVideoController = asyncHandler(async (req, res) => {
   return successResponse(res, "Đã chuẩn hóa học liệu bằng AI", result);
 });
 
+export const curatePendingVideosController = asyncHandler(async (req, res) => {
+  const result = await curatePendingVideos(req.validated.body);
+  return successResponse(res, "Đã chuẩn hóa các bài chưa phân loại bằng AI", result);
+});
+
 export const videoToBlogController = asyncHandler(async (req, res) => {
   const result = await convertVideoToBlog(req.validated.params.videoId, req.validated.body, req.user);
   return successResponse(res, "Đã tạo bài Blog từ video", result, 201);
+});
+
+export const dictationProgressCoachController = asyncHandler(async (req, res) => {
+  const result = await coachDictationProgress(req.validated.body);
+  return successResponse(res, "Đã phân tích tiến độ dictation", result);
+});
+
+export const virtualTeacherController = asyncHandler(async (req, res) => {
+  const result = await getVirtualTeacherReport(req.validated.body);
+  return successResponse(res, "Đã tạo báo cáo giáo viên ảo", result);
 });
 
 export const speakingExamStartController = asyncHandler(async (req, res) => {

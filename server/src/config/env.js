@@ -96,6 +96,9 @@ export const config = {
     email: process.env.ADMIN_EMAIL || "admin@example.com",
     password: process.env.ADMIN_PASSWORD || "123456",
   },
+  ai: {
+    autoCurate: process.env.AI_AUTO_CURATE !== "false",
+  },
 };
 
 export const env = config;

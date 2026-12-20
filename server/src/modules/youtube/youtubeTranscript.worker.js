@@ -9,6 +9,8 @@ import {
 } from "./youtube.service.js";
 import { YoutubeTranscriptJob } from "./youtubeTranscriptJob.model.js";
 import { getYoutubeTranscriptQueueStatuses } from "./youtubeTranscriptJob.service.js";
+import { config } from "../../config/env.js";
+import { curateVideoLesson } from "../ai-agent/ai-agent.service.js";
 
 const pollIntervalMs = 2000;
 const staleLockMs = 20 * 60 * 1000;
@@ -89,7 +91,23 @@ async function replaceSegments(video, segments, transcriptSource, language) {
   }
   latestVideo.publishWhenReady = false;
   await latestVideo.save();
+
+  if (config.ai.autoCurate && latestVideo.contentType === "lesson") {
+    scheduleAutoCuration(latestVideo._id);
+  }
   return true;
+}
+
+function scheduleAutoCuration(videoId) {
+  // Fire-and-forget: never block the transcript job on LLM latency.
+  setImmediate(async () => {
+    try {
+      await curateVideoLesson(videoId, { mergeSegments: true, autoTag: true, extractTakeaways: true });
+      console.log(`[AI AutoCurate] Video ${videoId} curated`);
+    } catch (error) {
+      console.warn(`[AI AutoCurate] Video ${videoId} skipped:`, error?.message || error);
+    }
+  });
 }
 
 async function processJob(job) {

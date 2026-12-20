@@ -12,6 +12,7 @@ import { Button } from "../../../components/ui/button.jsx";
 import { Badge } from "../../../components/ui/badge.jsx";
 import { cn } from "../../../utils/cn.js";
 import { useCurateVideo, useVideoToBlog } from "../hooks/useAiAgent.js";
+import CuratePendingButton from "./CuratePendingButton.jsx";
 
 export default function AdminVideoAiTools({ videoId, hasSegments = true, className }) {
   const [curateOpen, setCurateOpen] = useState(false);
@@ -74,6 +75,8 @@ export default function AdminVideoAiTools({ videoId, hasSegments = true, classNa
         <Newspaper size={13} className="text-notion-primary" />
         <span>Chuyển thành Blog</span>
       </Button>
+
+      <CuratePendingButton />
 
       {/* Dialog 1: Autonomous Lesson Curator */}
       <Dialog onOpenChange={setCurateOpen} open={curateOpen}>

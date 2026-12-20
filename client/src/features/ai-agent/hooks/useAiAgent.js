@@ -1,7 +1,9 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import {
+  curatePendingVideosRequest,
   curateVideoRequest,
   dictationCoachRequest,
+  dictationProgressCoachRequest,
   dictionaryReviewRequest,
   explainSegmentRequest,
   shadowingCoachRequest,
@@ -11,6 +13,7 @@ import {
   speakingExamTurnRequest,
   videoRoleplayRequest,
   videoToBlogRequest,
+  virtualTeacherRequest,
 } from "../services/aiAgentApi.js";
 
 export function useExplainSegment() {
@@ -83,6 +86,37 @@ export function useVideoToBlog() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["readings"] });
+    },
+  });
+}
+
+export function useCuratePendingVideos() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (payload) => {
+      const response = await curatePendingVideosRequest(payload);
+      return response.data.data;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["videos"] });
+    },
+  });
+}
+
+export function useDictationProgressCoach() {
+  return useMutation({
+    mutationFn: async (payload) => {
+      const response = await dictationProgressCoachRequest(payload);
+      return response.data.data;
+    },
+  });
+}
+
+export function useVirtualTeacher() {
+  return useMutation({
+    mutationFn: async (payload) => {
+      const response = await virtualTeacherRequest(payload);
+      return response.data.data;
     },
   });
 }

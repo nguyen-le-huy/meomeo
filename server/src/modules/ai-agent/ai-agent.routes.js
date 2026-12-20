@@ -4,8 +4,10 @@ import { requireAuth } from "../../middlewares/auth.middleware.js";
 import { requireRole } from "../../middlewares/role.middleware.js";
 import { upload } from "../../middlewares/upload.middleware.js";
 import {
+  curatePendingVideosController,
   curateVideoController,
   dictationCoachController,
+  dictationProgressCoachController,
   dictionaryReviewController,
   explainSegmentController,
   shadowingCoachController,
@@ -15,10 +17,13 @@ import {
   speakingExamTurnController,
   videoRoleplayController,
   videoToBlogController,
+  virtualTeacherController,
 } from "./ai-agent.controller.js";
 import {
+  curatePendingVideosSchema,
   curateVideoSchema,
   dictationCoachSchema,
+  dictationProgressSchema,
   dictionaryReviewSchema,
   explainSegmentSchema,
   shadowingCoachSchema,
@@ -27,6 +32,7 @@ import {
   speakingExamTtsSchema,
   videoRoleplaySchema,
   videoToBlogSchema,
+  virtualTeacherSchema,
 } from "./ai-agent.validation.js";
 
 const router = Router();
@@ -34,6 +40,8 @@ const router = Router();
 // Learner-facing AI endpoints
 router.post("/explain-segment", validate(explainSegmentSchema), explainSegmentController);
 router.post("/dictation-coach", validate(dictationCoachSchema), dictationCoachController);
+router.post("/dictation-progress-coach", validate(dictationProgressSchema), dictationProgressCoachController);
+router.post("/virtual-teacher", validate(virtualTeacherSchema), virtualTeacherController);
 router.post("/shadowing-coach", validate(shadowingCoachSchema), shadowingCoachController);
 router.post("/video-roleplay", validate(videoRoleplaySchema), videoRoleplayController);
 router.post("/dictionary-review", validate(dictionaryReviewSchema), dictionaryReviewController);
@@ -46,6 +54,7 @@ router.post("/speaking-exam/tts", validate(speakingExamTtsSchema), speakingExamT
 
 // Admin-only content curation endpoints
 router.post("/curate-video/:videoId", requireAuth, requireRole("admin"), validate(curateVideoSchema), curateVideoController);
+router.post("/curate-pending", requireAuth, requireRole("admin"), validate(curatePendingVideosSchema), curatePendingVideosController);
 router.post("/video-to-blog/:videoId", requireAuth, requireRole("admin"), validate(videoToBlogSchema), videoToBlogController);
 
 export default router;

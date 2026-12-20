@@ -2,6 +2,7 @@ import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { ArrowUpRight, BookOpen, Captions, Headphones, Mic } from "lucide-react";
 import VideoLibraryContent from "../../videos/components/VideoLibraryContent.jsx";
+import VirtualTeacherCard from "../../ai-agent/components/VirtualTeacherCard.jsx";
 
 const lessonCategories = [
   {
@@ -88,6 +89,8 @@ export default function HomePage() {
             </button>
           </div>
         </div>
+
+        <VirtualTeacherCard />
 
         <div className="border-b border-hairline py-12 sm:py-16">
           <h2 className="mb-6 text-2xl font-semibold tracking-[-0.5px] sm:text-4xl">Chọn loại bài học</h2>

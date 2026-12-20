@@ -938,3 +938,63 @@ ${transcriptText}`,
 
   return { reading };
 }
+
+// ---------------------------------------------------------------------------
+// 8. Bulk curate published lessons that have not been AI-curated yet
+// (lets admin process all "Chưa phân loại" videos with one click).
+// ---------------------------------------------------------------------------
+export async function curatePendingVideos({ limit = 10, provider = "auto" } = {}) {
+  const safeLimit = Math.min(Math.max(Number(limit) || 10, 1), 25);
+  const pending = await VideoLesson.find({
+    isPublished: true,
+    transcriptStatus: "completed",
+    contentType: { $ne: "movie" },
+    "aiTakeaways.generatedAt": { $exists: false },
+  })
+    .select("_id title")
+    .sort({ createdAt: -1 })
+    .limit(safeLimit)
+    .lean();
+
+  const results = [];
+  for (const video of pending) {
+    try {
+      const result = await curateVideoLesson(video._id, {
+        mergeSegments: true,
+        autoTag: true,
+        extractTakeaways: true,
+        provider,
+      });
+      results.push({
+        videoId: video._id,
+        title: video.title,
+        ok: true,
+        afterSegmentCount: result.afterSegmentCount,
+        level: result.level,
+        topicName: result.topicName,
+      });
+    } catch (error) {
+      results.push({
+        videoId: video._id,
+        title: video.title,
+        ok: false,
+        error: error?.message || "Curate failed",
+      });
+    }
+  }
+
+  const remaining = await VideoLesson.countDocuments({
+    isPublished: true,
+    transcriptStatus: "completed",
+    contentType: { $ne: "movie" },
+    "aiTakeaways.generatedAt": { $exists: false },
+  });
+
+  return {
+    processed: results.length,
+    succeeded: results.filter((r) => r.ok).length,
+    failed: results.filter((r) => !r.ok).length,
+    remaining,
+    results,
+  };
+}

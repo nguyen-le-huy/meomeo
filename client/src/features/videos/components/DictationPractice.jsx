@@ -9,6 +9,7 @@ import DictationResult from "./DictationResult.jsx";
 import InlineDictationInputs from "./InlineDictationInputs.jsx";
 import { ExplainSentenceButton } from "../../ai-agent/components/SegmentExplainDialog.jsx";
 import DictationAiCoachPanel from "../../ai-agent/components/DictationAiCoachPanel.jsx";
+import DictationProgressCoachPanel from "../../ai-agent/components/DictationProgressCoachPanel.jsx";
 
 export default function DictationPractice({
   answer = "",
@@ -113,6 +114,9 @@ export default function DictationPractice({
               userAnswer={answer}
             />
           </div>
+          <div className="mt-2.5 border-t border-[#e5e3df] pt-3 dark:border-[#2e2b27]">
+            <DictationProgressCoachPanel refreshKey={segment._id} />
+          </div>
         </div>
       ) : null}
 
@@ -148,6 +152,9 @@ export default function DictationPractice({
               segment={segment}
               userAnswer={answer}
             />
+          </div>
+          <div className="mt-2.5 border-t border-[#e5e3df] pt-3 dark:border-[#2e2b27]">
+            <DictationProgressCoachPanel refreshKey={segment._id} />
           </div>
         </div>
       ) : null}
