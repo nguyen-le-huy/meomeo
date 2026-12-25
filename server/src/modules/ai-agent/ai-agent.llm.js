@@ -115,7 +115,7 @@ export async function callAiJson({ messages, schema, provider = "auto", temperat
       if (candidate.provider === "deepseek") {
         request.temperature = temperature;
         if (maxTokens) request.max_tokens = maxTokens;
-        if (candidate.model.includes("v4")) {
+        if (candidate.model !== "deepseek-reasoner") {
           request.thinking = { type: "disabled" };
         }
       } else if (!candidate.model.startsWith("gpt-5")) {
@@ -123,13 +123,27 @@ export async function callAiJson({ messages, schema, provider = "auto", temperat
         if (maxTokens) request.max_tokens = maxTokens;
       }
 
-      const completion = await candidate.client.chat.completions.create(request);
-      const content = completion.choices?.[0]?.message?.content;
-      if (!content) {
-        throw new Error("Empty completion response");
+      let parsedJson;
+      let lastParseError = null;
+      // Retry the same candidate once on empty/truncated/malformed JSON output.
+      for (let attempt = 1; attempt <= 2; attempt += 1) {
+        try {
+          const completion = await candidate.client.chat.completions.create(request);
+          const choice = completion.choices?.[0];
+          const content = choice?.message?.content;
+          if (!content) throw new Error("Empty completion response");
+          if (choice.finish_reason === "length") {
+            throw new Error("AI output truncated (max_tokens reached)");
+          }
+          parsedJson = extractJsonObject(content);
+          lastParseError = null;
+          break;
+        } catch (err) {
+          lastParseError = err;
+          if (err?.status) break; // API/network errors: move on to next candidate
+        }
       }
-
-      const parsedJson = extractJsonObject(content);
+      if (lastParseError) throw lastParseError;
       if (schema) {
         const validated = schema.safeParse(parsedJson);
         if (!validated.success) {

@@ -821,7 +821,13 @@ ${fullTranscript}`,
 const videoToBlogOutputSchema = z.object({
   title: z.string().min(1).max(180),
   summary: z.string().min(1).max(500),
-  level: z.enum(["TOEIC A2", "TOEIC B1", "TOEIC B2", "TOEIC C1"]),
+  level: z.preprocess((value) => {
+    const raw = String(value ?? "").toUpperCase();
+    const match = raw.match(/\b(A1|A2|B1|B2|C1|C2)\b/);
+    if (!match) return value;
+    const code = { A1: "A2", C2: "C1" }[match[1]] || match[1];
+    return `TOEIC ${code}`;
+  }, z.enum(["TOEIC A2", "TOEIC B1", "TOEIC B2", "TOEIC C1"])),
   bodyHtml: z.string().min(1),
   paragraphs: z.array(z.string().min(1)).min(2),
   translatedTitle: z.string().min(1).max(220),
@@ -863,7 +869,7 @@ export async function convertVideoToBlog(
   const { data } = await callAiJson({
     provider,
     schema: videoToBlogOutputSchema,
-    maxTokens: 6000,
+    maxTokens: 8000,
     messages: [
       {
         role: "system",
