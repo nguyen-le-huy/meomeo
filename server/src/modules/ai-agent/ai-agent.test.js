@@ -14,7 +14,6 @@ import {
   speakingExamTurnPayloadSchema,
   videoRoleplaySchema,
   videoToBlogSchema,
-  virtualTeacherSchema,
 } from "./ai-agent.validation.js";
 
 const validId = "507f1f77bcf86cd799439011";
@@ -64,17 +63,14 @@ test("ai-agent validation schemas accept valid payloads and apply defaults", () 
   assert.equal(toBlog.body.publish, true);
 });
 
-test("dictationProgressSchema and virtualTeacherSchema validate sessionId and provider defaults", () => {
+test("dictationProgressSchema validates sessionId and provider defaults", () => {
   const progress = dictationProgressSchema.parse({ body: { sessionId: "guest-123" } });
   assert.equal(progress.body.sessionId, "guest-123");
   assert.equal(progress.body.provider, "auto");
 
-  const teacher = virtualTeacherSchema.parse({ body: { sessionId: "guest-123", provider: "deepseek" } });
-  assert.equal(teacher.body.provider, "deepseek");
-
   assert.throws(() => dictationProgressSchema.parse({ body: { sessionId: "" } }));
-  assert.throws(() => virtualTeacherSchema.parse({ body: {} }));
-  assert.throws(() => virtualTeacherSchema.parse({ body: { sessionId: "x", provider: "unknown" } }));
+  assert.throws(() => dictationProgressSchema.parse({ body: {} }));
+  assert.throws(() => dictationProgressSchema.parse({ body: { sessionId: "x", provider: "unknown" } }));
 });
 
 test("curatePendingVideosSchema applies default limit and rejects out-of-range limit", () => {

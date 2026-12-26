@@ -17,7 +17,6 @@ import {
   speakingExamTurnController,
   videoRoleplayController,
   videoToBlogController,
-  virtualTeacherController,
 } from "./ai-agent.controller.js";
 import {
   curatePendingVideosSchema,
@@ -32,7 +31,6 @@ import {
   speakingExamTtsSchema,
   videoRoleplaySchema,
   videoToBlogSchema,
-  virtualTeacherSchema,
 } from "./ai-agent.validation.js";
 
 const router = Router();
@@ -41,7 +39,6 @@ const router = Router();
 router.post("/explain-segment", validate(explainSegmentSchema), explainSegmentController);
 router.post("/dictation-coach", validate(dictationCoachSchema), dictationCoachController);
 router.post("/dictation-progress-coach", validate(dictationProgressSchema), dictationProgressCoachController);
-router.post("/virtual-teacher", validate(virtualTeacherSchema), virtualTeacherController);
 router.post("/shadowing-coach", validate(shadowingCoachSchema), shadowingCoachController);
 router.post("/video-roleplay", validate(videoRoleplaySchema), videoRoleplayController);
 router.post("/dictionary-review", validate(dictionaryReviewSchema), dictionaryReviewController);

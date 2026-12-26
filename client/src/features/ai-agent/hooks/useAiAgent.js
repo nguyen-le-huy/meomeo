@@ -13,7 +13,6 @@ import {
   speakingExamTurnRequest,
   videoRoleplayRequest,
   videoToBlogRequest,
-  virtualTeacherRequest,
 } from "../services/aiAgentApi.js";
 
 export function useExplainSegment() {
@@ -107,15 +106,6 @@ export function useDictationProgressCoach() {
   return useMutation({
     mutationFn: async (payload) => {
       const response = await dictationProgressCoachRequest(payload);
-      return response.data.data;
-    },
-  });
-}
-
-export function useVirtualTeacher() {
-  return useMutation({
-    mutationFn: async (payload) => {
-      const response = await virtualTeacherRequest(payload);
       return response.data.data;
     },
   });

@@ -11,7 +11,7 @@ import {
   generateDictionaryReview,
   runVideoRoleplay,
 } from "./ai-agent.service.js";
-import { coachDictationProgress, getVirtualTeacherReport } from "./ai-agent.progress.service.js";
+import { coachDictationProgress } from "./ai-agent.progress.service.js";
 import {
   evaluateSpeakingExam,
   processSpeakingExamTurn,
@@ -63,11 +63,6 @@ export const videoToBlogController = asyncHandler(async (req, res) => {
 export const dictationProgressCoachController = asyncHandler(async (req, res) => {
   const result = await coachDictationProgress(req.validated.body);
   return successResponse(res, "Đã phân tích tiến độ dictation", result);
-});
-
-export const virtualTeacherController = asyncHandler(async (req, res) => {
-  const result = await getVirtualTeacherReport(req.validated.body);
-  return successResponse(res, "Đã tạo báo cáo giáo viên ảo", result);
 });
 
 export const speakingExamStartController = asyncHandler(async (req, res) => {

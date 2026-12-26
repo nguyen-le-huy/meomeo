@@ -103,13 +103,6 @@ export const dictationProgressSchema = z.object({
   }),
 });
 
-export const virtualTeacherSchema = z.object({
-  body: z.object({
-    sessionId: z.string().trim().min(1).max(120),
-    provider: providerEnum,
-  }),
-});
-
 export const curatePendingVideosSchema = z.object({
   body: z.object({
     limit: z.number().int().min(1).max(25).optional().default(10),

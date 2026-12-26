@@ -32,10 +32,6 @@ export function dictationProgressCoachRequest(payload) {
   return apiClient.post("/ai-agent/dictation-progress-coach", payload);
 }
 
-export function virtualTeacherRequest(payload) {
-  return apiClient.post("/ai-agent/virtual-teacher", payload);
-}
-
 export function videoToBlogRequest({ videoId, ...body }) {
   return apiClient.post(`/ai-agent/video-to-blog/${videoId}`, body);
 }
